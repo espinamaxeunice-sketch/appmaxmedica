@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Brújula Clínica · Fase 0 (Prueba IA)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#f1f5f7;color:#0f2229;font:15px/1.45 -apple-system,system-ui,sans-serif;max-width:540px;margin-inline:auto}
+.card{background:#fff;border:1px solid #d8e4e8;border-radius:14px;padding:16px;margin-bottom:12px}
+h1{margin:0 0 6px;font-size:18px;color:#0e6f7a}
+label{display:block;font-size:13px;font-weight:700;color:#5b727a;margin:10px 0 4px}
+input,select,button{width:100%;font-size:16px;border-radius:10px;padding:11px 12px;font-family:inherit}
+input,select{border:1px solid #d8e4e8;background:#f7fafb;color:#0f2229}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.row button{width:auto;background:#e2f2f4;color:#0e6f7a;border:0;font-weight:700}
+button.main{margin-top:12px;background:#0e6f7a;color:#fff;border:0;font-weight:700;cursor:pointer;min-height:46px}
+button.main:disabled{opacity:.5}
+pre{white-space:pre-wrap;word-break:break-word;background:#0f2229;color:#e7f0f2;padding:12px;border-radius:10px;font-size:13px;margin:10px 0 0}
+.ok{background:#e7f6ee;color:#126b3d;border:1px solid #b6e0c8;padding:10px;border-radius:10px;margin-top:10px;font-weight:600}
+.err{background:#fef1f0;color:#b42318;border:1px solid #f6c6c2;padding:10px;border-radius:10px;margin-top:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Brújula Clínica · Fase 0</h1>
+  <p style="margin:0;color:#5b727a;font-size:13.5px">Prueba de laboratorio: confirma que tu celular y tu clave API (<code>AQ....</code>) hablan en vivo con Gemini.</p>
+
+  <label for="key">Tu clave API de Google AI Studio (AQ....)</label>
+  <div class="row">
+    <input id="key" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pega aquí tu clave AQ....">
+    <button type="button" id="ver">Ver</button>
+  </div>
+
+  <label for="mod">Modelo a probar</label>
+  <select id="mod">
+    <option value="auto">Automático (probar todos los gratuitos)</option>
+    <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gratis)</option>
+    <option value="gemini-3.8-flash">gemini-3.8-flash (Gratis)</option>
+    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Gratis)</option>
+    <option value="gemini-4-neon">gemini-4-neon (Pago por uso)</option>
+  </select>
+
+  <button class="main" id="btn">⚡ Ejecutar Ping IA</button>
+  <div id="status"></div>
+  <pre id="log">Esperando prueba...</pre>
+</div>
+
+<script>
+const keyEl = document.getElementById('key');
+const modEl = document.getElementById('mod');
+const btn = document.getElementById('btn');
+const st = document.getElementById('status');
+const log = document.getElementById('log');
+
+keyEl.value = localStorage.getItem('bc_f0_key') || '';
+document.getElementById('ver').onclick = () => {
+  keyEl.type = keyEl.type === 'password' ? 'text' : 'password';
+};
+
+async function pingModel(model, key) {
+  const t0 = Date.now();
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Responde solo: CONEXION MEDICA OK' }] }] })
+  });
+  const ms = Date.now() - t0;
+  let data = null, txt = '';
+  try { data = await res.json(); } catch {}
+  if (res.ok) txt = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  else txt = data?.error?.message || ('Sin detalle HTTP ' + res.status);
+  return { ok: res.ok, status: res.status, ms, txt, model };
+}
+
+btn.onclick = async () => {
+  const key = keyEl.value.replace(/\s+/g, '');
+  if (!key) { st.innerHTML = '<div class="err">Pega tu clave API primero.</div>'; return; }
+  localStorage.setItem('bc_f0_key', key);
+  btn.disabled = true; st.innerHTML = ''; log.textContent = 'Probando conexión...\n';
+  const list = modEl.value === 'auto'
+    ? ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-neon']
+    : [modEl.value];
+  const lines = [];
+  let winner = null;
+  for (const m of list) {
+    try {
+      const r = await pingModel(m, key);
+      lines.push(`[${r.ok ? 'OK' : 'ERR'}] ${r.model} -> HTTP ${r.status} (${r.ms} ms)\n  ${r.txt}`);
+      if (r.ok && !winner) winner = r;
+    } catch (e) {
+      lines.push(`[RED] ${m} -> ${e.message}`);
+    }
+    log.textContent = lines.join('\n\n');
+  }
+  btn.disabled = false;
+  st.innerHTML = winner
+    ? `<div class="ok">✔ FASE 0 APROBADA · Modelo activo: ${winner.model} (${winner.ms} ms)</div>`
+    : `<div class="err">✖ Ningún modelo respondió 200 OK. Copia el texto negro de abajo y envíamelo.</div>`;
+};
+</script>
+</body>
+</html>
