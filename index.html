@@ -29,6 +29,7 @@
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 button,input,select,textarea{font-family:inherit}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 
 /* Topbar */
 .topbar{
@@ -42,8 +43,8 @@ button,input,select,textarea{font-family:inherit}
 .pat-btn .t2{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .top-r{display:flex;gap:6px;flex-shrink:0}
 
-/* Layout */
-.page{width:100%;max-width:680px;margin:0 auto;padding:10px 12px calc(40px + env(safe-area-inset-bottom,0px))}
+/* Layout — extra bottom padding so Netlify badge NEVER covers bottom controls */
+.page{width:100%;max-width:680px;margin:0 auto;padding:10px 12px calc(110px + env(safe-area-inset-bottom,0px))}
 .stack{display:flex;flex-direction:column;gap:10px;min-width:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .row{display:flex;align-items:center;gap:7px;min-width:0}
@@ -68,7 +69,7 @@ button,input,select,textarea{font-family:inherit}
 .cta-card{background:linear-gradient(135deg,var(--accs),var(--surface));border:1.5px solid var(--acc);border-radius:var(--rad);padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh)}
 .cta-tag{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--acc);margin-bottom:6px;text-transform:uppercase}
 
-/* Inputs (16px prevents mobile Safari auto-zoom) */
+/* Inputs (16px prevents mobile auto-zoom) */
 label.f{display:block;font-size:12.5px;font-weight:650;color:var(--mute);margin-bottom:4px}
 input[type="text"],input[type="number"],input[type="password"],select,textarea{
   display:block;width:100%;max-width:100%;min-width:0;padding:11px 12px;
@@ -84,10 +85,10 @@ textarea{min-height:90px;resize:vertical}
 .vit input:focus,.vit select:focus{box-shadow:none}
 .vit:focus-within{border-color:var(--acc);background:var(--surface);box-shadow:0 0 0 2px var(--accs)}
 
-/* Buttons & Chips */
+/* Buttons & High-Contrast Tappable Chips */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:11px 14px;font-size:14.5px;font-weight:650;cursor:pointer;border:1px solid transparent;min-height:44px;white-space:nowrap}
 .btn-p{background:var(--acc);color:#fff}
-.btn-p:active{background:var(--acc2)}
+.btn-p:active{background:var(--acc2);transform:scale(.99)}
 .btn-p:disabled{opacity:.55}
 .btn-s{background:var(--accs);color:var(--acc)}
 .btn-g{background:var(--s2);color:var(--ink2);border-color:var(--line)}
@@ -95,9 +96,31 @@ textarea{min-height:90px;resize:vertical}
 .btn-blk{width:100%;white-space:normal;text-align:center}
 .mic.rec{background:var(--red);color:#fff}
 
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:550;cursor:pointer;min-height:36px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--line);background:var(--s2);color:var(--ink);
+  border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(14,111,122,.28)}
+.chip.on::before{content:"✔ ";font-weight:800}
+
+/* Interactive Selectable Cards (Diagnosticos / Estudios / Tratamiento / Hallazgos) */
+.pick{
+  width:100%;text-align:left;padding:12px 13px;margin-bottom:8px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer;display:flex;align-items:flex-start;gap:10px;
+  transition:background .12s,border-color .12s;
+}
+.pick:active{transform:scale(.99)}
+.pick .chk{
+  width:22px;height:22px;border-radius:7px;border:2px solid var(--mute);flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:transparent;background:var(--surface);
+}
+.pick.on{border-color:var(--acc);background:var(--accs)}
+.pick.on .chk{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick .ptxt{flex:1;min-width:0;word-break:break-word}
+.pick strong{display:block;font-size:14px}
 
 /* Boxes & Alerts */
 .al{padding:11px 12px;border-radius:11px;font-size:13.5px;margin-bottom:8px;border:1px solid transparent;line-height:1.45;word-break:break-word}
@@ -111,31 +134,41 @@ textarea{min-height:90px;resize:vertical}
 .sm{font-size:12.5px;color:var(--mute)}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--accs);color:var(--acc)}
 .badge.g{background:var(--grnb);color:var(--grn)}
-.badge.r{background:var(--redb);color:var(--red)}
 
 /* Maneuver cards */
-.man{width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--s2);margin-bottom:8px;cursor:pointer;display:block;color:var(--ink)}
+.man{width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--s2);margin-bottom:8px;cursor:pointer;display:block;color:var(--ink)}
 .man.done{border-color:var(--grnl);background:var(--surface)}
 .mnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:750;flex-shrink:0;margin-right:7px}
 .mgrp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:8px 0 6px}
 
-/* Bottom Sheets */
-.sh-bg{position:fixed;inset:0;background:rgba(10,20,24,.55);z-index:70;display:none;align-items:flex-end;justify-content:center}
+/* Bottom Sheets — high z-index + top action button + cleared bottom padding above Netlify badge */
+.sh-bg{position:fixed;inset:0;background:rgba(10,20,24,.6);z-index:2147483000;display:none;align-items:flex-end;justify-content:center}
 .sh-bg.open{display:flex}
-.sh{width:100%;max-width:600px;max-height:92svh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
-.sh-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
-.sh-h h2{margin:0;font-size:16px;font-weight:750}
-.sh-b{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
-.sh-f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;background:var(--s2);flex-shrink:0}
+.sh{width:100%;max-width:600px;max-height:92svh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sh-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.sh-h h2{margin:0;font-size:15.5px;font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-b{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.sh-f{padding:12px 16px calc(76px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;background:var(--s2);flex-shrink:0}
 
-.lvl{display:block;width:100%;text-align:left;padding:12px 13px;margin-bottom:8px;border:1px solid var(--line);border-radius:11px;background:var(--s2);color:var(--ink);cursor:pointer}
-.lvl.on{border-color:var(--acc);background:var(--accs)}
+/* High-contrast Maneuver Finding Buttons */
+.lvl{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:13px;margin-bottom:8px;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.lvl:active{transform:scale(.99)}
+.lvl .rd{width:22px;height:22px;border-radius:99px;border:2px solid var(--mute);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:transparent;background:var(--surface)}
+.lvl .lt{flex:1;min-width:0}
 .lvl strong{display:block;font-size:14.5px;margin-bottom:2px}
 .lvl span{display:block;font-size:13px;color:var(--ink2)}
+.lvl.on{border-color:var(--acc);background:var(--acc);color:#fff;box-shadow:0 3px 10px rgba(14,111,122,.3)}
+.lvl.on span{color:#e6f7f8}
+.lvl.on .rd{border-color:#fff;background:#fff;color:var(--acc)}
+
 .pat-item{width:100%;text-align:left;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--s2);margin-bottom:8px;cursor:pointer;display:block;color:var(--ink)}
 .pat-item.on{border-color:var(--acc);background:var(--accs)}
 
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:95;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:650;display:none;max-width:92vw;text-align:center}
+.toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483500;pointer-events:none;background:var(--ink);color:var(--surface);padding:9px 15px;border-radius:99px;font-size:13px;font-weight:650;display:none;max-width:90vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .toast.show{display:block}
 </style>
 </head>
@@ -187,18 +220,22 @@ textarea{min-height:90px;resize:vertical}
         <div><label class="f">Autonomía basal</label><select id="npAut"><option value="independiente">Independiente</option><option value="dependiente_moderado">Dep. moderada</option><option value="dependiente_total">Encamado / total</option></select></div>
       </div>
       <div><label class="f">Motivo de consulta</label><input type="text" id="npMot" placeholder="Ej. Tos con falta de aire, palpitaciones..."></div>
-      <button type="submit" class="btn btn-p btn-blk">Crear y abrir consulta</button>
+      <button type="submit" class="btn btn-p btn-blk" style="margin-bottom:54px">Crear y abrir consulta</button>
     </form>
   </div>
 </div></div>
 
-<!-- SHEET: MANIOBRA PASO A PASO -->
+<!-- SHEET: MANIOBRA PASO A PASO (Save button ALSO in top header so nothing at bottom can block it!) -->
 <div class="sh-bg" id="manSh"><div class="sh">
-  <div class="sh-h"><h2 id="manTitle">Maniobra</h2><button type="button" class="btn btn-g btn-sm" data-close="manSh">Cerrar</button></div>
+  <div class="sh-h">
+    <button type="button" class="btn btn-g btn-sm" data-close="manSh">Cancelar</button>
+    <h2 id="manTitle">Maniobra</h2>
+    <button type="button" class="btn btn-p btn-sm" id="saveManTop">✔ Guardar</button>
+  </div>
   <div class="sh-b" id="manBody"></div>
   <div class="sh-f">
     <button type="button" class="btn btn-g" style="flex:1" data-close="manSh">Cancelar</button>
-    <button type="button" class="btn btn-p" style="flex:2" id="saveMan">Guardar hallazgo</button>
+    <button type="button" class="btn btn-p" style="flex:2" id="saveMan">✔ Guardar hallazgo</button>
   </div>
 </div></div>
 
@@ -224,7 +261,7 @@ textarea{min-height:90px;resize:vertical}
       </select>
     </div>
     <button type="button" class="btn btn-p btn-blk" id="btnTestSave">⚡ Probar conexión y Guardar</button>
-    <div id="cfgMsg"></div>
+    <div id="cfgMsg" style="margin-bottom:50px"></div>
   </div>
 </div></div>
 
@@ -232,21 +269,25 @@ textarea{min-height:90px;resize:vertical}
 
 <script>
 /* ==========================================================================
-   BRÚJULA CLÍNICA · FASE 1 — EL NÚCLEO INTERACTIVO (4 ETAPAS EN VIVO)
+   BRÚJULA CLÍNICA · FASE 1.1 — INTERACCIÓN TÁCTIL COMPLETA + ZONA LIBRE DE BADGE
    ========================================================================== */
 const LS_CFG = 'bc_f1_cfg', LS_DB = 'bc_f1_db';
+const EXAM_CHIPS = [
+  'Consciente y orientado', 'Palidez conjuntival', 'Cianosis labial',
+  'Ingurgitación yugular', 'Campos pulmonares limpios', 'Crepitantes basales',
+  'Sibilancias espiratorias', 'Matidez a percusión', 'Soplo cardíaco',
+  'Ritmo irregular / déficit pulso', 'Edema de piernas (fóvea)', 'Abdomen blando depresible'
+];
 
 function loadLS(k, fb) { try { const r = localStorage.getItem(k); return r ? Object.assign(structuredClone(fb), JSON.parse(r)) : structuredClone(fb); } catch { return structuredClone(fb); } }
 function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 8); }
 function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function cleanKey(k) { return String(k || '').replace(/\s+/g, ''); }
 
-// Inherit the verified Fase 0 key automatically!
 const inheritedKey = cleanKey(localStorage.getItem('bc_f0_key') || '');
 let CFG = loadLS(LS_CFG, { apiKey: inheritedKey, model: 'gemini-3.5-flash-lite' });
 if (!CFG.apiKey && inheritedKey) { CFG.apiKey = inheritedKey; localStorage.setItem(LS_CFG, JSON.stringify(CFG)); }
 
-// Starter real intake case (empty AI outputs so the doctor can test Live AI in 1 tap!)
 const STARTER_PATIENT = {
   id: 'GT_5d5w2nf', name: 'Caso Prueba · Palpitaciones (82a)', age: '82', unit: 'a', sex: 'M', peso: '', aut: 'independiente',
   date: new Date().toISOString().slice(0,10),
@@ -258,10 +299,11 @@ const STARTER_PATIENT = {
   ant_quir_hab: 'Sin cirugías referidas. Toma productos naturales de charlatán.',
   alergias: '', gineco: '',
   vit: { pas:'100', pad:'50', fc:'80', fr:'20', spo2:'95', t:'36.6', glu:'', avpu:'A' },
-  qa: [], maneuvers: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
+  qa: [], maneuvers: [], exam_chips: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
 };
 
 let DB = loadLS(LS_DB, { patients: [structuredClone(STARTER_PATIENT)] });
+DB.patients.forEach(p => { p.exam_chips = p.exam_chips || []; });
 let ST = {
   patId: DB.patients[0]?.id || null, busy: false, busyTxt: '', manId: null,
   open: { p1: true, p2: true, p3: true, p4: true, p5: true, p6: false }
@@ -274,15 +316,40 @@ function saveDB(now = false) {
   if (now) fn(); else saveT = setTimeout(fn, 200);
 }
 function saveCFG() { try { localStorage.setItem(LS_CFG, JSON.stringify(CFG)); localStorage.setItem('bc_f0_key', CFG.apiKey); } catch {} }
-function curP() { return DB.patients.find(p => p.id === ST.patId) || DB.patients[0] || null; }
+function curP() { const p = DB.patients.find(x => x.id === ST.patId) || DB.patients[0] || null; if (p) p.exam_chips = p.exam_chips || []; return p; }
 function ageTxt(p) { return p?.age ? `${p.age} ${p.unit==='d'?'días':p.unit==='m'?'meses':'años'}` : 'Edad —'; }
 
-/* ---------- ANONYMIZED CLINICAL CONTEXT (NEVER SENDS PATIENT NAME) ---------- */
+/* ---------- NORMALIZERS (GUARANTEE TAPPABLE OPTIONS EVEN IF AI RETURNS VARIATIONS) ---------- */
+function normOptions(arr) {
+  if (!Array.isArray(arr) || !arr.length) return ['Sí', 'No', 'No sabe'];
+  return arr.map(x => typeof x === 'string' ? x.trim() : String(x?.etiqueta || x?.label || x?.texto || x || '').trim()).filter(Boolean);
+}
+function normLevels(arr) {
+  const fallback = [
+    { etiqueta: 'Positivo / Hallazgo clave', desc: 'Hallazgo presente o alterado; detallar en nota.' },
+    { etiqueta: 'Negativo / Normal', desc: 'Sin alteración aparente.' },
+    { etiqueta: 'No pude identificarlo / Dudoso', desc: 'No fue claro en el examen domiciliario.' }
+  ];
+  if (!Array.isArray(arr) || !arr.length) return fallback;
+  const clean = arr.map(lv => {
+    if (typeof lv === 'string') return { etiqueta: lv.trim(), desc: '' };
+    const et = String(lv?.etiqueta || lv?.label || lv?.nivel || lv?.titulo || '').trim();
+    const ds = String(lv?.desc || lv?.descripcion || lv?.detalle || '').trim();
+    return et ? { etiqueta: et, desc: ds } : null;
+  }).filter(Boolean);
+  return clean.length ? clean : fallback;
+}
+
+/* ---------- ANONYMIZED CONTEXT (NEVER SENDS PATIENT NAME) ---------- */
 function buildContext(p, includeExam) {
   const v = p.vit || {};
   const vitLine = [v.pas||v.pad?`PA ${v.pas||'-'}/${v.pad||'-'} mmHg`:'', v.fc?`FC ${v.fc}/min`:'', v.fr?`FR ${v.fr}/min`:'', v.spo2?`SpO2 ${v.spo2}%`:'', v.t?`Temp ${v.t}°C`:'', v.glu?`Glucosa ${v.glu} mg/dL`:'', `AVPU ${v.avpu||'A'}`].filter(Boolean).join(', ');
-  const qaTxt = (p.qa || []).filter(q => q.ans || q.note).map(q => `- ${q.t} -> ${[q.ans, q.note].filter(Boolean).join(' | ')}`).join('\n');
+  const qaTxt = (p.qa || []).filter(q => (q.ansList?.length || q.ans || q.note)).map(q => {
+    const picked = (q.ansList && q.ansList.length) ? q.ansList.join(', ') : (q.ans || '');
+    return `- ${q.t} -> ${[picked, q.note].filter(Boolean).join(' | ')}`;
+  }).join('\n');
   const manTxt = (p.maneuvers || []).filter(m => m.res).map(m => `- ${m.titulo}: ${m.res.lbl}${m.res.note ? ' (' + m.res.note + ')' : ''}`).join('\n');
+  const examAll = [p.exam_chips?.length ? 'Hallazgos marcados: ' + p.exam_chips.join(', ') : '', p.exam_nota || ''].filter(Boolean).join('\n');
 
   return [
     `EXPEDIENTE ANONIMIZADO (${p.id}) · Fecha ${p.date}`,
@@ -298,7 +365,7 @@ function buildContext(p, includeExam) {
     `SIGNOS VITALES: ${vitLine || 'Pendientes'}`,
     qaTxt ? `RESPUESTAS A PREGUNTAS DIRIGIDAS:\n${qaTxt}` : '',
     includeExam && manTxt ? `RESULTADOS DE MANIOBRAS:\n${manTxt}` : '',
-    includeExam && p.exam_nota ? `EXAMEN FÍSICO COMPLETO:\n${p.exam_nota}` : ''
+    includeExam && examAll ? `EXAMEN FÍSICO COMPLETO:\n${examAll}` : ''
   ].filter(Boolean).join('\n\n');
 }
 
@@ -344,6 +411,26 @@ async function callAI(systemText, userText) {
   return out;
 }
 
+function syncDxFromPicks(p) {
+  if (!p?.plan?.diagnosticos) return;
+  const picked = p.plan.diagnosticos.filter(d => d.sel !== false);
+  p.dx_final = picked.map((d, i) => `${i + 1}. ${d.dx}`).join('\n');
+  const ta = document.querySelector('[data-pf="dx_final"]');
+  if (ta) ta.value = p.dx_final;
+}
+
+function syncRxFromPicks(p) {
+  if (!p?.plan) return;
+  const meds = (p.plan.tratamiento || []).filter(t => t.sel !== false).map((t, i) => `${i + 1}. ${t.farmaco} — ${t.dosis || ''}${t.seguridad ? ` (Seguridad: ${t.seguridad})` : ''}`);
+  const susp = (p.plan.desprescripcion || []).length ? `\nSUSPENDER / PRECAUCIÓN:\n- ${p.plan.desprescripcion.join('\n- ')}` : '';
+  const est = (p.plan.estudios_sugeridos || []).filter(e => e.sel !== false).map(e => e.estudio);
+  const estTxt = est.length ? `\nESTUDIOS SOLICITADOS:\n- ${est.join('\n- ')}` : '';
+  const cuid = p.plan.cuidados_familia ? `\nCUIDADOS EN CASA:\n${p.plan.cuidados_familia}` : '';
+  p.rx_final = [meds.join('\n'), susp, estTxt, cuid].filter(Boolean).join('\n').trim();
+  const ta = document.querySelector('[data-pf="rx_final"]');
+  if (ta) ta.value = p.rx_final;
+}
+
 async function runStage(stage) {
   const p = curP(); if (!p) return;
   if (!cleanKey(CFG.apiKey)) { toast('Primero conecta tu clave API en ⚙'); openCfg(); return; }
@@ -353,14 +440,26 @@ async function runStage(stage) {
   try {
     const out = await callAI(stage === 1 ? SYS_STAGE1 : SYS_STAGE2, buildContext(p, stage === 2));
     if (stage === 1) {
-      p.qa = (out.preguntas || []).map((q, i) => ({ ...q, id: q.id || `q_${i+1}`, ans: '', note: '' }));
-      p.maneuvers = (out.maniobras || []).map((m, i) => ({ ...m, id: m.id || `m_${i+1}`, orden: m.orden || i+1, res: null }));
+      p.qa = (out.preguntas || []).map((q, i) => ({
+        id: q.id || `q_${i+1}`, t: q.t || q.pregunta || '', why: q.why || q.por_que || '',
+        o: normOptions(q.o || q.opciones), ansList: [], note: ''
+      }));
+      p.maneuvers = (out.maniobras || []).map((m, i) => ({
+        id: m.id || `m_${i+1}`, grupo: m.grupo || '', orden: m.orden || i+1,
+        titulo: m.titulo || m.nombre || `Maniobra ${i+1}`, objetivo: m.objetivo || '',
+        como_hacerla: m.como_hacerla || m.instrucciones || '', que_buscas: m.que_buscas || '',
+        seguridad: m.seguridad || '', niveles: normLevels(m.niveles), res: null
+      }));
       ST.open.p4 = true;
       toast(`✔ ${p.qa.length} preguntas y ${p.maneuvers.length} maniobras listas.`);
     } else {
+      out.diagnosticos = (out.diagnosticos || []).map((d, i) => ({ prioridad: d.prioridad || i+1, dx: d.dx || d.diagnostico || String(d), sel: true }));
+      out.estudios_sugeridos = (out.estudios_sugeridos || []).map(e => ({ estudio: e.estudio || String(e), prioridad: e.prioridad || '', por_que: e.por_que || '', sel: true }));
+      out.tratamiento = (out.tratamiento || []).map(t => ({ farmaco: t.farmaco || String(t), dosis: t.dosis || '', seguridad: t.seguridad || '', sel: true }));
       p.plan = out;
-      if (out.diagnosticos?.length) p.dx_final = out.diagnosticos.map(d => `${d.prioridad||''}. ${d.dx}`).join('\n');
-      if (out.receta_final) p.rx_final = out.receta_final;
+      syncDxFromPicks(p);
+      p.rx_final = out.receta_final || '';
+      if (!p.rx_final) syncRxFromPicks(p);
       ST.open.p6 = true;
       toast('✔ Diagnóstico, plan y receta listos.');
     }
@@ -380,7 +479,7 @@ function renderHeader() {
 function renderPatList() {
   const cur = curP();
   document.getElementById('patList').innerHTML = DB.patients.map(p => `
-    <button type="button" class="pat-item ${cur&&p.id===cur.id?'on':''}" data-sel="${esc(p.id)}">
+    <button type="button" class="pat-item ${cur&&p.id===cur.id?'on':''}" data-selpat="${esc(p.id)}">
       <strong style="font-size:15px">${esc(p.name)}</strong>
       <div class="sm" style="margin-top:3px">${esc(ageTxt(p))} · ${p.sex||'—'} · ${esc(p.date||'')}</div>
       <div class="sm" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.motivo||'Sin motivo')}</div>
@@ -395,10 +494,10 @@ function renderMans(list) {
     return `${gh}<button type="button" class="man ${m.res?'done':''}" data-man="${esc(m.id)}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div style="display:flex;align-items:flex-start;min-width:0"><span class="mnum">${m.orden||i+1}</span><strong style="font-size:14px">${esc(m.titulo)}</strong></div>
-        <span class="badge ${m.res?'g':''}" style="flex-shrink:0">${m.res?'✔ Lista':'Paso a paso'}</span>
+        <span class="badge ${m.res?'g':''}" style="flex-shrink:0">${m.res?'✔ Lista':'Abrir'}</span>
       </div>
       <div class="sm" style="margin-top:4px">${esc(m.objetivo||'')}</div>
-      ${m.res ? `<div class="al g" style="margin:6px 0 0;padding:6px 8px;font-size:12.5px"><strong>${esc(m.res.lbl)}</strong>${m.res.note?' — '+esc(m.res.note):''}</div>` : ''}
+      ${m.res ? `<div class="al g" style="margin:6px 0 0;padding:6px 8px;font-size:12.5px"><strong>✔ ${esc(m.res.lbl)}</strong>${m.res.note?' — '+esc(m.res.note):''}</div>` : ''}
     </button>`;
   }).join('');
 }
@@ -412,7 +511,7 @@ function render() {
 
   document.getElementById('app').innerHTML = `
     <button type="button" class="strip ${connected?'':'warn'}" id="aiStrip">
-      <span>${connected ? `🟢 IA en vivo · ${esc(CFG.model)}` : '⚡ Conectar clave API (AQ....)'}</span>
+      <span>${connected ? `🟢 IA en vivo · ${esc(CFG.model)} · v1.2` : '⚡ Conectar clave API (AQ....) · v1.2'}</span>
       <span>${connected ? 'Cambiar ⚙' : 'Conectar →'}</span>
     </button>
 
@@ -485,25 +584,33 @@ function render() {
     <div class="acc-card ${ST.open.p4?'open':''}">
       <button type="button" class="acc-head" data-tog="p4"><strong>4. Preguntas y Maniobras (Paso a Paso)</strong><span class="acc-meta">${(p.qa||[]).length} preg · ${manDone}/${(p.maneuvers||[]).length} man</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
-        ${(p.qa||[]).length ? `<div><label class="f">Preguntas clave para paciente / familia</label>${p.qa.map((q,i)=>`<div class="box ${q.ans||q.note?'ok':''}">
-          <strong style="font-size:14px">${i+1}. ${esc(q.t)}</strong>
-          ${q.why?`<div class="sm" style="margin:3px 0 6px">${esc(q.why)}</div>`:''}
-          ${(q.o||[]).length?`<div class="chips" style="margin-bottom:6px">${q.o.map(o=>`<button type="button" class="chip ${q.ans===o?'on':''}" data-qa="${i}|${esc(o)}">${esc(o)}</button>`).join('')}</div>`:''}
-          <input type="text" data-qan="${i}" placeholder="Respuesta..." value="${esc(q.note||'')}" style="min-height:40px;padding:8px 10px">
-        </div>`).join('')}</div>` : ''}
-        <div><label class="f">Guía de maniobras en orden (toca cada una)</label>${renderMans(p.maneuvers||[])}</div>
+        ${(p.qa||[]).length ? `<div><label class="f">Preguntas clave (toca una o varias respuestas)</label>${p.qa.map((q,i)=>{
+          const list = Array.isArray(q.ansList) ? q.ansList : (q.ans ? [q.ans] : []);
+          const opts = normOptions(q.o);
+          return `<div class="box ${list.length||q.note?'ok':''}" data-qbox="${i}">
+            <strong style="font-size:14px">${i+1}. ${esc(q.t)}</strong>
+            ${q.why?`<div class="sm" style="margin:3px 0 7px">${esc(q.why)}</div>`:''}
+            <div class="chips" style="margin-bottom:7px">${opts.map((o,oi)=>`<button type="button" class="chip ${list.includes(o)?'on':''}" data-qi="${i}" data-oi="${oi}">${esc(o)}</button>`).join('')}</div>
+            <input type="text" data-qan="${i}" placeholder="Detalle o respuesta libre..." value="${esc(q.note||'')}" style="min-height:40px;padding:8px 10px">
+          </div>`;
+        }).join('')}</div>` : ''}
+        <div><label class="f">Guía de maniobras en orden (toca cada una para abrir y puntuar)</label>${renderMans(p.maneuvers||[])}</div>
       </div>
     </div>
 
-    <!-- 5. EXAMEN FÍSICO (APARTE) -->
+    <!-- 5. EXAMEN FÍSICO (APARTE — CON CHIPS RÁPIDOS TÁCTILES) -->
     <div class="acc-card ${ST.open.p5?'open':''}">
-      <button type="button" class="acc-head" data-tog="p5"><strong>5. Examen Físico (Aparte)</strong><span class="acc-meta">${p.exam_nota?'Registrado':'Pendiente'}</span><span class="acc-chev">▼</span></button>
+      <button type="button" class="acc-head" data-tog="p5"><strong>5. Examen Físico (Aparte)</strong><span class="acc-meta">${p.exam_nota||p.exam_chips?.length?'Registrado':'Pendiente'}</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
+        <div>
+          <label class="f">Hallazgos frecuentes (toque rápido)</label>
+          <div class="chips">${EXAM_CHIPS.map((c,ci)=>`<button type="button" class="chip ${(p.exam_chips||[]).includes(c)?'on':''}" data-exchip="${ci}">${esc(c)}</button>`).join('')}</div>
+        </div>
         <div class="row">
           <button type="button" class="btn btn-s btn-sm mic" data-mic="exam" style="flex:1">🎤 Dictar examen</button>
           ${manDone ? `<button type="button" class="btn btn-g btn-sm" id="btnBringMans" style="flex:1">↳ Traer ${manDone} maniobra(s)</button>` : ''}
         </div>
-        <div><label class="f">Hallazgos completos del examen físico</label><textarea data-pf="exam_nota" style="min-height:135px" placeholder="Inspección, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
+        <div><label class="f">Nota completa del examen físico</label><textarea data-pf="exam_nota" style="min-height:125px" placeholder="Inspección, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
       </div>
     </div>
 
@@ -514,18 +621,42 @@ function render() {
       <div class="sm" style="margin-top:6px">Integra todo tu caso en diagnósticos priorizados, banderas rojas, plan costo-beneficio para Guatemala y receta editable.</div>
     </div>
 
-    <!-- 6. DIAGNÓSTICO, PLAN Y RECETA -->
+    <!-- 6. DIAGNÓSTICO, PLAN Y RECETA (TARJETAS SELECCIONABLES AL TOQUE) -->
     <div class="acc-card ${ST.open.p6?'open':''}">
       <button type="button" class="acc-head" data-tog="p6"><strong>6. Diagnóstico, Plan y Receta</strong><span class="acc-meta">${pl?.diagnosticos?.length?pl.diagnosticos.length+' dx':'Pendiente'}</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
         ${pl?.integracion ? `<div class="al b" style="margin:0"><strong>Integración clínica:</strong> ${esc(pl.integracion)}</div>` : ''}
         ${pl?.apunte_colega ? `<div class="al y" style="margin:0"><strong>Apunte de colega:</strong> ${esc(pl.apunte_colega)}</div>` : ''}
         ${(pl?.banderas_rojas||[]).length ? `<div><label class="f">Banderas rojas y candados</label>${pl.banderas_rojas.map(r=>`<div class="box crit"><strong>${esc(r.titulo)}</strong><div class="sm" style="color:var(--red);margin-top:2px">${esc(r.accion||'')}</div></div>`).join('')}</div>` : ''}
-        ${(pl?.diagnosticos||[]).length ? `<div><label class="f">Impresión diagnóstica ordenada</label>${pl.diagnosticos.map(d=>`<div class="box"><strong>#${d.prioridad||''} ${esc(d.dx)}</strong></div>`).join('')}</div>` : ''}
-        ${(pl?.estudios_sugeridos||[]).length ? `<div><label class="f">Estudios sugeridos (Guatemala)</label>${pl.estudios_sugeridos.map(e=>`<div class="box"><strong>${esc(e.estudio)}</strong> <span class="badge">${esc(e.prioridad||'')}</span><div class="sm">${esc(e.por_que||'')}</div></div>`).join('')}</div>` : ''}
+
+        ${(pl?.diagnosticos||[]).length ? `<div>
+          <label class="f">Impresión diagnóstica (toca para incluir/quitar de tu diagnóstico final)</label>
+          ${pl.diagnosticos.map((d,i)=>`<button type="button" class="pick ${d.sel!==false?'on':''}" data-pickdx="${i}">
+            <span class="chk">✔</span>
+            <span class="ptxt"><strong>#${d.prioridad||i+1} ${esc(d.dx)}</strong></span>
+          </button>`).join('')}
+        </div>` : ''}
+
+        ${(pl?.estudios_sugeridos||[]).length ? `<div>
+          <label class="f">Estudios sugeridos (toca para incluir/quitar)</label>
+          ${pl.estudios_sugeridos.map((e,i)=>`<button type="button" class="pick ${e.sel!==false?'on':''}" data-pickest="${i}">
+            <span class="chk">✔</span>
+            <span class="ptxt"><strong>${esc(e.estudio)} ${e.prioridad?`<span class="badge">${esc(e.prioridad)}</span>`:''}</strong><span class="sm">${esc(e.por_que||'')}</span></span>
+          </button>`).join('')}
+        </div>` : ''}
+
         ${(pl?.desprescripcion||[]).length ? `<div><label class="f">Desprescripción</label>${pl.desprescripcion.map(s=>`<div class="al r" style="margin-bottom:5px">✖ ${esc(s)}</div>`).join('')}</div>` : ''}
-        ${(pl?.tratamiento||[]).length ? `<div><label class="f">Plan terapéutico</label>${pl.tratamiento.map(t=>`<div class="box"><strong>${esc(t.farmaco)}</strong> — ${esc(t.dosis||'')}${t.seguridad?`<div class="sm" style="color:var(--amb);margin-top:2px">Seguridad: ${esc(t.seguridad)}</div>`:''}</div>`).join('')}</div>` : ''}
+
+        ${(pl?.tratamiento||[]).length ? `<div>
+          <label class="f">Plan terapéutico (toca para incluir/quitar de tu receta)</label>
+          ${pl.tratamiento.map((t,i)=>`<button type="button" class="pick ${t.sel!==false?'on':''}" data-picktx="${i}">
+            <span class="chk">✔</span>
+            <span class="ptxt"><strong>${esc(t.farmaco)} — ${esc(t.dosis||'')}</strong>${t.seguridad?`<span class="sm" style="color:var(--amb)">Seguridad: ${esc(t.seguridad)}</span>`:''}</span>
+          </button>`).join('')}
+        </div>` : ''}
+
         ${pl?.cuidados_familia ? `<div class="box ok"><strong>Cuidados y dieta para la familia</strong><div class="sm" style="margin-top:3px">${esc(pl.cuidados_familia)}</div></div>` : ''}
+
         <div><label class="f">Diagnóstico final (editable)</label><textarea data-pf="dx_final" placeholder="Diagnóstico final...">${esc(p.dx_final)}</textarea></div>
         <div><label class="f">Receta e indicaciones finales (editable)</label><textarea data-pf="rx_final" style="min-height:135px" placeholder="Receta lista para entregar...">${esc(p.rx_final)}</textarea></div>
         <div class="grid2">
@@ -540,12 +671,14 @@ function render() {
   document.getElementById('aiStrip').onclick = openCfg;
   const bm = document.getElementById('btnBringMans');
   if (bm) bm.onclick = () => {
-    const lines = (p.maneuvers||[]).filter(m => m.res).map(m => `• ${m.titulo}: ${m.res.lbl}${m.res.note ? ' — ' + m.res.note : ''}`);
-    p.exam_nota = (p.exam_nota ? p.exam_nota + '\n' : '') + lines.join('\n');
+    const existing = p.exam_nota || '';
+    const fresh = (p.maneuvers||[]).filter(m => m.res).map(m => `• ${m.titulo}: ${m.res.lbl}${m.res.note ? ' — ' + m.res.note : ''}`).filter(line => !existing.includes(line));
+    if (!fresh.length) { toast('Esas maniobras ya están en tu Examen Físico.'); return; }
+    p.exam_nota = (existing ? existing + '\n' : '') + fresh.join('\n');
     saveDB(true);
     const ta = document.querySelector('[data-pf="exam_nota"]');
     if (ta) ta.value = p.exam_nota;
-    toast('Hallazgos pasados al Examen Físico.');
+    toast(`✔ ${fresh.length} maniobra(s) agregada(s) al Examen Físico.`);
   };
 }
 
@@ -559,19 +692,46 @@ function openCfg() {
 }
 function openMan(id) {
   const m = (curP()?.maneuvers||[]).find(x => x.id === id); if (!m) return;
+  m.niveles = normLevels(m.niveles);
   ST.manId = id; const r = m.res || { idx: null, note: '' };
+  ST.manSel = r.idx === null ? null : r.idx;
   document.getElementById('manTitle').textContent = m.titulo;
   document.getElementById('manBody').innerHTML = `
     <div class="al b"><strong>Objetivo:</strong> ${esc(m.objetivo||'')}</div>
     <div class="box"><strong>Paso a paso (en domicilio)</strong><div style="white-space:pre-line;font-size:14px;margin-top:6px;line-height:1.5">${esc(m.como_hacerla||'')}</div></div>
     ${m.que_buscas ? `<div class="al g"><strong>Qué buscas:</strong><div style="white-space:pre-line;margin-top:3px">${esc(m.que_buscas)}</div></div>` : ''}
     ${m.seguridad ? `<div class="al r"><strong>Seguridad / criterio de paro:</strong> ${esc(m.seguridad)}</div>` : ''}
-    <label class="f" style="margin-top:8px">Tu hallazgo</label>
-    <div id="mLvls">${(m.niveles||[]).map((lv,i)=>`<button type="button" class="lvl ${r.idx===i?'on':''}" data-plvl="${i}"><strong>${esc(lv.etiqueta)}</strong><span>${esc(lv.desc||'')}</span></button>`).join('')}</div>
-    <div class="row" style="justify-content:space-between;margin:8px 0 4px"><label class="f" style="margin:0">Nota (opcional)</label><button type="button" class="btn btn-s btn-sm mic" data-mic="man">🎤 Dictar</button></div>
+    <label class="f" style="margin-top:10px">Toca tu hallazgo (puedes elegir uno y además escribir nota abajo)</label>
+    <div id="mLvls">${m.niveles.map((lv,i)=>`<button type="button" class="lvl ${ST.manSel===i?'on':''}" data-plvl="${i}">
+      <span class="rd">✔</span>
+      <span class="lt"><strong>${esc(lv.etiqueta)}</strong>${lv.desc?`<span>${esc(lv.desc)}</span>`:''}</span>
+    </button>`).join('')}</div>
+    <div id="mPickedTxt" class="sm" style="margin:4px 0 8px;font-weight:700;color:var(--acc)">${ST.manSel!==null && m.niveles[ST.manSel] ? '✔ Seleccionado: ' + esc(m.niveles[ST.manSel].etiqueta) : 'Ninguna opción seleccionada todavía'}</div>
+    <div class="row" style="justify-content:space-between;margin:6px 0 4px"><label class="f" style="margin:0">Nota específica (opcional)</label><button type="button" class="btn btn-s btn-sm mic" data-mic="man">🎤 Dictar</button></div>
     <textarea id="mNote" placeholder="Detalles encontrados...">${esc(r.note||'')}</textarea>`;
-  document.getElementById('manSh').dataset.sel = r.idx === null ? '' : String(r.idx);
+
+  // Direct click binding on every finding option (bulletproof on Android Chrome & iOS Safari)
+  document.querySelectorAll('#mLvls .lvl').forEach(btn => {
+    btn.onclick = ev => {
+      ev.stopPropagation();
+      const idx = Number(btn.dataset.plvl);
+      ST.manSel = idx;
+      document.querySelectorAll('#mLvls .lvl').forEach(b => b.classList.toggle('on', b === btn));
+      const lbl = m.niveles[idx]?.etiqueta || '';
+      const pt = document.getElementById('mPickedTxt');
+      if (pt) pt.textContent = '✔ Seleccionado: ' + lbl;
+    };
+  });
   document.getElementById('manSh').classList.add('open');
+}
+
+function saveCurrentManeuver() {
+  const m = (curP()?.maneuvers||[]).find(x => x.id === ST.manId); if (!m) return;
+  const idx = ST.manSel;
+  const note = document.getElementById('mNote').value.trim();
+  if (idx === null && !note) { toast('Toca una opción de hallazgo o escribe una nota.'); return; }
+  m.res = { idx, lbl: idx !== null && m.niveles[idx] ? m.niveles[idx].etiqueta : 'Nota registrada', note };
+  saveDB(true); document.getElementById('manSh').classList.remove('open'); render(); toast('✔ Hallazgo guardado.');
 }
 
 let recog = null;
@@ -592,18 +752,20 @@ function startMic(btn, target) {
 }
 
 let toastT;
-function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2800); }
+function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
 function copyTxt(t, msg='Copiado.') {
   const fb = () => { const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast(msg);}catch{toast('No se pudo copiar.');} document.body.removeChild(ta); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(()=>toast(msg), fb); else fb();
 }
 
-/* ---------- EVENTS (ZERO RESIZE RE-RENDER, ZERO FOCUS LOSS) ---------- */
+/* ---------- EVENTS (IN-PLACE VISUAL TOGGLES — INSTANT TOUCH FEEDBACK) ---------- */
 document.getElementById('btnPats').onclick = () => { renderPatList(); document.getElementById('patSh').classList.add('open'); };
 document.getElementById('btnNew').onclick = openNew;
 document.getElementById('btnNewInList').onclick = () => { document.getElementById('patSh').classList.remove('open'); openNew(); };
 document.getElementById('btnCfg').onclick = openCfg;
 document.getElementById('togKey').onclick = () => { const i=document.getElementById('cfgKey'); i.type=i.type==='password'?'text':'password'; };
+document.getElementById('saveMan').onclick = saveCurrentManeuver;
+document.getElementById('saveManTop').onclick = saveCurrentManeuver;
 
 document.getElementById('npForm').onsubmit = e => {
   e.preventDefault();
@@ -615,18 +777,11 @@ document.getElementById('npForm').onsubmit = e => {
     motivo: document.getElementById('npMot').value.trim(), hea: '', medicinas_casa: '',
     ant_medicos: '', ant_estudios: '', ant_quir_hab: '', alergias: '', gineco: '',
     vit: { pas:'', pad:'', fc:'', fr:'', spo2:'', t:'', glu:'', avpu:'A' },
-    qa: [], maneuvers: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
+    qa: [], maneuvers: [], exam_chips: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
   };
   DB.patients.unshift(np); ST.patId = np.id;
   ST.open = { p1:true, p2:true, p3:true, p4:true, p5:true, p6:false };
   saveDB(true); document.getElementById('newSh').classList.remove('open'); render(); toast('Paciente creado.');
-};
-
-document.getElementById('saveMan').onclick = () => {
-  const m = (curP()?.maneuvers||[]).find(x => x.id === ST.manId); if (!m) return;
-  const raw = document.getElementById('manSh').dataset.sel, idx = raw === '' ? null : Number(raw), note = document.getElementById('mNote').value.trim();
-  m.res = { idx, lbl: idx !== null && m.niveles[idx] ? m.niveles[idx].etiqueta : 'Nota registrada', note };
-  saveDB(true); document.getElementById('manSh').classList.remove('open'); render(); toast('Hallazgo guardado.');
 };
 
 document.getElementById('btnTestSave').onclick = async () => {
@@ -653,16 +808,77 @@ document.addEventListener('click', e => {
   const cl = e.target.closest('[data-close]'); if (cl) { document.getElementById(cl.dataset.close)?.classList.remove('open'); return; }
   if (e.target.classList.contains('sh-bg')) { e.target.classList.remove('open'); return; }
   const tog = e.target.closest('[data-tog]'); if (tog) { const k=tog.dataset.tog; ST.open[k]=!ST.open[k]; tog.closest('.acc-card')?.classList.toggle('open', ST.open[k]); return; }
-  const sel = e.target.closest('[data-sel]'); if (sel) { ST.patId=sel.dataset.sel; document.getElementById('patSh').classList.remove('open'); render(); return; }
+  const sel = e.target.closest('[data-selpat]'); if (sel) { ST.patId=sel.dataset.selpat; document.getElementById('patSh').classList.remove('open'); render(); return; }
   const stg = e.target.closest('[data-stage]'); if (stg) { runStage(Number(stg.dataset.stage)); return; }
   const man = e.target.closest('[data-man]'); if (man) { openMan(man.dataset.man); return; }
-  const lvl = e.target.closest('[data-plvl]'); if (lvl) { document.getElementById('manSh').dataset.sel=lvl.dataset.plvl; document.querySelectorAll('#mLvls .lvl').forEach(b=>b.classList.toggle('on',b===lvl)); return; }
+
+  // Maneuver finding level tap -> instant high-contrast selection
+  const lvl = e.target.closest('[data-plvl]');
+  if (lvl) {
+    ST.manSel = Number(lvl.dataset.plvl);
+    document.querySelectorAll('#mLvls .lvl').forEach(b => b.classList.toggle('on', b === lvl));
+    return;
+  }
+
+  // Directed QA chip tap -> instant in-place toggle (supports multiple picks without DOM jump!)
+  const qbtn = e.target.closest('[data-qi]');
+  if (qbtn) {
+    const p = curP(), qi = Number(qbtn.dataset.qi), oi = Number(qbtn.dataset.oi);
+    const q = p?.qa?.[qi]; if (!q) return;
+    const opts = normOptions(q.o), val = opts[oi]; if (!val) return;
+    q.ansList = Array.isArray(q.ansList) ? q.ansList : (q.ans ? [q.ans] : []);
+    const pos = q.ansList.indexOf(val);
+    if (pos >= 0) q.ansList.splice(pos, 1); else q.ansList.push(val);
+    qbtn.classList.toggle('on', pos < 0);
+    qbtn.closest('[data-qbox]')?.classList.toggle('ok', !!(q.ansList.length || q.note));
+    saveDB(true);
+    return;
+  }
+
+  // Quick physical exam chip tap -> instant in-place toggle
+  const exc = e.target.closest('[data-exchip]');
+  if (exc) {
+    const p = curP(), val = EXAM_CHIPS[Number(exc.dataset.exchip)]; if (!p || !val) return;
+    p.exam_chips = p.exam_chips || [];
+    const pos = p.exam_chips.indexOf(val);
+    if (pos >= 0) p.exam_chips.splice(pos, 1); else p.exam_chips.push(val);
+    exc.classList.toggle('on', pos < 0);
+    saveDB(true);
+    return;
+  }
+
+  // Selectable Diagnosis / Study / Treatment cards in Section 6 -> instant toggle + sync textareas!
+  const pdx = e.target.closest('[data-pickdx]');
+  if (pdx) {
+    const p = curP(), d = p?.plan?.diagnosticos?.[Number(pdx.dataset.pickdx)]; if (!d) return;
+    d.sel = d.sel === false ? true : false;
+    pdx.classList.toggle('on', d.sel !== false);
+    syncDxFromPicks(p); saveDB(true);
+    return;
+  }
+  const pest = e.target.closest('[data-pickest]');
+  if (pest) {
+    const p = curP(), x = p?.plan?.estudios_sugeridos?.[Number(pest.dataset.pickest)]; if (!x) return;
+    x.sel = x.sel === false ? true : false;
+    pest.classList.toggle('on', x.sel !== false);
+    syncRxFromPicks(p); saveDB(true);
+    return;
+  }
+  const ptx = e.target.closest('[data-picktx]');
+  if (ptx) {
+    const p = curP(), t = p?.plan?.tratamiento?.[Number(ptx.dataset.picktx)]; if (!t) return;
+    t.sel = t.sel === false ? true : false;
+    ptx.classList.toggle('on', t.sel !== false);
+    syncRxFromPicks(p); saveDB(true);
+    return;
+  }
+
   const mic = e.target.closest('[data-mic]'); if (mic) { startMic(mic, mic.dataset.mic); return; }
-  const qa = e.target.closest('[data-qa]'); if (qa) { const i=qa.dataset.qa.indexOf('|'), idx=+qa.dataset.qa.slice(0,i), val=qa.dataset.qa.slice(i+1); const p=curP(); p.qa[idx].ans=p.qa[idx].ans===val?'':val; saveDB(true); render(); return; }
   const cp = e.target.closest('[data-cp]'); if (cp) {
     const p = curP(), c = cp.dataset.cp, v = p.vit||{};
+    const examFull = [p.exam_chips?.length ? p.exam_chips.join(', ') : '', p.exam_nota || ''].filter(Boolean).join('\n');
     if (c === 'rx') copyTxt(`RECETA MÉDICA\nPaciente: ${p.name} (${ageTxt(p)})\nFecha: ${p.date}\n\n${p.rx_final||''}`, '📋 Receta copiada.');
-    else if (c === 'soap') copyTxt(`SOAP (${p.date})\nPaciente: ${p.name} · ${ageTxt(p)} · ${p.sex||'-'}\nS: ${p.motivo}\n${p.hea}\nO: PA ${v.pas||'-'}/${v.pad||'-'} FC ${v.fc||'-'} FR ${v.fr||'-'} SpO2 ${v.spo2||'-'}% T ${v.t||'-'}\n${p.exam_nota}\nA: ${p.dx_final}\nP: ${p.rx_final}`, '📋 SOAP copiado.');
+    else if (c === 'soap') copyTxt(`SOAP (${p.date})\nPaciente: ${p.name} · ${ageTxt(p)} · ${p.sex||'-'}\nS: ${p.motivo}\n${p.hea}\nO: PA ${v.pas||'-'}/${v.pad||'-'} FC ${v.fc||'-'} FR ${v.fr||'-'} SpO2 ${v.spo2||'-'}% T ${v.t||'-'}\n${examFull}\nA: ${p.dx_final}\nP: ${p.rx_final}`, '📋 SOAP copiado.');
     else copyTxt(`SIGNOS DE ALARMA (Ir a emergencia hoy mismo si presenta):\n- ${(p.plan?.signos_alarma||['Falta de aire intensa, labios morados, desmayo, dolor de pecho, confusión o empeoramiento rápido.']).join('\n- ')}`, '📋 Hoja de alarma copiada.');
   }
 });
