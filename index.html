@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0e6f7a">
-<title>Brújula Clínica · Fase 1</title>
+<title>Brújula Clínica · v1.3</title>
 <style>
 :root{
   --bg:#f1f5f7;--surface:#fff;--s2:#f6fafb;--ink:#0f2229;--ink2:#314851;--mute:#5b727a;
@@ -15,6 +15,7 @@
   --amb:#8a5300;--ambb:#fff7e0;--ambl:#f2d68d;
   --grn:#126b3d;--grnb:#e7f6ee;--grnl:#b6e0c8;
   --blu:#1a4f8b;--blub:#eaf2fb;--blul:#c2d9f2;
+  --pur:#5b21b6;--purb:#f3e8ff;--purl:#d8b4fe;
   --rad:14px;--sh:0 1px 2px rgba(15,34,41,.06),0 3px 10px rgba(15,34,41,.04);
 }
 @media (prefers-color-scheme:dark){
@@ -24,6 +25,7 @@
     --line:#253940;--acc:#3eb8c4;--acc2:#54cad6;--accs:#143439;
     --red:#ff968b;--redb:#381816;--redl:#6e2d29;--amb:#f4c564;--ambb:#34280d;--ambl:#664d19;
     --grn:#78daa0;--grnb:#113020;--grnl:#225d3e;--blu:#8abbf2;--blub:#14283f;--blul:#264b75;
+    --pur:#c4b5fd;--purb:#2e1065;--purl:#5b21b6;
   }
 }
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -43,12 +45,24 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .pat-btn .t2{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .top-r{display:flex;gap:6px;flex-shrink:0}
 
-/* Layout — extra bottom padding so Netlify badge NEVER covers bottom controls */
+/* Layout — cleared above Netlify badge */
 .page{width:100%;max-width:680px;margin:0 auto;padding:10px 12px calc(110px + env(safe-area-inset-bottom,0px))}
 .stack{display:flex;flex-direction:column;gap:10px;min-width:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .row{display:flex;align-items:center;gap:7px;min-width:0}
 .row > *{min-width:0}
+
+/* Mode Toggle Bar (Gratis vs Pago) */
+.mode-bar{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:8px;box-shadow:var(--sh);
+}
+.mode-btn{
+  border:1.5px solid transparent;border-radius:9px;padding:8px 6px;background:transparent;color:var(--mute);
+  font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;min-height:38px;
+}
+.mode-btn.on-free{background:var(--grnb);border-color:var(--grnl);color:var(--grn)}
+.mode-btn.on-paid{background:var(--purb);border-color:var(--purl);color:var(--pur)}
 
 /* Status strip & Cards */
 .strip{
@@ -57,6 +71,7 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
   font-size:13px;font-weight:650;border:1px solid var(--grnl);background:var(--grnb);color:var(--grn);
 }
 .strip.warn{border-color:var(--ambl);background:var(--ambb);color:var(--amb)}
+.strip.paid{border-color:var(--purl);background:var(--purb);color:var(--pur)}
 .acc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
 .acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;background:var(--surface);border:0;color:var(--ink);cursor:pointer;text-align:left}
 .acc-head strong{font-size:14.5px;font-weight:750}
@@ -67,7 +82,9 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .acc-card.open .acc-body{display:block;padding-top:12px}
 
 .cta-card{background:linear-gradient(135deg,var(--accs),var(--surface));border:1.5px solid var(--acc);border-radius:var(--rad);padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh)}
+.cta-card.paid{background:linear-gradient(135deg,var(--purb),var(--surface));border-color:var(--pur)}
 .cta-tag{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--acc);margin-bottom:6px;text-transform:uppercase}
+.cta-card.paid .cta-tag{color:var(--pur)}
 
 /* Inputs (16px prevents mobile auto-zoom) */
 label.f{display:block;font-size:12.5px;font-weight:650;color:var(--mute);margin-bottom:4px}
@@ -85,16 +102,18 @@ textarea{min-height:90px;resize:vertical}
 .vit input:focus,.vit select:focus{box-shadow:none}
 .vit:focus-within{border-color:var(--acc);background:var(--surface);box-shadow:0 0 0 2px var(--accs)}
 
-/* Buttons & High-Contrast Tappable Chips */
+/* Buttons & Chips */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:11px 14px;font-size:14.5px;font-weight:650;cursor:pointer;border:1px solid transparent;min-height:44px;white-space:nowrap}
 .btn-p{background:var(--acc);color:#fff}
 .btn-p:active{background:var(--acc2);transform:scale(.99)}
-.btn-p:disabled{opacity:.55}
+.btn-p:disabled,.btn-pur:disabled,.mic:disabled{opacity:.55}
+.btn-pur{background:var(--pur);color:#fff}
 .btn-s{background:var(--accs);color:var(--acc)}
 .btn-g{background:var(--s2);color:var(--ink2);border-color:var(--line)}
 .btn-sm{padding:7px 11px;font-size:13px;min-height:36px;border-radius:9px}
 .btn-blk{width:100%;white-space:normal;text-align:center}
-.mic.rec{background:var(--red);color:#fff}
+.mic.rec{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.78}}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
@@ -106,23 +125,18 @@ textarea{min-height:90px;resize:vertical}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(14,111,122,.28)}
 .chip.on::before{content:"✔ ";font-weight:800}
 
-/* Interactive Selectable Cards (Diagnosticos / Estudios / Tratamiento / Hallazgos) */
+/* Selectable cards */
 .pick{
   width:100%;text-align:left;padding:12px 13px;margin-bottom:8px;border:1.5px solid var(--line);
   border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer;display:flex;align-items:flex-start;gap:10px;
-  transition:background .12s,border-color .12s;
 }
-.pick:active{transform:scale(.99)}
-.pick .chk{
-  width:22px;height:22px;border-radius:7px;border:2px solid var(--mute);flex-shrink:0;margin-top:1px;
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:transparent;background:var(--surface);
-}
+.pick .chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--mute);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:transparent;background:var(--surface)}
 .pick.on{border-color:var(--acc);background:var(--accs)}
 .pick.on .chk{background:var(--acc);border-color:var(--acc);color:#fff}
 .pick .ptxt{flex:1;min-width:0;word-break:break-word}
 .pick strong{display:block;font-size:14px}
 
-/* Boxes & Alerts */
+/* Alerts & Boxes */
 .al{padding:11px 12px;border-radius:11px;font-size:13.5px;margin-bottom:8px;border:1px solid transparent;line-height:1.45;word-break:break-word}
 .al.r{background:var(--redb);color:var(--red);border-color:var(--redl)}
 .al.y{background:var(--ambb);color:var(--amb);border-color:var(--ambl)}
@@ -141,22 +155,17 @@ textarea{min-height:90px;resize:vertical}
 .mnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:750;flex-shrink:0;margin-right:7px}
 .mgrp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:8px 0 6px}
 
-/* Bottom Sheets — high z-index + top action button + cleared bottom padding above Netlify badge */
+/* Bottom Sheets — cleared above Netlify badge */
 .sh-bg{position:fixed;inset:0;background:rgba(10,20,24,.6);z-index:2147483000;display:none;align-items:flex-end;justify-content:center}
 .sh-bg.open{display:flex}
 .sh{width:100%;max-width:600px;max-height:92svh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .sh-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
 .sh-h h2{margin:0;font-size:15.5px;font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sh-b{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.sh-b{padding:14px 16px calc(64px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
 .sh-f{padding:12px 16px calc(76px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;background:var(--s2);flex-shrink:0}
 
 /* High-contrast Maneuver Finding Buttons */
-.lvl{
-  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:13px;margin-bottom:8px;
-  border:1.5px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer;
-  transition:background .12s,border-color .12s,color .12s;
-}
-.lvl:active{transform:scale(.99)}
+.lvl{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:13px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer}
 .lvl .rd{width:22px;height:22px;border-radius:99px;border:2px solid var(--mute);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:transparent;background:var(--surface)}
 .lvl .lt{flex:1;min-width:0}
 .lvl strong{display:block;font-size:14.5px;margin-bottom:2px}
@@ -225,7 +234,7 @@ textarea{min-height:90px;resize:vertical}
   </div>
 </div></div>
 
-<!-- SHEET: MANIOBRA PASO A PASO (Save button ALSO in top header so nothing at bottom can block it!) -->
+<!-- SHEET: MANIOBRA PASO A PASO -->
 <div class="sh-bg" id="manSh"><div class="sh">
   <div class="sh-h">
     <button type="button" class="btn btn-g btn-sm" data-close="manSh">Cancelar</button>
@@ -239,28 +248,70 @@ textarea{min-height:90px;resize:vertical}
   </div>
 </div></div>
 
-<!-- SHEET: CONFIGURACIÓN IA -->
+<!-- SHEET: CONFIGURACIÓN IA (HELIUM + PAGO POR USO + DICTADO IA) -->
 <div class="sh-bg" id="cfgSh"><div class="sh">
-  <div class="sh-h"><h2>Conexión IA · Fase 1</h2><button type="button" class="btn btn-g btn-sm" data-close="cfgSh">Cerrar</button></div>
+  <div class="sh-h"><h2>Modelos IA y Pago · v1.3</h2><button type="button" class="btn btn-g btn-sm" data-close="cfgSh">Cerrar</button></div>
   <div class="sh-b stack">
-    <div class="al b" style="margin:0"><strong>Privacidad:</strong> El nombre del paciente nunca se envía a Google; solo viaja su código interno y los datos clínicos.</div>
+    <div class="al b" style="margin:0">
+      <strong>Control de gasto:</strong> Usa <strong>🟢 Gratis</strong> (Q 0.00) en consultas simples o <strong>💎 Pago</strong> (<strong>Gemini Helium</strong> ~Q 0.60/consulta o <strong>Neon</strong> ~Q 1.50/consulta). El dictado médico IA cuesta <strong>&lt; Q 0.01/min</strong>.
+    </div>
+
+    <div class="box">
+      <div class="row" style="justify-content:space-between">
+        <strong>Consumo estimado (<span id="cfgMonth"></span>)</strong>
+        <button type="button" class="btn btn-g btn-sm" id="btnResetCost">Reiniciar</button>
+      </div>
+      <div style="font-size:18px;font-weight:800;margin-top:4px;color:var(--acc)" id="cfgSpentTxt">Q 0.00 / Q 15.00</div>
+      <div class="sm" id="cfgCallsTxt">0 llamadas en modo pago este mes</div>
+    </div>
+
     <div>
-      <label class="f">Tu clave API de Google AI Studio (<code>AQ....</code>)</label>
+      <label class="f">Clave API · Modo Gratis (<code>AQ....</code>)</label>
       <div class="row">
-        <input type="password" id="cfgKey" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AQ...." style="flex:1">
-        <button type="button" class="btn btn-g btn-sm" id="togKey" style="flex-shrink:0">Ver</button>
+        <input type="password" id="cfgKeyFree" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AQ...." style="flex:1">
+        <button type="button" class="btn btn-g btn-sm" data-togeye="cfgKeyFree" style="flex-shrink:0">Ver</button>
       </div>
     </div>
     <div>
-      <label class="f">Modelo activo</label>
-      <select id="cfgMod">
-        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Gratis — aprobado en Fase 0)</option>
-        <option value="gemini-4-hydrogen">gemini-4-hydrogen (Rápido)</option>
+      <label class="f">Modelo · Modo Gratis</label>
+      <select id="cfgModFree">
+        <option value="gemini-helium">gemini-helium (Nuevo · alta inteligencia · gratis/pago)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ligero · probado Fase 0)</option>
         <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-        <option value="gemini-4-neon">gemini-4-neon (Pago por uso — máxima profundidad)</option>
       </select>
     </div>
-    <button type="button" class="btn btn-p btn-blk" id="btnTestSave">⚡ Probar conexión y Guardar</button>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px">
+      <label class="f">Clave API · Modo Pago (opcional si tu clave principal ya tiene facturación activa)</label>
+      <div class="row">
+        <input type="password" id="cfgKeyPaid" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pega aquí tu clave con facturación o déjala vacía" style="flex:1">
+        <button type="button" class="btn btn-g btn-sm" data-togeye="cfgKeyPaid" style="flex-shrink:0">Ver</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label class="f">Modelo · Modo Pago</label>
+        <select id="cfgModPaid">
+          <option value="gemini-helium">gemini-helium (Óptimo · ~$1.50/$7.50)</option>
+          <option value="gemini-4-neon">gemini-4-neon (Máximo · ~$3/$15)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra barato · ~$0.30/$2.50)</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">Tope mensual (Q)</label>
+        <input type="number" inputmode="decimal" id="cfgCapQ" value="15">
+      </div>
+    </div>
+
+    <div>
+      <label class="f">Motor de Dictado Médico por Voz</label>
+      <select id="cfgDictMode">
+        <option value="ai">🎙 Dictado Médico IA (continuo, corrige "narinas", &lt;Q0.01/min)</option>
+        <option value="browser">Micrófono del celular (sin usar IA)</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn btn-p btn-blk" id="btnTestSave">⚡ Probar modo activo y Guardar</button>
     <div id="cfgMsg" style="margin-bottom:50px"></div>
   </div>
 </div></div>
@@ -269,9 +320,13 @@ textarea{min-height:90px;resize:vertical}
 
 <script>
 /* ==========================================================================
-   BRÚJULA CLÍNICA · FASE 1.1 — INTERACCIÓN TÁCTIL COMPLETA + ZONA LIBRE DE BADGE
+   BRÚJULA CLÍNICA · FASE 1.3
+   - Gemini Helium (gemini-helium) + Gemini 4 Neon + Gemini 3.5 Flash-Lite
+   - Selector Dual: Gratis (Q0) vs Pago por uso con tope mensual configurable
+   - Reintento automático ante HTTP 503/429 o señal inestable
+   - Dictado Médico IA continuo (MediaRecorder -> Gemini) + fallback offline
    ========================================================================== */
-const LS_CFG = 'bc_f1_cfg', LS_DB = 'bc_f1_db';
+const LS_CFG = 'bc_f2_cfg', LS_DB = 'bc_f1_db';
 const EXAM_CHIPS = [
   'Consciente y orientado', 'Palidez conjuntival', 'Cianosis labial',
   'Ingurgitación yugular', 'Campos pulmonares limpios', 'Crepitantes basales',
@@ -282,11 +337,24 @@ const EXAM_CHIPS = [
 function loadLS(k, fb) { try { const r = localStorage.getItem(k); return r ? Object.assign(structuredClone(fb), JSON.parse(r)) : structuredClone(fb); } catch { return structuredClone(fb); } }
 function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 8); }
 function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function num(v) { if (v === '' || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 function cleanKey(k) { return String(k || '').replace(/\s+/g, ''); }
+function curMonth() { return new Date().toISOString().slice(0, 7); }
 
-const inheritedKey = cleanKey(localStorage.getItem('bc_f0_key') || '');
-let CFG = loadLS(LS_CFG, { apiKey: inheritedKey, model: 'gemini-3.5-flash-lite' });
-if (!CFG.apiKey && inheritedKey) { CFG.apiKey = inheritedKey; localStorage.setItem(LS_CFG, JSON.stringify(CFG)); }
+// Auto-inherit verified Fase 0 / Fase 1 key seamlessly
+const oldF1 = loadLS('bc_f1_cfg', {});
+const inheritedKey = cleanKey(oldF1.apiKey || localStorage.getItem('bc_f0_key') || '');
+let CFG = loadLS(LS_CFG, {
+  mode: 'free',
+  keyFree: inheritedKey, modFree: 'gemini-helium',
+  keyPaid: '', modPaid: 'gemini-helium',
+  dictMode: 'ai',
+  capQ: 15, month: curMonth(), spentQ: 0, paidCalls: 0
+});
+if (!CFG.keyFree && inheritedKey) CFG.keyFree = inheritedKey;
+if (!CFG.dictMode) CFG.dictMode = 'ai';
+if (CFG.month !== curMonth()) { CFG.month = curMonth(); CFG.spentQ = 0; CFG.paidCalls = 0; }
+function saveCFG() { try { localStorage.setItem(LS_CFG, JSON.stringify(CFG)); if (CFG.keyFree) localStorage.setItem('bc_f0_key', CFG.keyFree); } catch {} }
 
 const STARTER_PATIENT = {
   id: 'GT_5d5w2nf', name: 'Caso Prueba · Palpitaciones (82a)', age: '82', unit: 'a', sex: 'M', peso: '', aut: 'independiente',
@@ -305,7 +373,7 @@ const STARTER_PATIENT = {
 let DB = loadLS(LS_DB, { patients: [structuredClone(STARTER_PATIENT)] });
 DB.patients.forEach(p => { p.exam_chips = p.exam_chips || []; });
 let ST = {
-  patId: DB.patients[0]?.id || null, busy: false, busyTxt: '', manId: null,
+  patId: DB.patients[0]?.id || null, busy: false, busyTxt: '', manId: null, manSel: null,
   open: { p1: true, p2: true, p3: true, p4: true, p5: true, p6: false }
 };
 
@@ -315,11 +383,10 @@ function saveDB(now = false) {
   clearTimeout(saveT);
   if (now) fn(); else saveT = setTimeout(fn, 200);
 }
-function saveCFG() { try { localStorage.setItem(LS_CFG, JSON.stringify(CFG)); localStorage.setItem('bc_f0_key', CFG.apiKey); } catch {} }
 function curP() { const p = DB.patients.find(x => x.id === ST.patId) || DB.patients[0] || null; if (p) p.exam_chips = p.exam_chips || []; return p; }
 function ageTxt(p) { return p?.age ? `${p.age} ${p.unit==='d'?'días':p.unit==='m'?'meses':'años'}` : 'Edad —'; }
 
-/* ---------- NORMALIZERS (GUARANTEE TAPPABLE OPTIONS EVEN IF AI RETURNS VARIATIONS) ---------- */
+/* ---------- NORMALIZERS & ANONYMIZED CONTEXT ---------- */
 function normOptions(arr) {
   if (!Array.isArray(arr) || !arr.length) return ['Sí', 'No', 'No sabe'];
   return arr.map(x => typeof x === 'string' ? x.trim() : String(x?.etiqueta || x?.label || x?.texto || x || '').trim()).filter(Boolean);
@@ -340,7 +407,6 @@ function normLevels(arr) {
   return clean.length ? clean : fallback;
 }
 
-/* ---------- ANONYMIZED CONTEXT (NEVER SENDS PATIENT NAME) ---------- */
 function buildContext(p, includeExam) {
   const v = p.vit || {};
   const vitLine = [v.pas||v.pad?`PA ${v.pas||'-'}/${v.pad||'-'} mmHg`:'', v.fc?`FC ${v.fc}/min`:'', v.fr?`FR ${v.fr}/min`:'', v.spo2?`SpO2 ${v.spo2}%`:'', v.t?`Temp ${v.t}°C`:'', v.glu?`Glucosa ${v.glu} mg/dL`:'', `AVPU ${v.avpu||'A'}`].filter(Boolean).join(', ');
@@ -369,7 +435,7 @@ function buildContext(p, includeExam) {
   ].filter(Boolean).join('\n\n');
 }
 
-/* ---------- GEMINI API PROMPTS & CALLER ---------- */
+/* ---------- GEMINI API (HELIUM + NEON + FLASH-LITE + AUTO RETRY 503) ---------- */
 const SYS_STAGE1 = `Eres médico especialista senior (Medicina Interna, Geriatría, Cirugía, Pediatría) asistiendo a un colega en consulta domiciliaria rural en Guatemala (SIN equipo de hospital: solo manos, estetoscopio, esfigmomanómetro, oxímetro, glucómetro, linterna y reloj).
 ETAPA 1 (ANTES DE EXAMINAR):
 1) Genera 3 a 5 PREGUNTAS CLAVE que el médico debe hacer al paciente/familia ahora mismo para encauzar antecedentes y diferenciar hipótesis.
@@ -384,6 +450,13 @@ REGLAS: Respeta candados hemodinámicos/renales (NO vasodilatadores si PA limít
 Responde ÚNICAMENTE JSON válido exacto:
 {"integracion":"Resumen claro conectando los mecanismos del caso","apunte_colega":"Consejo breve de colega si hay algo a cuidar o vacío","banderas_rojas":[{"titulo":"...","accion":"..."}],"diagnosticos":[{"prioridad":1,"dx":"..."}],"estudios_sugeridos":[{"estudio":"...","prioridad":"Urgente|Prioritario|MSPAS","por_que":"..."}],"desprescripcion":["Qué suspender (o NO suspender de golpe)"],"tratamiento":[{"farmaco":"...","dosis":"...","seguridad":"..."}],"receta_final":"Receta completa numerada, clara y segura lista para entregar al paciente","cuidados_familia":"Dieta y cuidados prácticos en casa","signos_alarma":["Cuándo ir a emergencia hoy mismo"]}`;
 
+const SYS_DICTATE = `Eres transcriptor médico experto en español clínico de Guatemala (semiología, examen físico, signos vitales y farmacología).
+Transcribe fielmente el audio dictado por el médico, corrigiendo confusiones fonéticas a terminología médica exacta (por ejemplo: "narinas permeables" y nunca "harinas permeables", "estertores crepitantes", "sibilancias espiratorias", "fóvea", "soplo holosistólico", "ruidos hidroaéreos", "ingurgitación yugular", "orofaringe", "murmullo vesicular", "timpanismo", "hepatomegalia", "cianosis", "estridor", "esfigmomanómetro").
+REGLAS ESTRICTAS:
+- NO inventes ni agregues hallazgos que el médico no dijo.
+- NO agregues saludos, encabezados, ni notas tuyas.
+- Devuelve ÚNICAMENTE el texto clínico transcrito, limpio y bien puntuado.`;
+
 function parseJSON(raw) {
   const s = String(raw || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
   try { return JSON.parse(s); } catch {}
@@ -392,33 +465,279 @@ function parseJSON(raw) {
   return null;
 }
 
-async function callAI(systemText, userText) {
-  const key = cleanKey(CFG.apiKey);
-  const model = CFG.model || 'gemini-3.5-flash-lite';
-  const genCfg = { responseMimeType: 'application/json', temperature: 0.2 };
-  if (model.startsWith('gemini-4')) genCfg.thinkingConfig = { thinkingLevel: 'medium' };
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ system_instruction: { parts: [{ text: systemText }] }, contents: [{ role: 'user', parts: [{ text: userText }] }], generationConfig: genCfg })
-  });
-  let data = null;
-  try { data = await res.json(); } catch {}
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.error?.message || 'Error de conexión'}`);
-  const raw = (data?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
-  const out = parseJSON(raw);
-  if (!out) throw new Error('La IA no devolvió JSON válido. Intenta de nuevo.');
-  return out;
+function modelRates(model) {
+  if (model.includes('neon')) return { in: 3.0, out: 15.0 };
+  if (model.includes('helium') || model.includes('hydrogen') || model.includes('3.8-flash')) return { in: 1.5, out: 7.5 };
+  return { in: 0.3, out: 2.5 }; // gemini-3.5-flash-lite
 }
 
+function recordPaidCost(model, usageMetadata) {
+  const um = usageMetadata || {}, r = modelRates(model);
+  const usd = ((um.promptTokenCount||0)/1e6)*r.in + (((um.candidatesTokenCount||0)+(um.thoughtsTokenCount||0))/1e6)*r.out;
+  CFG.spentQ = Number(((CFG.spentQ || 0) + usd * 7.75).toFixed(2));
+  CFG.paidCalls = (CFG.paidCalls || 0) + 1;
+  saveCFG();
+}
+
+function activeAI() {
+  const isPaid = CFG.mode === 'paid';
+  const key = isPaid ? cleanKey(CFG.keyPaid || CFG.keyFree) : cleanKey(CFG.keyFree);
+  const model = isPaid ? (CFG.modPaid || 'gemini-helium') : (CFG.modFree || 'gemini-helium');
+  return { isPaid, key, model };
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function callAI(systemText, userText, onStatus) {
+  const { isPaid, key, model } = activeAI();
+  const delays = [0, 2200, 4500, 7500];
+  let lastErr = '', lastReason = '503';
+  for (let attempt = 0; attempt < delays.length; attempt++) {
+    if (attempt > 0) {
+      onStatus?.(`⏳ Alta demanda en Google (${lastReason}). Reintento automático ${attempt}/${delays.length - 1}...`);
+      await sleep(delays[attempt]);
+    }
+    const genCfg = { responseMimeType: 'application/json', temperature: 0.2 };
+    if (model.startsWith('gemini-4') || model === 'gemini-helium') genCfg.thinkingConfig = { thinkingLevel: 'medium' };
+    let res;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ system_instruction: { parts: [{ text: systemText }] }, contents: [{ role: 'user', parts: [{ text: userText }] }], generationConfig: genCfg })
+      });
+    } catch (netErr) {
+      lastErr = `Sin señal o error de red: ${netErr.message}`;
+      lastReason = 'señal inestable';
+      continue;
+    }
+    let data = null;
+    try { data = await res.json(); } catch {}
+    if (res.ok) {
+      const raw = (data?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
+      const out = parseJSON(raw);
+      if (!out) throw new Error('La IA no devolvió JSON válido. Intenta de nuevo.');
+      if (isPaid) recordPaidCost(model, data?.usageMetadata);
+      return out;
+    }
+    lastErr = `HTTP ${res.status}: ${data?.error?.message || 'Error de conexión'}`;
+    if (res.status === 503 || res.status === 429) { lastReason = `HTTP ${res.status}`; continue; }
+    break;
+  }
+  throw new Error(lastErr);
+}
+
+/* ---------- DICTADO MÉDICO IA (AUDIO -> GEMINI, < Q0.01/MIN) ---------- */
+async function transcribeMedicalAudio(base64Data, mimeType, target) {
+  const { isPaid, key } = activeAI();
+  // Use ultra-cheap Flash-Lite first (~Q0.008/min); auto-fallback to Helium on 503/429!
+  const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-helium'];
+  const ctxHint = target === 'hea' ? 'Sección: Historia de la Enfermedad Actual (HEA).' : target === 'exam' ? 'Sección: Examen Físico completo.' : 'Sección: Hallazgo de maniobra clínica.';
+  let lastErr = '';
+
+  for (let i = 0; i < modelsToTry.length; i++) {
+    const m = modelsToTry[i];
+    const genCfg = { temperature: 0.0 };
+    if (m === 'gemini-helium') genCfg.thinkingConfig = { thinkingLevel: 'minimal' };
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYS_DICTATE }] },
+          contents: [{ role: 'user', parts: [
+            { text: `${ctxHint} Transcribe exactamente el siguiente dictado médico:` },
+            { inlineData: { mimeType, data: base64Data } }
+          ] }],
+          generationConfig: genCfg
+        })
+      });
+      let data = null; try { data = await res.json(); } catch {}
+      if (res.ok) {
+        const txt = (data?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim();
+        if (isPaid) recordPaidCost(m, data?.usageMetadata);
+        if (!txt) throw new Error('No se detectó voz clara en la grabación.');
+        return txt;
+      }
+      lastErr = `HTTP ${res.status}: ${data?.error?.message || 'Error'}`;
+      if (res.status !== 503 && res.status !== 429) break;
+    } catch (e) {
+      lastErr = e.message;
+    }
+  }
+  throw new Error(lastErr || 'No se pudo transcribir el audio.');
+}
+
+function appendDictatedText(target, text) {
+  const clean = String(text || '').trim();
+  const p = curP();
+  if (!clean || !p) return;
+  if (target === 'hea') {
+    p.hea = (p.hea ? p.hea.trimEnd() + ' ' : '') + clean;
+    saveDB(true);
+    const el = document.querySelector('[data-pf="hea"]'); if (el) el.value = p.hea;
+  } else if (target === 'exam') {
+    p.exam_nota = (p.exam_nota ? p.exam_nota.trimEnd() + ' ' : '') + clean;
+    saveDB(true);
+    const el = document.querySelector('[data-pf="exam_nota"]'); if (el) el.value = p.exam_nota;
+  } else if (target === 'man') {
+    const el = document.getElementById('mNote');
+    if (el) el.value = (el.value ? el.value.trimEnd() + ' ' : '') + clean;
+  }
+}
+
+let MIC = { active: false, mode: null, rec: null, stream: null, chunks: [], timer: null, secs: 0, btn: null, origTxt: '', target: null, sr: null };
+
+function fmtTime(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+
+function resetMicBtn() {
+  clearInterval(MIC.timer);
+  if (MIC.btn) {
+    MIC.btn.classList.remove('rec');
+    MIC.btn.disabled = false;
+    MIC.btn.textContent = MIC.origTxt || '🎤 Dictar';
+  }
+  MIC.active = false; MIC.mode = null; MIC.rec = null; MIC.stream = null; MIC.chunks = []; MIC.btn = null; MIC.sr = null;
+}
+
+function startBrowserMic(btn, target) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Tu navegador no soporta dictado sin internet.'); return; }
+  const orig = btn.textContent;
+  const sr = new SR();
+  sr.lang = 'es-GT';
+  sr.continuous = true;
+  sr.interimResults = false;
+  MIC = { active: true, mode: 'browser', rec: null, stream: null, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr };
+  btn.classList.add('rec');
+  btn.textContent = '⏹ 0:00 · Parar';
+  MIC.timer = setInterval(() => {
+    MIC.secs++;
+    if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Parar`;
+  }, 1000);
+  sr.onresult = e => {
+    let added = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) added += (added ? ' ' : '') + (e.results[i][0]?.transcript || '');
+    }
+    if (added) appendDictatedText(target, added);
+  };
+  sr.onerror = () => { resetMicBtn(); };
+  sr.onend = () => {
+    // Auto-keep alive if mobile OS cuts off after a pause while user didn't tap Stop
+    if (MIC.active && MIC.mode === 'browser') { try { sr.start(); return; } catch {} }
+    resetMicBtn();
+  };
+  try { sr.start(); toast('🎙 Dictado del celular continuo (toca ⏹ al terminar).'); }
+  catch { resetMicBtn(); toast('No se pudo abrir el micrófono.'); }
+}
+
+async function startMic(btn, target) {
+  // If already recording, stop and process!
+  if (MIC.active) {
+    if (MIC.mode === 'ai' && MIC.rec && MIC.rec.state !== 'inactive') {
+      MIC.active = false;
+      clearInterval(MIC.timer);
+      MIC.rec.stop();
+    } else if (MIC.mode === 'browser' && MIC.sr) {
+      MIC.active = false;
+      try { MIC.sr.stop(); } catch {}
+      resetMicBtn();
+    }
+    return;
+  }
+
+  const { isPaid, key } = activeAI();
+  const canAIMic = CFG.dictMode !== 'browser' && !!key && navigator.onLine !== false && !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  if (!canAIMic) {
+    startBrowserMic(btn, target);
+    return;
+  }
+  if (isPaid && CFG.capQ > 0 && CFG.spentQ >= CFG.capQ) {
+    toast(`Tope de Q ${CFG.capQ} alcanzado; usando dictado local.`);
+    startBrowserMic(btn, target);
+    return;
+  }
+
+  const orig = btn.textContent;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeChoices = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    const chosenMime = mimeChoices.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+    let rec;
+    try {
+      rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
+    } catch {
+      rec = new MediaRecorder(stream);
+    }
+
+    MIC = { active: true, mode: 'ai', rec, stream, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr: null };
+    btn.classList.add('rec');
+    btn.textContent = '⏹ 0:00 · Enviar';
+
+    rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) MIC.chunks.push(ev.data); };
+    rec.onstop = async () => {
+      const capturedChunks = MIC.chunks.slice();
+      const rawMime = (rec.mimeType || chosenMime || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+      const activeBtn = MIC.btn;
+      const savedOrig = MIC.origTxt;
+      const savedTarget = MIC.target;
+      try { stream.getTracks().forEach(t => t.stop()); } catch {}
+      clearInterval(MIC.timer);
+
+      const blob = new Blob(capturedChunks, { type: rawMime });
+      if (blob.size < 400) {
+        resetMicBtn();
+        toast('Grabación muy corta; intenta de nuevo.');
+        return;
+      }
+
+      if (activeBtn) { activeBtn.classList.remove('rec'); activeBtn.disabled = true; activeBtn.textContent = '⏳ Transcribiendo...'; }
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onloadend = () => resolve(String(fr.result || '').split(',')[1] || '');
+          fr.onerror = () => reject(new Error('No se pudo leer el audio.'));
+          fr.readAsDataURL(blob);
+        });
+        const cleanText = await transcribeMedicalAudio(b64, rawMime, savedTarget);
+        appendDictatedText(savedTarget, cleanText);
+        if (isPaid) {
+          const pb = document.getElementById('btnModePaid');
+          if (pb) pb.textContent = `💎 Pago (${CFG.modPaid.replace('gemini-','')}) · Q ${CFG.spentQ.toFixed(2)}/${CFG.capQ}`;
+        }
+        toast('✔ Dictado médico transcrito.');
+      } catch (err) {
+        toast('Error dictado IA: ' + String(err.message || err).slice(0, 95));
+      } finally {
+        MIC.btn = activeBtn; MIC.origTxt = savedOrig;
+        resetMicBtn();
+      }
+    };
+
+    rec.start(1000);
+    toast('🎙 Grabando continuo (no se corta). Toca ⏹ al terminar.');
+    MIC.timer = setInterval(() => {
+      MIC.secs++;
+      if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Enviar`;
+      if (MIC.secs >= 240 && MIC.rec && MIC.rec.state !== 'inactive') {
+        MIC.active = false;
+        MIC.rec.stop();
+      }
+    }, 1000);
+  } catch (err) {
+    resetMicBtn();
+    toast('Permite acceso al micrófono en tu navegador para dictar.');
+  }
+}
+
+/* ---------- STAGE 1 & STAGE 2 ---------- */
 function syncDxFromPicks(p) {
   if (!p?.plan?.diagnosticos) return;
   const picked = p.plan.diagnosticos.filter(d => d.sel !== false);
   p.dx_final = picked.map((d, i) => `${i + 1}. ${d.dx}`).join('\n');
-  const ta = document.querySelector('[data-pf="dx_final"]');
-  if (ta) ta.value = p.dx_final;
+  const ta = document.querySelector('[data-pf="dx_final"]'); if (ta) ta.value = p.dx_final;
 }
-
 function syncRxFromPicks(p) {
   if (!p?.plan) return;
   const meds = (p.plan.tratamiento || []).filter(t => t.sel !== false).map((t, i) => `${i + 1}. ${t.farmaco} — ${t.dosis || ''}${t.seguridad ? ` (Seguridad: ${t.seguridad})` : ''}`);
@@ -427,29 +746,28 @@ function syncRxFromPicks(p) {
   const estTxt = est.length ? `\nESTUDIOS SOLICITADOS:\n- ${est.join('\n- ')}` : '';
   const cuid = p.plan.cuidados_familia ? `\nCUIDADOS EN CASA:\n${p.plan.cuidados_familia}` : '';
   p.rx_final = [meds.join('\n'), susp, estTxt, cuid].filter(Boolean).join('\n').trim();
-  const ta = document.querySelector('[data-pf="rx_final"]');
-  if (ta) ta.value = p.rx_final;
+  const ta = document.querySelector('[data-pf="rx_final"]'); if (ta) ta.value = p.rx_final;
 }
 
 async function runStage(stage) {
   const p = curP(); if (!p) return;
-  if (!cleanKey(CFG.apiKey)) { toast('Primero conecta tu clave API en ⚙'); openCfg(); return; }
+  const { isPaid, key, model } = activeAI();
+  if (!key) { toast('Primero conecta tu clave API en ⚙'); openCfg(); return; }
+  if (isPaid && CFG.capQ > 0 && CFG.spentQ >= CFG.capQ) {
+    toast(`Tope mensual de Q ${CFG.capQ} alcanzado. Cambia a Gratis o ajusta el tope en ⚙.`);
+    openCfg(); return;
+  }
   ST.busy = true;
-  ST.busyTxt = stage === 1 ? 'Generando preguntas y maniobras paso a paso...' : 'Integrando caso y generando diagnóstico, plan y receta...';
+  ST.busyTxt = stage === 1 ? `Generando preguntas y maniobras (${model})...` : `Integrando caso y generando diagnóstico, plan y receta (${model})...`;
   render();
   try {
-    const out = await callAI(stage === 1 ? SYS_STAGE1 : SYS_STAGE2, buildContext(p, stage === 2));
+    const out = await callAI(stage === 1 ? SYS_STAGE1 : SYS_STAGE2, buildContext(p, stage === 2), msg => {
+      ST.busyTxt = msg;
+      const b = document.getElementById('busyBox'); if (b) b.innerHTML = `<strong>${esc(msg)}</strong>`;
+    });
     if (stage === 1) {
-      p.qa = (out.preguntas || []).map((q, i) => ({
-        id: q.id || `q_${i+1}`, t: q.t || q.pregunta || '', why: q.why || q.por_que || '',
-        o: normOptions(q.o || q.opciones), ansList: [], note: ''
-      }));
-      p.maneuvers = (out.maniobras || []).map((m, i) => ({
-        id: m.id || `m_${i+1}`, grupo: m.grupo || '', orden: m.orden || i+1,
-        titulo: m.titulo || m.nombre || `Maniobra ${i+1}`, objetivo: m.objetivo || '',
-        como_hacerla: m.como_hacerla || m.instrucciones || '', que_buscas: m.que_buscas || '',
-        seguridad: m.seguridad || '', niveles: normLevels(m.niveles), res: null
-      }));
+      p.qa = (out.preguntas || []).map((q, i) => ({ id: q.id || `q_${i+1}`, t: q.t || q.pregunta || '', why: q.why || q.por_que || '', o: normOptions(q.o || q.opciones), ansList: [], note: '' }));
+      p.maneuvers = (out.maniobras || []).map((m, i) => ({ id: m.id || `m_${i+1}`, grupo: m.grupo || '', orden: m.orden || i+1, titulo: m.titulo || m.nombre || `Maniobra ${i+1}`, objetivo: m.objetivo || '', como_hacerla: m.como_hacerla || m.instrucciones || '', que_buscas: m.que_buscas || '', seguridad: m.seguridad || '', niveles: normLevels(m.niveles), res: null }));
       ST.open.p4 = true;
       toast(`✔ ${p.qa.length} preguntas y ${p.maneuvers.length} maniobras listas.`);
     } else {
@@ -504,18 +822,24 @@ function renderMans(list) {
 
 function render() {
   renderHeader();
-  const p = curP();
-  const connected = !!cleanKey(CFG.apiKey);
+  const p = curP(), { isPaid, key, model } = activeAI();
   if (!p) { document.getElementById('app').innerHTML = '<div class="acc-card open"><div class="acc-body" style="text-align:center;padding:24px"><button class="btn btn-p" onclick="openNew()">+ Crear primer paciente</button></div></div>'; return; }
   const v = p.vit || {}, pl = p.plan || null, manDone = (p.maneuvers||[]).filter(m => m.res).length;
+  const paidShort = (CFG.modPaid || 'gemini-helium').replace('gemini-', '');
+  const freeShort = (CFG.modFree || 'gemini-helium').replace('gemini-', '');
 
   document.getElementById('app').innerHTML = `
-    <button type="button" class="strip ${connected?'':'warn'}" id="aiStrip">
-      <span>${connected ? `🟢 IA en vivo · ${esc(CFG.model)} · v1.2` : '⚡ Conectar clave API (AQ....) · v1.2'}</span>
-      <span>${connected ? 'Cambiar ⚙' : 'Conectar →'}</span>
+    <div class="mode-bar">
+      <button type="button" class="mode-btn ${!isPaid?'on-free':''}" id="btnModeFree">🟢 Gratis (${esc(freeShort)}) · Q 0</button>
+      <button type="button" class="mode-btn ${isPaid?'on-paid':''}" id="btnModePaid">💎 Pago (${esc(paidShort)}) · Q ${CFG.spentQ.toFixed(2)}/${CFG.capQ}</button>
+    </div>
+
+    <button type="button" class="strip ${!key?'warn':isPaid?'paid':''}" id="aiStrip">
+      <span>${!key ? '⚡ Conectar clave API (AQ....) · v1.3' : `${isPaid?'💎':'🟢'} ${esc(model)} · 🎙 Dictado ${CFG.dictMode==='ai'?'IA':'Local'} · v1.3`}</span>
+      <span>${key ? 'Ajustes ⚙' : 'Conectar →'}</span>
     </button>
 
-    ${ST.busy ? `<div class="al b"><strong>⏳ ${esc(ST.busyTxt)}</strong></div>` : ''}
+    ${ST.busy ? `<div class="al b" id="busyBox"><strong>⏳ ${esc(ST.busyTxt)}</strong></div>` : ''}
 
     <!-- 1. MOTIVO Y HEA -->
     <div class="acc-card ${ST.open.p1?'open':''}">
@@ -574,13 +898,12 @@ function render() {
     </div>
 
     <!-- BOTÓN IA ETAPA 1 -->
-    <div class="cta-card">
-      <div class="cta-tag">Etapa 1 · Antes de examinar</div>
-      <button type="button" class="btn btn-p btn-blk" data-stage="1" ${ST.busy?'disabled':''}>🧭 Generar Preguntas y Maniobras Paso a Paso</button>
-      <div class="sm" style="margin-top:6px">La IA diseña las preguntas clave para antecedentes y el protocolo secuencial de maniobras realizables en casa.</div>
+    <div class="cta-card ${isPaid?'paid':''}">
+      <div class="cta-tag">Etapa 1 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
+      <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="1" ${ST.busy?'disabled':''}>🧭 Generar Preguntas y Maniobras Paso a Paso</button>
     </div>
 
-    <!-- 4. PREGUNTAS Y MANIOBRAS (ANTES DEL EXAMEN FÍSICO) -->
+    <!-- 4. PREGUNTAS Y MANIOBRAS -->
     <div class="acc-card ${ST.open.p4?'open':''}">
       <button type="button" class="acc-head" data-tog="p4"><strong>4. Preguntas y Maniobras (Paso a Paso)</strong><span class="acc-meta">${(p.qa||[]).length} preg · ${manDone}/${(p.maneuvers||[]).length} man</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
@@ -598,7 +921,7 @@ function render() {
       </div>
     </div>
 
-    <!-- 5. EXAMEN FÍSICO (APARTE — CON CHIPS RÁPIDOS TÁCTILES) -->
+    <!-- 5. EXAMEN FÍSICO (APARTE — CON DICTADO MÉDICO IA) -->
     <div class="acc-card ${ST.open.p5?'open':''}">
       <button type="button" class="acc-head" data-tog="p5"><strong>5. Examen Físico (Aparte)</strong><span class="acc-meta">${p.exam_nota||p.exam_chips?.length?'Registrado':'Pendiente'}</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
@@ -607,56 +930,31 @@ function render() {
           <div class="chips">${EXAM_CHIPS.map((c,ci)=>`<button type="button" class="chip ${(p.exam_chips||[]).includes(c)?'on':''}" data-exchip="${ci}">${esc(c)}</button>`).join('')}</div>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-s btn-sm mic" data-mic="exam" style="flex:1">🎤 Dictar examen</button>
+          <button type="button" class="btn btn-s btn-sm mic" data-mic="exam" style="flex:1">🎤 Dictar examen (IA)</button>
           ${manDone ? `<button type="button" class="btn btn-g btn-sm" id="btnBringMans" style="flex:1">↳ Traer ${manDone} maniobra(s)</button>` : ''}
         </div>
-        <div><label class="f">Nota completa del examen físico</label><textarea data-pf="exam_nota" style="min-height:125px" placeholder="Inspección, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
+        <div><label class="f">Nota completa del examen físico</label><textarea data-pf="exam_nota" style="min-height:125px" placeholder="Inspección, narinas, orofaringe, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
       </div>
     </div>
 
     <!-- BOTÓN IA ETAPA 2 -->
-    <div class="cta-card">
-      <div class="cta-tag">Etapa 2 · Cierre clínico</div>
-      <button type="button" class="btn btn-p btn-blk" data-stage="2" ${ST.busy?'disabled':''}>✨ Generar Diagnóstico, Plan y Receta</button>
-      <div class="sm" style="margin-top:6px">Integra todo tu caso en diagnósticos priorizados, banderas rojas, plan costo-beneficio para Guatemala y receta editable.</div>
+    <div class="cta-card ${isPaid?'paid':''}">
+      <div class="cta-tag">Etapa 2 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
+      <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="2" ${ST.busy?'disabled':''}>✨ Generar Diagnóstico, Plan y Receta</button>
     </div>
 
-    <!-- 6. DIAGNÓSTICO, PLAN Y RECETA (TARJETAS SELECCIONABLES AL TOQUE) -->
+    <!-- 6. DIAGNÓSTICO, PLAN Y RECETA -->
     <div class="acc-card ${ST.open.p6?'open':''}">
       <button type="button" class="acc-head" data-tog="p6"><strong>6. Diagnóstico, Plan y Receta</strong><span class="acc-meta">${pl?.diagnosticos?.length?pl.diagnosticos.length+' dx':'Pendiente'}</span><span class="acc-chev">▼</span></button>
       <div class="acc-body stack">
         ${pl?.integracion ? `<div class="al b" style="margin:0"><strong>Integración clínica:</strong> ${esc(pl.integracion)}</div>` : ''}
         ${pl?.apunte_colega ? `<div class="al y" style="margin:0"><strong>Apunte de colega:</strong> ${esc(pl.apunte_colega)}</div>` : ''}
         ${(pl?.banderas_rojas||[]).length ? `<div><label class="f">Banderas rojas y candados</label>${pl.banderas_rojas.map(r=>`<div class="box crit"><strong>${esc(r.titulo)}</strong><div class="sm" style="color:var(--red);margin-top:2px">${esc(r.accion||'')}</div></div>`).join('')}</div>` : ''}
-
-        ${(pl?.diagnosticos||[]).length ? `<div>
-          <label class="f">Impresión diagnóstica (toca para incluir/quitar de tu diagnóstico final)</label>
-          ${pl.diagnosticos.map((d,i)=>`<button type="button" class="pick ${d.sel!==false?'on':''}" data-pickdx="${i}">
-            <span class="chk">✔</span>
-            <span class="ptxt"><strong>#${d.prioridad||i+1} ${esc(d.dx)}</strong></span>
-          </button>`).join('')}
-        </div>` : ''}
-
-        ${(pl?.estudios_sugeridos||[]).length ? `<div>
-          <label class="f">Estudios sugeridos (toca para incluir/quitar)</label>
-          ${pl.estudios_sugeridos.map((e,i)=>`<button type="button" class="pick ${e.sel!==false?'on':''}" data-pickest="${i}">
-            <span class="chk">✔</span>
-            <span class="ptxt"><strong>${esc(e.estudio)} ${e.prioridad?`<span class="badge">${esc(e.prioridad)}</span>`:''}</strong><span class="sm">${esc(e.por_que||'')}</span></span>
-          </button>`).join('')}
-        </div>` : ''}
-
+        ${(pl?.diagnosticos||[]).length ? `<div><label class="f">Impresión diagnóstica (toca para incluir/quitar)</label>${pl.diagnosticos.map((d,i)=>`<button type="button" class="pick ${d.sel!==false?'on':''}" data-pickdx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>#${d.prioridad||i+1} ${esc(d.dx)}</strong></span></button>`).join('')}</div>` : ''}
+        ${(pl?.estudios_sugeridos||[]).length ? `<div><label class="f">Estudios sugeridos (toca para incluir/quitar)</label>${pl.estudios_sugeridos.map((e,i)=>`<button type="button" class="pick ${e.sel!==false?'on':''}" data-pickest="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(e.estudio)} ${e.prioridad?`<span class="badge">${esc(e.prioridad)}</span>`:''}</strong><span class="sm">${esc(e.por_que||'')}</span></span></button>`).join('')}</div>` : ''}
         ${(pl?.desprescripcion||[]).length ? `<div><label class="f">Desprescripción</label>${pl.desprescripcion.map(s=>`<div class="al r" style="margin-bottom:5px">✖ ${esc(s)}</div>`).join('')}</div>` : ''}
-
-        ${(pl?.tratamiento||[]).length ? `<div>
-          <label class="f">Plan terapéutico (toca para incluir/quitar de tu receta)</label>
-          ${pl.tratamiento.map((t,i)=>`<button type="button" class="pick ${t.sel!==false?'on':''}" data-picktx="${i}">
-            <span class="chk">✔</span>
-            <span class="ptxt"><strong>${esc(t.farmaco)} — ${esc(t.dosis||'')}</strong>${t.seguridad?`<span class="sm" style="color:var(--amb)">Seguridad: ${esc(t.seguridad)}</span>`:''}</span>
-          </button>`).join('')}
-        </div>` : ''}
-
+        ${(pl?.tratamiento||[]).length ? `<div><label class="f">Plan terapéutico (toca para incluir/quitar)</label>${pl.tratamiento.map((t,i)=>`<button type="button" class="pick ${t.sel!==false?'on':''}" data-picktx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(t.farmaco)} — ${esc(t.dosis||'')}</strong>${t.seguridad?`<span class="sm" style="color:var(--amb)">Seguridad: ${esc(t.seguridad)}</span>`:''}</span></button>`).join('')}</div>` : ''}
         ${pl?.cuidados_familia ? `<div class="box ok"><strong>Cuidados y dieta para la familia</strong><div class="sm" style="margin-top:3px">${esc(pl.cuidados_familia)}</div></div>` : ''}
-
         <div><label class="f">Diagnóstico final (editable)</label><textarea data-pf="dx_final" placeholder="Diagnóstico final...">${esc(p.dx_final)}</textarea></div>
         <div><label class="f">Receta e indicaciones finales (editable)</label><textarea data-pf="rx_final" style="min-height:135px" placeholder="Receta lista para entregar...">${esc(p.rx_final)}</textarea></div>
         <div class="grid2">
@@ -666,9 +964,12 @@ function render() {
         </div>
       </div>
     </div>
+    <div class="sm" style="text-align:center;margin-top:6px">Brújula Clínica · Fase 1 · v1.3 (Helium + Dictado Médico IA)</div>
   `;
 
   document.getElementById('aiStrip').onclick = openCfg;
+  document.getElementById('btnModeFree').onclick = () => { CFG.mode = 'free'; saveCFG(); render(); toast(`🟢 Modo Gratis (${CFG.modFree})`); };
+  document.getElementById('btnModePaid').onclick = () => { CFG.mode = 'paid'; saveCFG(); render(); toast(`💎 Modo Pago (${CFG.modPaid})`); };
   const bm = document.getElementById('btnBringMans');
   if (bm) bm.onclick = () => {
     const existing = p.exam_nota || '';
@@ -676,17 +977,23 @@ function render() {
     if (!fresh.length) { toast('Esas maniobras ya están en tu Examen Físico.'); return; }
     p.exam_nota = (existing ? existing + '\n' : '') + fresh.join('\n');
     saveDB(true);
-    const ta = document.querySelector('[data-pf="exam_nota"]');
-    if (ta) ta.value = p.exam_nota;
-    toast(`✔ ${fresh.length} maniobra(s) agregada(s) al Examen Físico.`);
+    const ta = document.querySelector('[data-pf="exam_nota"]'); if (ta) ta.value = p.exam_nota;
+    toast(`✔ ${fresh.length} maniobra(s) agregada(s).`);
   };
 }
 
-/* ---------- MODALS, MIC & CLIPBOARD ---------- */
+/* ---------- MODALS & CLIPBOARD ---------- */
 function openNew() { document.getElementById('npForm').reset(); document.getElementById('newSh').classList.add('open'); setTimeout(()=>document.getElementById('npName')?.focus(), 100); }
 function openCfg() {
-  document.getElementById('cfgKey').value = CFG.apiKey || '';
-  document.getElementById('cfgMod').value = CFG.model || 'gemini-3.5-flash-lite';
+  document.getElementById('cfgMonth').textContent = CFG.month;
+  document.getElementById('cfgSpentTxt').textContent = `Q ${(CFG.spentQ||0).toFixed(2)} / Q ${CFG.capQ}`;
+  document.getElementById('cfgCallsTxt').textContent = `${CFG.paidCalls||0} llamada(s) en modo pago este mes`;
+  document.getElementById('cfgKeyFree').value = CFG.keyFree || '';
+  document.getElementById('cfgModFree').value = CFG.modFree || 'gemini-helium';
+  document.getElementById('cfgKeyPaid').value = CFG.keyPaid || '';
+  document.getElementById('cfgModPaid').value = CFG.modPaid || 'gemini-helium';
+  document.getElementById('cfgCapQ').value = CFG.capQ ?? 15;
+  document.getElementById('cfgDictMode').value = CFG.dictMode || 'ai';
   document.getElementById('cfgMsg').innerHTML = '';
   document.getElementById('cfgSh').classList.add('open');
 }
@@ -710,16 +1017,14 @@ function openMan(id) {
     <div class="row" style="justify-content:space-between;margin:6px 0 4px"><label class="f" style="margin:0">Nota específica (opcional)</label><button type="button" class="btn btn-s btn-sm mic" data-mic="man">🎤 Dictar</button></div>
     <textarea id="mNote" placeholder="Detalles encontrados...">${esc(r.note||'')}</textarea>`;
 
-  // Direct click binding on every finding option (bulletproof on Android Chrome & iOS Safari)
   document.querySelectorAll('#mLvls .lvl').forEach(btn => {
     btn.onclick = ev => {
       ev.stopPropagation();
       const idx = Number(btn.dataset.plvl);
       ST.manSel = idx;
       document.querySelectorAll('#mLvls .lvl').forEach(b => b.classList.toggle('on', b === btn));
-      const lbl = m.niveles[idx]?.etiqueta || '';
       const pt = document.getElementById('mPickedTxt');
-      if (pt) pt.textContent = '✔ Seleccionado: ' + lbl;
+      if (pt) pt.textContent = '✔ Seleccionado: ' + (m.niveles[idx]?.etiqueta || '');
     };
   });
   document.getElementById('manSh').classList.add('open');
@@ -727,45 +1032,27 @@ function openMan(id) {
 
 function saveCurrentManeuver() {
   const m = (curP()?.maneuvers||[]).find(x => x.id === ST.manId); if (!m) return;
-  const idx = ST.manSel;
-  const note = document.getElementById('mNote').value.trim();
+  const idx = ST.manSel, note = document.getElementById('mNote').value.trim();
   if (idx === null && !note) { toast('Toca una opción de hallazgo o escribe una nota.'); return; }
   m.res = { idx, lbl: idx !== null && m.niveles[idx] ? m.niveles[idx].etiqueta : 'Nota registrada', note };
   saveDB(true); document.getElementById('manSh').classList.remove('open'); render(); toast('✔ Hallazgo guardado.');
 }
 
-let recog = null;
-function startMic(btn, target) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast('Dictado disponible en Chrome / Edge.'); return; }
-  if (recog) { recog.stop(); recog = null; return; }
-  const orig = btn.textContent;
-  recog = new SR(); recog.lang = 'es-GT'; btn.classList.add('rec'); btn.textContent = '⏹ Detener';
-  recog.onresult = e => {
-    const t = e.results?.[0]?.[0]?.transcript || '', p = curP(); if (!t || !p) return;
-    if (target === 'hea') { p.hea = (p.hea?p.hea+' ':'')+t; saveDB(true); const el=document.querySelector('[data-pf="hea"]'); if(el)el.value=p.hea; }
-    else if (target === 'exam') { p.exam_nota = (p.exam_nota?p.exam_nota+' ':'')+t; saveDB(true); const el=document.querySelector('[data-pf="exam_nota"]'); if(el)el.value=p.exam_nota; }
-    else if (target === 'man') { const el=document.getElementById('mNote'); if(el)el.value=(el.value?el.value+' ':'')+t; }
-  };
-  recog.onend = () => { recog = null; btn.classList.remove('rec'); btn.textContent = orig; };
-  recog.start();
-}
-
 let toastT;
-function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
+function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2800); }
 function copyTxt(t, msg='Copiado.') {
   const fb = () => { const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast(msg);}catch{toast('No se pudo copiar.');} document.body.removeChild(ta); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(()=>toast(msg), fb); else fb();
 }
 
-/* ---------- EVENTS (IN-PLACE VISUAL TOGGLES — INSTANT TOUCH FEEDBACK) ---------- */
+/* ---------- EVENTS ---------- */
 document.getElementById('btnPats').onclick = () => { renderPatList(); document.getElementById('patSh').classList.add('open'); };
 document.getElementById('btnNew').onclick = openNew;
 document.getElementById('btnNewInList').onclick = () => { document.getElementById('patSh').classList.remove('open'); openNew(); };
 document.getElementById('btnCfg').onclick = openCfg;
-document.getElementById('togKey').onclick = () => { const i=document.getElementById('cfgKey'); i.type=i.type==='password'?'text':'password'; };
 document.getElementById('saveMan').onclick = saveCurrentManeuver;
 document.getElementById('saveManTop').onclick = saveCurrentManeuver;
+document.getElementById('btnResetCost').onclick = () => { CFG.spentQ = 0; CFG.paidCalls = 0; saveCFG(); openCfg(); render(); toast('Contador mensual reiniciado.'); };
 
 document.getElementById('npForm').onsubmit = e => {
   e.preventDefault();
@@ -785,19 +1072,26 @@ document.getElementById('npForm').onsubmit = e => {
 };
 
 document.getElementById('btnTestSave').onclick = async () => {
-  const k = cleanKey(document.getElementById('cfgKey').value), m = document.getElementById('cfgMod').value, out = document.getElementById('cfgMsg');
-  if (!k) { out.innerHTML = '<div class="al r">Pega tu clave primero.</div>'; return; }
-  out.innerHTML = '<div class="al b">⏳ Probando conexión...</div>';
+  CFG.keyFree = cleanKey(document.getElementById('cfgKeyFree').value);
+  CFG.modFree = document.getElementById('cfgModFree').value;
+  CFG.keyPaid = cleanKey(document.getElementById('cfgKeyPaid').value);
+  CFG.modPaid = document.getElementById('cfgModPaid').value;
+  CFG.capQ = num(document.getElementById('cfgCapQ').value) ?? 15;
+  CFG.dictMode = document.getElementById('cfgDictMode').value;
+  saveCFG();
+  const { key, model } = activeAI(), out = document.getElementById('cfgMsg');
+  if (!key) { out.innerHTML = '<div class="al r">Pega tu clave API primero.</div>'; return; }
+  out.innerHTML = `<div class="al b">⏳ Probando <code>${esc(model)}</code>...</div>`;
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'OK' }] }] })
     });
     let d = null; try { d = await r.json(); } catch {}
     if (r.ok) {
-      CFG.apiKey = k; CFG.model = m; saveCFG(); render();
-      out.innerHTML = `<div class="al g"><strong>✔ ¡Conectado y guardado!</strong> Modelo activo: <code>${esc(m)}</code></div>`;
-      toast('✔ Conectado a ' + m);
+      render();
+      out.innerHTML = `<div class="al g"><strong>✔ ¡Conectado y guardado!</strong> Modelo activo: <code>${esc(model)}</code></div>`;
+      toast('✔ Conectado a ' + model);
     } else {
       out.innerHTML = `<div class="al r"><strong>✖ HTTP ${r.status}:</strong> ${esc(d?.error?.message || 'Error')}</div>`;
     }
@@ -807,35 +1101,23 @@ document.getElementById('btnTestSave').onclick = async () => {
 document.addEventListener('click', e => {
   const cl = e.target.closest('[data-close]'); if (cl) { document.getElementById(cl.dataset.close)?.classList.remove('open'); return; }
   if (e.target.classList.contains('sh-bg')) { e.target.classList.remove('open'); return; }
+  const eye = e.target.closest('[data-togeye]'); if (eye) { const el=document.getElementById(eye.dataset.togeye); if(el)el.type=el.type==='password'?'text':'password'; return; }
   const tog = e.target.closest('[data-tog]'); if (tog) { const k=tog.dataset.tog; ST.open[k]=!ST.open[k]; tog.closest('.acc-card')?.classList.toggle('open', ST.open[k]); return; }
   const sel = e.target.closest('[data-selpat]'); if (sel) { ST.patId=sel.dataset.selpat; document.getElementById('patSh').classList.remove('open'); render(); return; }
   const stg = e.target.closest('[data-stage]'); if (stg) { runStage(Number(stg.dataset.stage)); return; }
   const man = e.target.closest('[data-man]'); if (man) { openMan(man.dataset.man); return; }
 
-  // Maneuver finding level tap -> instant high-contrast selection
-  const lvl = e.target.closest('[data-plvl]');
-  if (lvl) {
-    ST.manSel = Number(lvl.dataset.plvl);
-    document.querySelectorAll('#mLvls .lvl').forEach(b => b.classList.toggle('on', b === lvl));
-    return;
-  }
-
-  // Directed QA chip tap -> instant in-place toggle (supports multiple picks without DOM jump!)
   const qbtn = e.target.closest('[data-qi]');
   if (qbtn) {
-    const p = curP(), qi = Number(qbtn.dataset.qi), oi = Number(qbtn.dataset.oi);
-    const q = p?.qa?.[qi]; if (!q) return;
+    const p = curP(), qi = Number(qbtn.dataset.qi), oi = Number(qbtn.dataset.oi), q = p?.qa?.[qi]; if (!q) return;
     const opts = normOptions(q.o), val = opts[oi]; if (!val) return;
     q.ansList = Array.isArray(q.ansList) ? q.ansList : (q.ans ? [q.ans] : []);
     const pos = q.ansList.indexOf(val);
     if (pos >= 0) q.ansList.splice(pos, 1); else q.ansList.push(val);
     qbtn.classList.toggle('on', pos < 0);
     qbtn.closest('[data-qbox]')?.classList.toggle('ok', !!(q.ansList.length || q.note));
-    saveDB(true);
-    return;
+    saveDB(true); return;
   }
-
-  // Quick physical exam chip tap -> instant in-place toggle
   const exc = e.target.closest('[data-exchip]');
   if (exc) {
     const p = curP(), val = EXAM_CHIPS[Number(exc.dataset.exchip)]; if (!p || !val) return;
@@ -843,35 +1125,14 @@ document.addEventListener('click', e => {
     const pos = p.exam_chips.indexOf(val);
     if (pos >= 0) p.exam_chips.splice(pos, 1); else p.exam_chips.push(val);
     exc.classList.toggle('on', pos < 0);
-    saveDB(true);
-    return;
+    saveDB(true); return;
   }
-
-  // Selectable Diagnosis / Study / Treatment cards in Section 6 -> instant toggle + sync textareas!
   const pdx = e.target.closest('[data-pickdx]');
-  if (pdx) {
-    const p = curP(), d = p?.plan?.diagnosticos?.[Number(pdx.dataset.pickdx)]; if (!d) return;
-    d.sel = d.sel === false ? true : false;
-    pdx.classList.toggle('on', d.sel !== false);
-    syncDxFromPicks(p); saveDB(true);
-    return;
-  }
+  if (pdx) { const p=curP(), d=p?.plan?.diagnosticos?.[Number(pdx.dataset.pickdx)]; if(!d)return; d.sel=d.sel===false; pdx.classList.toggle('on', d.sel!==false); syncDxFromPicks(p); saveDB(true); return; }
   const pest = e.target.closest('[data-pickest]');
-  if (pest) {
-    const p = curP(), x = p?.plan?.estudios_sugeridos?.[Number(pest.dataset.pickest)]; if (!x) return;
-    x.sel = x.sel === false ? true : false;
-    pest.classList.toggle('on', x.sel !== false);
-    syncRxFromPicks(p); saveDB(true);
-    return;
-  }
+  if (pest) { const p=curP(), x=p?.plan?.estudios_sugeridos?.[Number(pest.dataset.pickest)]; if(!x)return; x.sel=x.sel===false; pest.classList.toggle('on', x.sel!==false); syncRxFromPicks(p); saveDB(true); return; }
   const ptx = e.target.closest('[data-picktx]');
-  if (ptx) {
-    const p = curP(), t = p?.plan?.tratamiento?.[Number(ptx.dataset.picktx)]; if (!t) return;
-    t.sel = t.sel === false ? true : false;
-    ptx.classList.toggle('on', t.sel !== false);
-    syncRxFromPicks(p); saveDB(true);
-    return;
-  }
+  if (ptx) { const p=curP(), t=p?.plan?.tratamiento?.[Number(ptx.dataset.picktx)]; if(!t)return; t.sel=t.sel===false; ptx.classList.toggle('on', t.sel!==false); syncRxFromPicks(p); saveDB(true); return; }
 
   const mic = e.target.closest('[data-mic]'); if (mic) { startMic(mic, mic.dataset.mic); return; }
   const cp = e.target.closest('[data-cp]'); if (cp) {
@@ -888,6 +1149,11 @@ document.addEventListener('input', e => {
   if (d.pf) { p[d.pf] = e.target.value; saveDB(); if (d.pf==='age'||d.pf==='sex'||d.pf==='aut') renderHeader(); }
   else if (d.v) { p.vit[d.v] = e.target.value; saveDB(); }
   else if (d.qan !== undefined) { p.qa[+d.qan].note = e.target.value; saveDB(); }
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset, p = curP(); if (!p) return;
+  if (d.pf === 'sex' || d.pf === 'aut') { p[d.pf] = e.target.value; saveDB(true); render(); }
+  else if (d.v) { p.vit[d.v] = e.target.value; saveDB(true); }
 });
 
 render();
