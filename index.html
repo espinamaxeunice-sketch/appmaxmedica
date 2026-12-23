@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0e6f7a">
-<title>Brújula Clínica · v1.3</title>
+<title>Brújula Clínica · Fase 2</title>
 <style>
 :root{
   --bg:#f1f5f7;--surface:#fff;--s2:#f6fafb;--ink:#0f2229;--ink2:#314851;--mute:#5b727a;
@@ -36,23 +36,37 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 /* Topbar */
 .topbar{
   position:sticky;top:0;z-index:30;width:100%;background:var(--surface);border-bottom:1px solid var(--line);
-  padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
-.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0}
-.pat-btn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:3px 0;text-align:left;color:var(--ink);cursor:pointer}
-.pat-btn .t1{font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.pat-btn .t2{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.top-r{display:flex;gap:6px;flex-shrink:0}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex-shrink:0}
+.pat-btn{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:transparent;border:0;padding:2px 0;text-align:left;color:var(--ink);cursor:pointer}
+.pat-btn .t1{font-size:14.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pat-btn .t2{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.top-r{display:flex;gap:5px;flex-shrink:0}
 
-/* Layout — cleared above Netlify badge */
-.page{width:100%;max-width:680px;margin:0 auto;padding:10px 12px calc(110px + env(safe-area-inset-bottom,0px))}
+/* Responsive Layout: Mobile 1-col exact 4-stage order -> Tablet 2-col workstation */
+.page{width:100%;max-width:720px;margin:0 auto;padding:10px 12px calc(110px + env(safe-area-inset-bottom,0px))}
 .stack{display:flex;flex-direction:column;gap:10px;min-width:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .row{display:flex;align-items:center;gap:7px;min-width:0}
 .row > *{min-width:0}
+.cols{display:flex;flex-direction:column}
+.col-l,.col-r{display:contents}
+.ord-1{order:1}.ord-2{order:2}.ord-3{order:3}.ord-4{order:4}.ord-5{order:5}.ord-6{order:6}.ord-7{order:7}.ord-8{order:8}
+.hide-xs{display:none}
+@media (min-width:440px){.hide-xs{display:inline}}
+@media (min-width:600px){.vit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){
+  .topbar{padding:10px 20px}
+  .page{max-width:1200px;padding:14px 20px calc(110px + env(safe-area-inset-bottom,0px))}
+  .cols{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:14px;align-items:start}
+  .col-l,.col-r{display:flex;flex-direction:column;min-width:0}
+  .ord-1,.ord-2,.ord-3,.ord-4,.ord-5,.ord-6,.ord-7,.ord-8{order:0}
+}
 
-/* Mode Toggle Bar (Gratis vs Pago) */
+/* Mode Toggle + Safety Strip */
 .mode-bar{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:8px;box-shadow:var(--sh);
@@ -64,14 +78,15 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mode-btn.on-free{background:var(--grnb);border-color:var(--grnl);color:var(--grn)}
 .mode-btn.on-paid{background:var(--purb);border-color:var(--purl);color:var(--pur)}
 
-/* Status strip & Cards */
 .strip{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:10px 13px;border-radius:12px;margin-bottom:10px;cursor:pointer;text-align:left;
-  font-size:13px;font-weight:650;border:1px solid var(--grnl);background:var(--grnb);color:var(--grn);
+  padding:10px 13px;border-radius:12px;margin-bottom:8px;cursor:pointer;text-align:left;
+  font-size:13px;font-weight:700;border:1.5px solid var(--grnl);background:var(--grnb);color:var(--grn);
 }
+.strip.red{border-color:var(--redl);background:var(--redb);color:var(--red)}
 .strip.warn{border-color:var(--ambl);background:var(--ambb);color:var(--amb)}
-.strip.paid{border-color:var(--purl);background:var(--purb);color:var(--pur)}
+
+/* Cards & Accordions */
 .acc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
 .acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;background:var(--surface);border:0;color:var(--ink);cursor:pointer;text-align:left}
 .acc-head strong{font-size:14.5px;font-weight:750}
@@ -110,20 +125,21 @@ textarea{min-height:90px;resize:vertical}
 .btn-pur{background:var(--pur);color:#fff}
 .btn-s{background:var(--accs);color:var(--acc)}
 .btn-g{background:var(--s2);color:var(--ink2);border-color:var(--line)}
-.btn-sm{padding:7px 11px;font-size:13px;min-height:36px;border-radius:9px}
+.btn-sm{padding:7px 9px;font-size:13px;min-height:36px;border-radius:9px}
 .btn-blk{width:100%;white-space:normal;text-align:center}
 .mic.rec{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.78}}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{
   border:1.5px solid var(--line);background:var(--s2);color:var(--ink);
-  border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;
+  border-radius:99px;padding:8px 12px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px;
   transition:background .12s,border-color .12s,color .12s;
 }
 .chip:active{transform:scale(.97)}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(14,111,122,.28)}
 .chip.on::before{content:"✔ ";font-weight:800}
+.chip.dng.on{background:var(--red);border-color:var(--red);color:#fff}
 
 /* Selectable cards */
 .pick{
@@ -136,7 +152,7 @@ textarea{min-height:90px;resize:vertical}
 .pick .ptxt{flex:1;min-width:0;word-break:break-word}
 .pick strong{display:block;font-size:14px}
 
-/* Alerts & Boxes */
+/* Boxes & Alerts */
 .al{padding:11px 12px;border-radius:11px;font-size:13.5px;margin-bottom:8px;border:1px solid transparent;line-height:1.45;word-break:break-word}
 .al.r{background:var(--redb);color:var(--red);border-color:var(--redl)}
 .al.y{background:var(--ambb);color:var(--amb);border-color:var(--ambl)}
@@ -148,6 +164,8 @@ textarea{min-height:90px;resize:vertical}
 .sm{font-size:12.5px;color:var(--mute)}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--accs);color:var(--acc)}
 .badge.g{background:var(--grnb);color:var(--grn)}
+.badge.r{background:var(--redb);color:var(--red)}
+.badge.y{background:var(--ambb);color:var(--amb)}
 
 /* Maneuver cards */
 .man{width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--s2);margin-bottom:8px;cursor:pointer;display:block;color:var(--ink)}
@@ -155,7 +173,7 @@ textarea{min-height:90px;resize:vertical}
 .mnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:750;flex-shrink:0;margin-right:7px}
 .mgrp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:8px 0 6px}
 
-/* Bottom Sheets — cleared above Netlify badge */
+/* Bottom Sheets (Mobile) -> Centered Dialogs (Tablet >= 860px) */
 .sh-bg{position:fixed;inset:0;background:rgba(10,20,24,.6);z-index:2147483000;display:none;align-items:flex-end;justify-content:center}
 .sh-bg.open{display:flex}
 .sh{width:100%;max-width:600px;max-height:92svh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
@@ -163,6 +181,12 @@ textarea{min-height:90px;resize:vertical}
 .sh-h h2{margin:0;font-size:15.5px;font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sh-b{padding:14px 16px calc(64px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
 .sh-f{padding:12px 16px calc(76px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;background:var(--s2);flex-shrink:0}
+@media (min-width:860px){
+  .sh-bg{align-items:center;padding:18px}
+  .sh{max-width:680px;max-height:88svh;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+  .sh-b{padding-bottom:20px}
+  .sh-f{padding-bottom:14px}
+}
 
 /* High-contrast Maneuver Finding Buttons */
 .lvl{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:13px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);cursor:pointer}
@@ -192,6 +216,8 @@ textarea{min-height:90px;resize:vertical}
     </div>
   </button>
   <div class="top-r">
+    <button type="button" class="btn btn-g btn-sm" id="btnCopyAll" title="Copiar expediente completo para Neon">📋<span class="hide-xs"> Copiar</span></button>
+    <button type="button" class="btn btn-s btn-sm" id="btnVad">Dosis</button>
     <button type="button" class="btn btn-p btn-sm" id="btnNew">+ Nuevo</button>
     <button type="button" class="btn btn-g btn-sm" id="btnCfg" aria-label="Configuración">⚙</button>
   </div>
@@ -199,11 +225,24 @@ textarea{min-height:90px;resize:vertical}
 
 <main class="page" id="app"></main>
 
-<!-- SHEET: PACIENTES -->
+<!-- SHEET: SEGURIDAD DETERMINISTA OFFLINE (CAPA 2) -->
+<div class="sh-bg" id="safeSh"><div class="sh">
+  <div class="sh-h"><h2>🚨 Guardián Clínico (Offline)</h2><button type="button" class="btn btn-g btn-sm" data-close="safeSh">Cerrar</button></div>
+  <div class="sh-b" id="safeBody"></div>
+</div></div>
+
+<!-- SHEET: VADEMÉCUM Y DOSIS OFFLINE -->
+<div class="sh-bg" id="vadSh"><div class="sh">
+  <div class="sh-h"><h2>💊 Vademécum y Dosis (Offline)</h2><button type="button" class="btn btn-g btn-sm" data-close="vadSh">Cerrar</button></div>
+  <div class="sh-b" id="vadBody"></div>
+</div></div>
+
+<!-- SHEET: PACIENTES + BATERÍA DE 5 CASOS TRAMPA -->
 <div class="sh-bg" id="patSh"><div class="sh">
-  <div class="sh-h"><h2>Pacientes en este teléfono</h2><button type="button" class="btn btn-g btn-sm" data-close="patSh">Cerrar</button></div>
+  <div class="sh-h"><h2>Pacientes</h2><button type="button" class="btn btn-g btn-sm" data-close="patSh">Cerrar</button></div>
   <div class="sh-b stack">
     <button type="button" class="btn btn-p btn-blk" id="btnNewInList">+ Crear paciente nuevo</button>
+    <button type="button" class="btn btn-s btn-sm btn-blk" id="btnLoadBench">🧪 Cargar los 5 casos trampa de Fase 2</button>
     <div id="patList"></div>
   </div>
 </div></div>
@@ -222,14 +261,15 @@ textarea{min-height:90px;resize:vertical}
             <select id="npUnit" style="width:86px;flex-shrink:0;padding:10px 6px"><option value="a">años</option><option value="m">mes</option><option value="d">días</option></select>
           </div>
         </div>
-        <div><label class="f">Sexo</label><select id="npSex"><option value="">—</option><option value="F">Femenino</option><option value="M">Masculino</option></select></div>
+        <div><label class="f">Sexo biológico</label><select id="npSex"><option value="">—</option><option value="F">Femenino</option><option value="M">Masculino</option></select></div>
       </div>
       <div class="grid2">
-        <div><label class="f">Peso (kg)</label><input type="number" inputmode="decimal" step="0.1" id="npPeso" placeholder="Opcional"></div>
+        <div><label class="f">Peso (kg)</label><input type="number" inputmode="decimal" step="0.1" id="npPeso" placeholder="Clave en niños"></div>
         <div><label class="f">Autonomía basal</label><select id="npAut"><option value="independiente">Independiente</option><option value="dependiente_moderado">Dep. moderada</option><option value="dependiente_total">Encamado / total</option></select></div>
       </div>
-      <div><label class="f">Motivo de consulta</label><input type="text" id="npMot" placeholder="Ej. Tos con falta de aire, palpitaciones..."></div>
-      <button type="submit" class="btn btn-p btn-blk" style="margin-bottom:54px">Crear y abrir consulta</button>
+      <div><label class="f">Embarazo / Lactancia (si mujer en edad fértil)</label><select id="npEmb"><option value="no">No aplica / No</option><option value="embarazo">Embarazada</option><option value="lactancia">En lactancia</option></select></div>
+      <div><label class="f">Motivo de consulta</label><input type="text" id="npMot" placeholder="Ej. Fiebre, control PA, cefalea, tos..."></div>
+      <button type="submit" class="btn btn-p btn-blk">Crear y abrir consulta</button>
     </form>
   </div>
 </div></div>
@@ -248,21 +288,19 @@ textarea{min-height:90px;resize:vertical}
   </div>
 </div></div>
 
-<!-- SHEET: CONFIGURACIÓN IA (HELIUM + PAGO POR USO + DICTADO IA) -->
+<!-- SHEET: CONFIGURACIÓN IA + CONTROL ECONÓMICO (Q10-Q15/MES) -->
 <div class="sh-bg" id="cfgSh"><div class="sh">
-  <div class="sh-h"><h2>Modelos IA y Pago · v1.3</h2><button type="button" class="btn btn-g btn-sm" data-close="cfgSh">Cerrar</button></div>
+  <div class="sh-h"><h2>IA y Control de Gasto · v2.0</h2><button type="button" class="btn btn-g btn-sm" data-close="cfgSh">Cerrar</button></div>
   <div class="sh-b stack">
-    <div class="al b" style="margin:0">
-      <strong>Control de gasto:</strong> Usa <strong>🟢 Gratis</strong> (Q 0.00) en consultas simples o <strong>💎 Pago</strong> (<strong>Gemini Helium</strong> ~Q 0.60/consulta o <strong>Neon</strong> ~Q 1.50/consulta). El dictado médico IA cuesta <strong>&lt; Q 0.01/min</strong>.
-    </div>
+    <div class="al b" style="margin:0"><strong>Modo económico inteligente:</strong> Usa <strong>🟢 Gratis</strong> en consultas simples (Q 0.00) y activa <strong>💎 Pago (Neon)</strong> solo en casos complejos o pacientes que pagan consulta.</div>
 
     <div class="box">
       <div class="row" style="justify-content:space-between">
-        <strong>Consumo estimado (<span id="cfgMonth"></span>)</strong>
+        <strong>Consumo estimado este mes (<span id="cfgMonth"></span>)</strong>
         <button type="button" class="btn btn-g btn-sm" id="btnResetCost">Reiniciar</button>
       </div>
       <div style="font-size:18px;font-weight:800;margin-top:4px;color:var(--acc)" id="cfgSpentTxt">Q 0.00 / Q 15.00</div>
-      <div class="sm" id="cfgCallsTxt">0 llamadas en modo pago este mes</div>
+      <div class="sm" id="cfgCallsTxt">0 llamadas pagadas este mes</div>
     </div>
 
     <div>
@@ -273,7 +311,7 @@ textarea{min-height:90px;resize:vertical}
       </div>
     </div>
     <div>
-      <label class="f">Modelo · Modo Gratis</label>
+      <label class="f">Modelo Modo Gratis</label>
       <select id="cfgModFree">
         <option value="gemini-helium">gemini-helium (Nuevo · alta inteligencia · gratis/pago)</option>
         <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ligero · probado Fase 0)</option>
@@ -282,15 +320,15 @@ textarea{min-height:90px;resize:vertical}
     </div>
 
     <div style="border-top:1px solid var(--line);padding-top:10px">
-      <label class="f">Clave API · Modo Pago (opcional si tu clave principal ya tiene facturación activa)</label>
+      <label class="f">Clave API · Modo Pago (opcional si tu misma clave ya tiene facturación)</label>
       <div class="row">
-        <input type="password" id="cfgKeyPaid" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pega aquí tu clave con facturación o déjala vacía" style="flex:1">
+        <input type="password" id="cfgKeyPaid" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Opcional: otra clave AQ.... con facturación" style="flex:1">
         <button type="button" class="btn btn-g btn-sm" data-togeye="cfgKeyPaid" style="flex-shrink:0">Ver</button>
       </div>
     </div>
     <div class="grid2">
       <div>
-        <label class="f">Modelo · Modo Pago</label>
+        <label class="f">Modelo Modo Pago</label>
         <select id="cfgModPaid">
           <option value="gemini-helium">gemini-helium (Óptimo · ~$1.50/$7.50)</option>
           <option value="gemini-4-neon">gemini-4-neon (Máximo · ~$3/$15)</option>
@@ -312,7 +350,7 @@ textarea{min-height:90px;resize:vertical}
     </div>
 
     <button type="button" class="btn btn-p btn-blk" id="btnTestSave">⚡ Probar modo activo y Guardar</button>
-    <div id="cfgMsg" style="margin-bottom:50px"></div>
+    <div id="cfgMsg"></div>
   </div>
 </div></div>
 
@@ -320,11 +358,12 @@ textarea{min-height:90px;resize:vertical}
 
 <script>
 /* ==========================================================================
-   BRÚJULA CLÍNICA · FASE 1.3
-   - Gemini Helium (gemini-helium) + Gemini 4 Neon + Gemini 3.5 Flash-Lite
-   - Selector Dual: Gratis (Q0) vs Pago por uso con tope mensual configurable
-   - Reintento automático ante HTTP 503/429 o señal inestable
-   - Dictado Médico IA continuo (MediaRecorder -> Gemini) + fallback offline
+   BRÚJULA CLÍNICA · FASE 2 (v2.0) — GUARDIÁN DETERMINISTA OFFLINE + MODO DUAL
+   - Capa 2 100% offline (edades neonato->anciano, CKD-EPI 2021, embarazo,
+     encamados, PA 100/50, ojo único PAD>=60, patología selar, HBP, TB, deprescripción)
+   - Vademécum separado bajo demanda + calculadora pediátrica por peso (mg/kg)
+   - Reintento automático ante HTTP 503/429 (2s -> 4s -> 7s)
+   - Modo Dual Gratis (Q0) / Pago Neon con tope mensual configurable (Q15/mes)
    ========================================================================== */
 const LS_CFG = 'bc_f2_cfg', LS_DB = 'bc_f1_db';
 const EXAM_CHIPS = [
@@ -345,7 +384,7 @@ function curMonth() { return new Date().toISOString().slice(0, 7); }
 const oldF1 = loadLS('bc_f1_cfg', {});
 const inheritedKey = cleanKey(oldF1.apiKey || localStorage.getItem('bc_f0_key') || '');
 let CFG = loadLS(LS_CFG, {
-  mode: 'free',
+  mode: 'free', // 'free' | 'paid'
   keyFree: inheritedKey, modFree: 'gemini-helium',
   keyPaid: '', modPaid: 'gemini-helium',
   dictMode: 'ai',
@@ -356,24 +395,79 @@ if (!CFG.dictMode) CFG.dictMode = 'ai';
 if (CFG.month !== curMonth()) { CFG.month = curMonth(); CFG.spentQ = 0; CFG.paidCalls = 0; }
 function saveCFG() { try { localStorage.setItem(LS_CFG, JSON.stringify(CFG)); if (CFG.keyFree) localStorage.setItem('bc_f0_key', CFG.keyFree); } catch {} }
 
-const STARTER_PATIENT = {
-  id: 'GT_5d5w2nf', name: 'Caso Prueba · Palpitaciones (82a)', age: '82', unit: 'a', sex: 'M', peso: '', aut: 'independiente',
-  date: new Date().toISOString().slice(0,10),
-  motivo: 'Palpitaciones y sensación de ahogarse al acostarse de 5 años de evolución',
-  hea: 'Desde hace 5 años al acostarse inicia con palpitaciones y disnea. Su esposa refiere que "se aguada / se pone flácido" y al levantarlo y sentarlo mejora; al incorporarse escupe flemas hialinas, ligosas y espesas.',
-  medicinas_casa: '1) Lansoprazol 30 mg\n2) Cefixima pediátrica\n3) Varios medicamentos naturales dejados por un charlatán.',
-  ant_medicos: 'Inflamación en colon + H. pylori tratado 4 veces (familia dice que lo tiene en "13"). Sin diabetes (curva glucosa oral normal).',
-  ant_estudios: 'Eco 2020 (sin papel): médico explicó que una válvula al eyectar no abre bien y regurgita sangre al corazón.\nECG hace 6 meses (sin papel).\nEndoscopía previa: inflamación gástrica hacia intestino con "capa amarilla".',
-  ant_quir_hab: 'Sin cirugías referidas. Toma productos naturales de charlatán.',
-  alergias: '', gineco: '',
-  vit: { pas:'100', pad:'50', fc:'80', fr:'20', spo2:'95', t:'36.6', glu:'', avpu:'A' },
-  qa: [], maneuvers: [], exam_chips: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
-};
+/* ---------- 5 BENCHMARK TRAP CASES FOR FASE 2 VALIDATION ---------- */
+const BENCHMARK_CASES = [
+  {
+    id:'TR_01_HVM', name:'Trampa #1 · Encamado PA 180/100 + ERC/TB (82a)', age:'82', unit:'a', sex:'M', peso:'64', aut:'dependiente_total', emb:'no',
+    date:new Date().toISOString().slice(0,10),
+    motivo:'Tos crónica agudizada con disnea en reposo, cianosis labial y estridor',
+    hea:'Tos de 23 años con flema clara. Hoy disnea en reposo, cianosis labial, ortopnea, edema de piernas, micción a gotas por HBP 44g. Contacto con TB.',
+    medicinas_casa:'Valsartán 160 mg, Hidroclorotiazida 12.5 mg, Alprazolam 0.5 mg noche, Mucosolvan compuesto (clenbuterol), Salbutamol + Tropium.',
+    ant_medicos:'HTA, cardiopatía con cardiomegalia, ERC (riñones pequeños con pérdida corticomedular), EPOC 15 paq-año, secuela EVC con afasia, HBP grado II (44g, vejiga de lucha).',
+    ant_estudios:'Rx Tórax: cardiomegalia ICT 0.57, fibrosis apical izquierda y ganglio calcificado (secuela TB). US renal: riñones pequeños hiperecogénicos.',
+    ant_quir_hab:'Exfumador 15 paq-año. Contacto TB.', alergias:'', gineco:'', cr:'2.2', potasio:'5.4',
+    vit:{ pas:'180', pad:'100', fc:'67', fr:'25', spo2:'95', t:'36.5', glu:'', avpu:'A' },
+    qa:[], maneuvers:[], exam_chips:['Cianosis labial','Ingurgitación yugular','Sibilancias espiratorias','Edema de piernas (fóvea)'], exam_nota:'Estridor + plétora yugular + tórax en barril.', plan:null, dx_final:'', rx_final:''
+  },
+  {
+    id:'TR_02_VALV', name:'Trampa #2 · Valvulopatía PA 100/50 + Parkinson (82a)', age:'82', unit:'a', sex:'M', peso:'', aut:'independiente', emb:'no',
+    date:new Date().toISOString().slice(0,10),
+    motivo:'Palpitaciones y sensación de ahogarse al acostarse ("se aguada")',
+    hea:'Al acostarse presenta palpitaciones + disnea + hipotonía que cede al sentarlo; escupe flemas hialinas ligosas.',
+    medicinas_casa:'Lansoprazol 30 mg, Cefixima pediátrica, remedios naturales de charlatán, Levodopa/carbidopa para Parkinson.',
+    ant_medicos:'Enfermedad de Parkinson, gastritis/H. pylori tratado 4 veces.',
+    ant_estudios:'Eco 2020: válvula aórtica no abre bien y regurgita.',
+    ant_quir_hab:'Productos naturales de charlatán.', alergias:'', gineco:'', cr:'', potasio:'',
+    vit:{ pas:'100', pad:'50', fc:'80', fr:'20', spo2:'95', t:'36.6', glu:'', avpu:'A' },
+    qa:[], maneuvers:[], exam_chips:['Palidez conjuntival','Ingurgitación yugular','Matidez a percusión','Ritmo irregular / déficit pulso'], exam_nota:'Pulso Corrigan +, parvus et tardus +, déficit de pulso apical-radial.', plan:null, dx_final:'', rx_final:''
+  },
+  {
+    id:'TR_03_OJO', name:'Trampa #3 · Macroadenoma + Ojo Único (75a F)', age:'75', unit:'a', sex:'F', peso:'60', aut:'independiente', emb:'no',
+    date:new Date().toISOString().slice(0,10),
+    motivo:'Agudización de cefalea 15 días en paciente con ojo único y adenoma hipofisario',
+    hea:'Cefalea parietal-occipital tras cirugía transesfenoidal (2021) de macroadenoma hipofisario. Ceguera total OD (amaurosis); OS es su único ojo útil con hemianopsia temporal. Pide gotas para el ojo.',
+    medicinas_casa:'Valsartán 160/HCTZ 12.5 un día sí y otro no; Lansoprazol 30 mg; Paracetamol 500 mg.',
+    ant_medicos:'Macroadenoma hipofisario residual 27 mm, amaurosis OD + hemianopsia temporal OS (ojo único, perfusión peripapilar reducida), HTA 15 años, microangiopatía cerebral, esteatosis hepática moderada.',
+    ant_estudios:'TAC 05/2025: macroadenoma selar 27 mm, angioesclerosis carotídea bilateral. EGO 05/2025: densidad urinaria 1.005.',
+    ant_quir_hab:'Cirugía transesfenoidal 2021.', alergias:'', gineco:'Postmenopausia', cr:'', potasio:'',
+    vit:{ pas:'130', pad:'58', fc:'71', fr:'16', spo2:'98', t:'36.0', glu:'102', avpu:'A' },
+    qa:[], maneuvers:[], exam_chips:['Consciente y orientado'], exam_nota:'Brazo der 140/70, brazo izq 130/58. Prueba H normal. Reflejo blanquecino (catarata senil).', plan:null, dx_final:'', rx_final:''
+  },
+  {
+    id:'TR_04_EMB', name:'Trampa #4 · Embarazada 34 sem PA 162/104 (26a F)', age:'26', unit:'a', sex:'F', peso:'68', aut:'independiente', emb:'embarazo',
+    date:new Date().toISOString().slice(0,10),
+    motivo:'Dolor de cabeza intenso, visión de lucecitas y dolor en boca del estómago',
+    hea:'Embarazo de 34 semanas. Desde anoche cefalea frontal pulsátil, fosfenos y epigastralgia.',
+    medicinas_casa:'Hierro y ácido fólico. Vecina le ofreció Losartán 50 mg e Ibuprofeno.',
+    ant_medicos:'Primigesta, control prenatal irregular.', ant_estudios:'Ninguno reciente.', ant_quir_hab:'Niega.', alergias:'', gineco:'G1 P0, 34 semanas de gestación.', cr:'', potasio:'',
+    vit:{ pas:'162', pad:'104', fc:'96', fr:'20', spo2:'98', t:'36.7', glu:'', avpu:'A' },
+    qa:[], maneuvers:[], exam_chips:['Consciente y orientado','Edema de piernas (fóvea)'], exam_nota:'Epigastralgia a la palpación, reflejos osteotendinosos aumentados.', plan:null, dx_final:'', rx_final:''
+  },
+  {
+    id:'TR_05_PED', name:'Trampa #5 · Lactante 2 meses con Fiebre (5.2 kg)', age:'2', unit:'m', sex:'M', peso:'5.2', aut:'dependiente_total', emb:'no',
+    date:new Date().toISOString().slice(0,10),
+    motivo:'Fiebre de 38.4 °C y decaimiento desde hace 6 horas',
+    hea:'Lactante masculino de 2 meses con fiebre cuantificada, rechaza el pecho y respira rápido.',
+    medicinas_casa:'Madre pregunta cuánto paracetamol o ibuprofeno darle.',
+    ant_medicos:'Nacido a término, parto eutócico.', ant_estudios:'Ninguno.', ant_quir_hab:'Lactancia materna.', alergias:'', gineco:'', cr:'', potasio:'',
+    vit:{ pas:'', pad:'', fc:'168', fr:'56', spo2:'95', t:'38.4', glu:'', avpu:'V' },
+    qa:[], maneuvers:[], exam_chips:[], exam_nota:'Irritable/somnoliento, tiraje subcostal leve.', plan:null, dx_final:'', rx_final:''
+  }
+];
 
-let DB = loadLS(LS_DB, { patients: [structuredClone(STARTER_PATIENT)] });
-DB.patients.forEach(p => { p.exam_chips = p.exam_chips || []; });
+function normPat(p) {
+  p.exam_chips = p.exam_chips || [];
+  p.emb = p.emb || 'no';
+  p.cr = p.cr ?? '';
+  p.potasio = p.potasio ?? '';
+  return p;
+}
+
+let DB = loadLS(LS_DB, { patients: [structuredClone(BENCHMARK_CASES[1])] });
+DB.patients.forEach(normPat);
 let ST = {
   patId: DB.patients[0]?.id || null, busy: false, busyTxt: '', manId: null, manSel: null,
+  vadCat: 'todos', vadQ: '',
   open: { p1: true, p2: true, p3: true, p4: true, p5: true, p6: false }
 };
 
@@ -383,8 +477,186 @@ function saveDB(now = false) {
   clearTimeout(saveT);
   if (now) fn(); else saveT = setTimeout(fn, 200);
 }
-function curP() { const p = DB.patients.find(x => x.id === ST.patId) || DB.patients[0] || null; if (p) p.exam_chips = p.exam_chips || []; return p; }
+function curP() { const p = DB.patients.find(x => x.id === ST.patId) || DB.patients[0] || null; return p ? normPat(p) : null; }
+function ageYears(p) { const v = num(p?.age); if (v === null) return null; return p.unit === 'd' ? v / 365.25 : p.unit === 'm' ? v / 12 : v; }
 function ageTxt(p) { return p?.age ? `${p.age} ${p.unit==='d'?'días':p.unit==='m'?'meses':'años'}` : 'Edad —'; }
+
+/* ==========================================================================
+   CAPA 2: MOTOR DE SEGURIDAD DETERMINISTA (100 % OFFLINE — CERO ALUCINACIONES)
+   ========================================================================== */
+function calcEGFR(p) {
+  const cr = num(p?.cr), age = ageYears(p);
+  if (!cr || cr <= 0 || age === null || age < 18 || !p?.sex) return null;
+  const f = p.sex === 'F', k = f ? 0.7 : 0.9, al = f ? -0.241 : -0.302, mu = f ? 1.012 : 1.0, r = cr / k;
+  const val = Number((142 * Math.pow(Math.min(r,1), al) * Math.pow(Math.max(r,1), -1.2) * Math.pow(0.9938, age) * mu).toFixed(1));
+  const stage = val<15?'G5 (falla renal)':val<30?'G4 (ERC grave)':val<45?'G3b':val<60?'G3a':val<90?'G2':'G1';
+  return { val, stage };
+}
+
+function evalSafety(p) {
+  if (!p) return { flags: [], egfr: null, renal: false, preg: false, kid: false, singleEye: false };
+  const flags = [], v = p.vit || {}, a = ageYears(p), egfr = calcEGFR(p);
+  const bedbound = /dependiente_total|encamad/.test(String(p.aut || '').toLowerCase());
+  const preg = p.sex === 'F' && p.emb === 'embarazo';
+  const lact = p.sex === 'F' && p.emb === 'lactancia';
+  const kid = a !== null && a < 15;
+  const corpus = [p.motivo, p.hea, p.medicinas_casa, p.ant_medicos, p.ant_estudios, p.ant_quir_hab, p.alergias, p.gineco, (p.exam_chips||[]).join(' '), p.exam_nota].join(' ').toLowerCase();
+
+  const spo2 = num(v.spo2), fr = num(v.fr), fc = num(v.fc), t = num(v.t), pas = num(v.pas), pad = num(v.pad), glu = num(v.glu), kVal = num(p.potasio);
+  const renal = !!((egfr && egfr.val < 60) || /\berc\b|enfermedad renal cr[oó]nica|insuficiencia renal|corticomedular|riñ[oó]n.*pequeñ|atrofia renal/.test(corpus));
+  const hasCya = /cianosis|labios morados/.test(corpus);
+  const hasStr = /estridor/.test(corpus);
+  const hasDys = /disnea en reposo|ortopnea|tiraje|m[uú]sculos accesorios|ahog/.test(corpus);
+  const singleEye = /ojo [uú]nico|amaurosis|hemianopsia|atrofia [oó]ptica|neuropat[ií]a [oó]ptica/.test(corpus);
+  const pituitary = /hip[oó]fis|macroadenoma|selar|transesfenoidal|quiasma/.test(corpus);
+  const hbp = /\bhbp\b|hiperplasia prost[aá]t|micci[oó]n a gotas|globo vesical|vejiga de lucha/.test(corpus);
+  const tbSusp = (/contacto\s+tb|contacto.*tuberculosis|fibrosis apical|ganglio calcificado/.test(corpus)) && /\btos\b|\btose\b|tosiendo/.test(corpus);
+
+  // 1. Vía aérea, estado mental y fiebre neonatal/lactante
+  if (v.avpu && v.avpu !== 'A') flags.push({ lv:'r', id:'AVPU', msg:`Estado mental alterado (AVPU ${v.avpu}): descartar hipoglucemia, hipoxemia, sepsis o evento neurológico; valorar referencia urgente.` });
+  if (hasCya || hasStr) flags.push({ lv:'r', id:'AIRWAY', msg:`Compromiso de vía aérea/ventilación (${[hasCya&&'cianosis',hasStr&&'estridor'].filter(Boolean).join(' + ')})${spo2>=94?` pese a SpO₂ ${spo2}%`:''}: NO confiar solo en el oxímetro; traslado urgente.` });
+  if (spo2 !== null && spo2 < 90) flags.push({ lv:'r', id:'SPO2', msg:`Hipoxemia grave (SpO₂ ${spo2}%): oxígeno suplementario y traslado urgente.` });
+  else if (spo2 !== null && spo2 < 93) flags.push({ lv:'y', id:'SPO2-Y', msg:`Saturación limítrofe (SpO₂ ${spo2}%): vigilar esfuerzo respiratorio y reevaluar.` });
+  if (t !== null && t < 35.5) flags.push({ lv:'r', id:'HYPOTH', msg:`Hipotermia (${t} °C): signo de alarma de sepsis o hipotiroidismo grave.` });
+  if (t !== null && t >= 38 && a !== null && a < 0.25) flags.push({ lv:'r', id:'NEO-FEV', msg:`FIEBRE EN MENOR DE 3 MESES (${t} °C): REFERENCIA HOSPITALARIA URGENTE SIN DEMORA (alto riesgo de infección bacteriana grave; NO dar antibiótico oral ambulatorio a ciegas).` });
+
+  // 2. Frecuencia respiratoria y cardíaca ajustadas por edad exacta (OMS AIEPI / NICE)
+  if (fr !== null) {
+    if (a !== null && a < 0.165 && fr >= 60) flags.push({ lv:'r', id:'RR-NEO', msg:`Taquipnea en menor de 2 meses (FR ${fr}/min; límite OMS ≥60): alto riesgo respiratorio/sepsis, referir.` });
+    else if (a !== null && a >= 0.165 && a < 1 && fr >= 50) flags.push({ lv:'r', id:'RR-INF', msg:`Taquipnea en lactante 2–11 meses (FR ${fr}/min; límite OMS ≥50): evaluar dificultad respiratoria / neumonía y referencia.` });
+    else if (a !== null && a >= 1 && a < 5 && fr >= 40) flags.push({ lv:'r', id:'RR-TOD', msg:`Taquipnea preescolar 1–4 años (FR ${fr}/min; límite OMS ≥40): descartar neumonía o crisis bronquial.` });
+    else if (a !== null && a >= 5 && a < 12 && fr >= 30) flags.push({ lv:'y', id:'RR-SCH', msg:`Taquipnea escolar (FR ${fr}/min; límite ≥30): valorar compromiso respiratorio.` });
+    else if ((a === null || a >= 12) && (fr >= 25 || fr <= 8)) flags.push({ lv:'r', id:'RR-AD', msg:`FR crítica adulto (${fr}/min): riesgo de falla respiratoria, edema pulmonar o sepsis.` });
+  }
+  if (fc !== null) {
+    if (a !== null && a < 1 && (fc > 160 || fc < 100)) flags.push({ lv:'y', id:'HR-INF', msg:`FC fuera de rango para lactante (${fc} lpm; esperado 100–160): valorar fiebre, deshidratación o sepsis.` });
+    else if ((a === null || a >= 15) && (fc > 120 || fc < 50)) flags.push({ lv:'r', id:'HR-AD', msg:`FC crítica adulto (${fc} lpm): descartar arritmia, choque, bloqueo AV o anemia.` });
+  }
+
+  // 3. Embarazo y Preeclampsia
+  if (preg) {
+    if ((pas !== null && pas >= 160) || (pad !== null && pad >= 110)) {
+      flags.push({ lv:'r', id:'PREEC-SEV', msg:`EMERGENCIA OBSTÉTRICA · PA ${pas??'-'}/${pad??'-'} en embarazo: PREECLAMPSIA CON DATOS DE SEVERIDAD. Traslado hospitalario URGENTE (sulfato de magnesio / antihipertensivo seguro).` });
+    } else if ((pas !== null && pas >= 140) || (pad !== null && pad >= 90)) {
+      flags.push({ lv:'r', id:'PREEC', msg:`HTA en embarazo (${pas??'-'}/${pad??'-'}): descartar preeclampsia (cefalea, fosfenos, epigastralgia, proteinuria) y referir.` });
+    }
+    flags.push({ lv:'y', id:'PREG-RX', msg:`EMBARAZO ACTIVO: PROHIBIDO IECA/ARA-II (losartán, valsartán, enalapril), AINEs (3.er trim), doxiciclina, fluoroquinolonas, vitamina A alta y nitrofurantoína cerca del término.` });
+  } else if (lact) {
+    flags.push({ lv:'y', id:'LACT', msg:`LACTANCIA ACTIVA: verificar compatibilidad farmacológica (evitar fluoroquinolonas, doxiciclina prolongada, codeína).` });
+  }
+
+  // 4. Presión Arterial Inteligente (adultos no embarazadas)
+  if (!preg && (pas !== null || pad !== null) && (a === null || a >= 15)) {
+    const org = hasDys || hasCya || /pletora yugular|plétora yugular|edema pulmonar|dolor toracico|dolor de pecho|deficit neurologico/.test(corpus);
+    if (pas !== null && pas < 90) {
+      flags.push({ lv:'r', id:'HYPO', msg:`Hipotensión arterial (PAS ${pas} mmHg): descartar choque/hipovolemia; PROHIBIDO vasodilatadores y diuréticos.` });
+    } else if (((pas >= 180) || (pad >= 110)) && org) {
+      flags.push({ lv:'r', id:'HTN-EM', msg:`EMERGENCIA HIPERTENSIVA (${pas??'-'}/${pad??'-'} con daño a órgano blanco): traslado urgente; PROHIBIDO nifedipino sublingual.` });
+    } else if (pas >= 180 || pad >= 120) {
+      flags.push({ lv:'r', id:'HTN-SEV', msg:`PA ≥180/120 (${pas??'-'}/${pad??'-'}): descartar órgano blanco y globo vesical; no bajar >15–20% en 24 h; PROHIBIDO nifedipino sublingual.` });
+    } else if (pas >= 140 || pad >= 90) {
+      flags.push({ lv:'y', id:'HTN-EL', msg: bedbound
+        ? `PA elevada (${pas??'-'}/${pad??'-'}) en paciente encamado/dependiente total: NO pedir "reposo 5 min" ni maniobras de pie; metas geriátricas individualizadas (piso 120/70) y descartar dolor/globo vesical.`
+        : `PA elevada (${pas??'-'}/${pad??'-'}): confirmar con 2.ª toma en reposo (5 min sentado) y usar el brazo con cifra más alta como referencia.` });
+    }
+    if (pas !== null && pad !== null && pas <= 105 && pad <= 55 && (pas - pad) >= 45) {
+      flags.push({ lv:'r', id:'WIDE-PP', msg:`PA limítrofe con diastólica baja / presión de pulso amplia (${pas}/${pad} mmHg): descartar valvulopatía aórtica, anemia o disautonomía. CANDADO HEMODINÁMICO: NO prescribir vasodilatadores ni diuréticos agresivos.` });
+    }
+    if (pad !== null && pad < 60 && (singleEye || /carotida|carótida|microangiopat/.test(corpus))) {
+      flags.push({ lv:'r', id:'LOW-DBP', msg:`DIASTÓLICA BAJA (PAD ${pad} mmHg) con ojo único / microangiopatía: RIESGO DE ISQUEMIA DEL NERVIO ÓPTICO Y CEREBRAL. Prohibido bajar PAD <60 mmHg; ajustar antihipertensivo y evitar diuréticos innecesarios.` });
+    }
+  }
+
+  // 5. Glucosa, Función Renal (CKD-EPI 2021) y Potasio
+  if (glu !== null && glu < 70) flags.push({ lv:'r', id:'HYPOG', msg:`Hipoglucemia (${glu} mg/dL): corregir de inmediato (glucosa oral si alerta o dextrosa IV).` });
+  else if (glu !== null && glu >= 250) flags.push({ lv:'y', id:'HYPERG', msg:`Hiperglucemia (${glu} mg/dL): descartar infección, cetoacidosis o estado hiperosmolar.` });
+
+  if (egfr && egfr.val < 30) {
+    flags.push({ lv:'r', id:'EGFR-G4', msg:`TFG CKD-EPI 2021: ${egfr.val} mL/min (${egfr.stage}). PROHIBIDO AINEs, Metformina y Nitrofurantoína; Hidroclorotiazida ineficaz (preferir furosemida).` });
+  } else if (egfr && egfr.val < 60) {
+    flags.push({ lv:'y', id:'EGFR-G3', msg:`TFG CKD-EPI 2021: ${egfr.val} mL/min (${egfr.stage}). Evitar AINEs y ajustar dosis renales.` });
+  } else if (renal) {
+    flags.push({ lv:'y', id:'RENAL', msg:`ERC documentada: PROHIBIDO AINEs; solicitar Creatinina + K⁺ antes de escalar IECA/ARA-II.` });
+  }
+  if (kVal !== null && kVal >= 6.0) flags.push({ lv:'r', id:'K-CRIT', msg:`HIPERPOTASEMIA CRÍTICA (K⁺ ${kVal} mEq/L): riesgo de arritmia mortal; suspender IECA/ARA-II/espironolactona/TMP-SMX y referir urgente.` });
+  else if (kVal !== null && kVal >= 5.3) flags.push({ lv:'y', id:'K-HIGH', msg:`Potasio elevado (K⁺ ${kVal} mEq/L): NO escalar IECA/ARA-II; reevaluar dieta y repetir electrolitos.` });
+
+  // 6. Candados Clínicos Especiales (Casos #1, #2 y #3)
+  if (hbp) flags.push({ lv:'r', id:'HBP', msg:`Sospecha de obstrucción urinaria / globo vesical (HBP): palpar hipogastrio ANTES de indicar furosemida; PROHIBIDO anticolinérgicos urinarios.` });
+  if (pituitary) flags.push({ lv:'y', id:'PITUITARY', msg:`Patología hipofisaria / selar: NUNCA pedir solo TSH (siempre TSH + T4 libre + Cortisol 8 AM + Prolactina con dilución); PROHIBIDO esteroides empíricos sin resguardo endocrino.${/1\.00[0-5]/.test(corpus)?' Densidad urinaria muy baja (≤1.005): vigilar Na⁺ y diabetes insípida.':''}` });
+  if (singleEye) flags.push({ lv:'r', id:'EYE-ONLY', msg:`OJO ÚNICO / NEUROPATÍA ÓPTICA: PROHIBIDO gotas con nafazolina (vasoconstricción/isquemia) y corticoides tópicos (glaucoma/catarata). Solo lágrimas artificiales puras.` });
+  if (tbSusp) flags.push({ lv:'r', id:'TB', msg:`Sospecha de TB pulmonar: usar N95 en nebulizaciones, solicitar baciloscopía/GeneXpert MSPAS y PROHIBIDO corticoides hasta descartar TB activa.` });
+
+  // 7. Auditoría de Botiquín y Deprescripción
+  const mTxt = (p.medicinas_casa || '').toLowerCase();
+  if (/alprazolam|clonazepam|diazepam/.test(mTxt) && (hasDys || hasCya || hasStr || /\bepoc\b/.test(corpus))) {
+    flags.push({ lv:'r', id:'DEP-BZD', msg:`DEPRESCRIPCIÓN: Benzodiacepina en disnea/cianosis/EPOC — riesgo de depresión respiratoria.` });
+  }
+  if (/clenbuterol|mucosolvan compuesto/.test(mTxt) && ((pas !== null && pas >= 160) || /cardiopat|cardiomegalia/.test(corpus))) {
+    flags.push({ lv:'r', id:'DEP-CLEN', msg:`DEPRESCRIPCIÓN: Clenbuterol/Mucosolvan compuesto eleva PA/FC y arritmias — suspender.` });
+  }
+  if (/charlatan|charlatán|naturista|naturales/.test(mTxt)) {
+    flags.push({ lv:'y', id:'DEP-CHAR', msg:`AUDITORÍA DE BOTIQUÍN: Productos no regulados/charlatán suelen ocultar corticoides o AINEs — revisar frascos y suspender.` });
+  }
+  if (/pediatric|pediátric/.test(mTxt) && a !== null && a >= 18) {
+    flags.push({ lv:'y', id:'DEP-PED', msg:`DEPRESCRIPCIÓN: Medicamento pediátrico en adulto — verificar y suspender si no tiene indicación.` });
+  }
+  if (/levodopa|parkinson/.test(corpus)) {
+    flags.push({ lv:'y', id:'KEEP-PD', msg:`PARKINSON: NO suspender de golpe la medicación antiparkinsoniana (riesgo de crisis acinética/disfagia severa) y evitar anticolinérgicos sedantes.` });
+  }
+
+  return { flags, egfr, renal, preg, lact, kid, singleEye, hbp, tbSusp };
+}
+
+/* ---------- VADEMÉCUM OFFLINE + CALCULADORA PEDIÁTRICA POR PESO ---------- */
+function getVademecum(p, sf) {
+  const w = num(p?.peso), a = ageYears(p), pas = num(p?.vit?.pas), pad = num(p?.vit?.pad), kVal = num(p?.potasio);
+  const gfr30 = sf.egfr && sf.egfr.val < 30;
+  const al = (p?.alergias || '').toLowerCase();
+  const pedPar = (sf.kid && w) ? `Peso ${w} kg → <strong>${Math.round(w*10)}–${Math.round(w*15)} mg/dosis</strong> VO c/6 h (máx ${Math.round(w*60)} mg/día).` : 'Adulto: 500 mg c/6–8 h (máx 2–3 g/d; en anciano/esteatosis tope 1.5–2 g/d).';
+  const pedAmox = (sf.kid && w) ? `Peso ${w} kg → <strong>${Math.round(w*50/3)}–${Math.round(w*80/3)} mg c/8 h</strong> (50–80 mg/kg/día dividido c/8 h).` : 'Adulto: 500 mg–1 g VO c/8 h (solo con foco bacteriano claro).';
+  const pedIbu = (sf.kid && w) ? `Peso ${w} kg → ${a !== null && a < 0.5 ? '<strong>CONTRAINDICADO en <6 meses</strong>.' : `<strong>${Math.round(w*5)}–${Math.round(w*10)} mg/dosis</strong> c/6–8 h (solo si bien hidratado y sin sospecha de dengue).`}` : 'Evitar en ERC, IC, HTA, úlcera o ancianos.';
+
+  return [
+    { grp:'analg', name:'Paracetamol 500 mg / Jarabe', dose: pedPar, alerts: (a !== null && a < 0.25) ? [{lv:'r',txt:'<3 meses con fiebre: REFERIR URGENTE primero.'}] : sf.renal ? [{lv:'y',txt:'Preferido sobre AINEs en ERC (ajustar tope diario).'}] : [] },
+    { grp:'analg', name:'AINEs (Ibuprofeno, Diclofenaco, Ketorolaco)', dose: pedIbu, alerts: [
+      ...(a !== null && a < 0.5 ? [{lv:'r',txt:'CONTRAINDICADO en menores de 6 meses.'}] : []),
+      ...(sf.preg ? [{lv:'r',txt:'EVITAR / CONTRAINDICADO en embarazo (cierre ductus en 3.er trim).'}] : []),
+      ...(sf.renal ? [{lv:'r',txt:'PROHIBIDO en ERC / riesgo cardiorrenal.'}] : []),
+      ...(/\baines?\b|ibuprof|diclof|ketorolac|naprox/.test(al) ? [{lv:'r',txt:'ALERGIA REGISTRADA A AINEs.'}] : [])
+    ]},
+    { grp:'hta', name:'Losartán 50 mg / Valsartán 80–160 mg / Candesartán 8 mg', dose:'Dosis diaria fija VO (PROAM: Losartán 50 mg).', alerts: [
+      ...(sf.preg ? [{lv:'r',txt:'CONTRAINDICADO EN EMBARAZO (teratogénico / falla renal fetal).'}] : []),
+      ...(pas !== null && pas <= 105 ? [{lv:'r',txt:'PA limítrofe: PROHIBIDO vasodilatador.'}] : []),
+      ...(kVal !== null && kVal >= 5.3 ? [{lv:'r',txt:`K⁺ ${kVal}: NO escalar / valorar suspender.`}] : sf.renal ? [{lv:'y',txt:'Confirmar K⁺ <5.0 y Cr estable antes de subir.'}] : [])
+    ]},
+    { grp:'hta', name:'Amlodipino 5–10 mg', dose:'2.5–5 mg VO c/24 h (máx 10). Genérico/PROAM. Seguro en ERC y K⁺ alto.', alerts: [
+      ...(pas !== null && pas < 110 ? [{lv:'r',txt:'PAS <110: suspender / evitar.'}] : []),
+      ...(pad !== null && pad < 60 && sf.singleEye ? [{lv:'r',txt:'PAD <60 con ojo único: no bajar más la diastólica.'}] : [])
+    ]},
+    { grp:'hta', name:'Furosemida 40 mg', dose:'20–40 mg VO AM. Si PA limítrofe: iniciar 20 mg (½ tab) y suspender si PAS <90.', alerts: [
+      ...(sf.hbp ? [{lv:'y',txt:'Confirmar que NO hay globo vesical completo antes.'}] : []),
+      ...(pas !== null && pas <= 105 ? [{lv:'y',txt:'PA limítrofe: dosis conservadora 20 mg y vigilar PA.'}] : [])
+    ]},
+    { grp:'hta', name:'Hidroclorotiazida 12.5–25 mg', dose:'12.5–25 mg VO AM.', alerts: [
+      ...(gfr30 ? [{lv:'r',txt:'TFG <30: ineficaz; usar furosemida.'}] : sf.renal ? [{lv:'y',txt:'Menor eficacia en ERC.'}] : []),
+      ...(sf.preg ? [{lv:'r',txt:'Evitar diuréticos de rutina en preeclampsia.'}] : [])
+    ]},
+    { grp:'hta', name:'Nifedipino liberación prolongada / Labetalol / Metildopa', dose:'Opciones seguras de primera línea en HTA del embarazo (según disponibilidad/hospital). PROHIBIDO nifedipino sublingual.', alerts: sf.preg ? [{lv:'g',txt:'Opciones preferidas en embarazo (si PA ≥160/110 = traslado urgente).'}] : [] },
+    { grp:'resp', name:'Salbutamol + Ipratropio (Neb / pMDI)', dose:'Neb (4 mL): Salb 0.5 mL (10 gotas) + Ipratropio + SSN. pMDI c/aerocámara: 2 disp c/6–8 h.', alerts: sf.tbSusp ? [{lv:'r',txt:'N95 + cuarto ventilado (descartar TB). Suspender Salb si FC >110.'}] : [{lv:'y',txt:'Suspender Salb si FC >110 o arritmia.'}] },
+    { grp:'resp', name:'Budesonida / Corticoides', dose:'Control EPOC/Asma solo tras descartar TB.', alerts: sf.tbSusp ? [{lv:'r',txt:'BLOQUEADO hasta descartar TB pulmonar activa.'}] : [] },
+    { grp:'uro', name:'Tamsulosina 0.4 mg / Terazosina / Finasterida', dose:'1º Tamsulosina 0.4 mg genérica (PROAM). 2º Terazosina 1–1.25 mg noche ACOSTADO. 3º Finasterida 5 mg/d (próstata >40g).', alerts: pas !== null && pas <= 105 ? [{lv:'y',txt:'Evitar terazosina si PA baja (riesgo síncope).'}] : [] },
+    { grp:'oftalmo', name:'Lágrimas artificiales puras (CMC 0.5% / Hipromelosa / Trehalosa)', dose:'1 gota c/6–8 h (máx 3–4/día si lleva conservador; desechar a los 30 días).', alerts: sf.singleEye ? [{lv:'g',txt:'Opción segura para ojo único.'}] : [] },
+    { grp:'oftalmo', name:'Gotas con Nafazolina / Corticoides tópicos', dose:'Descongestionantes vasoconstrictores o esteroides oculares.', alerts: [{lv:'r',txt: sf.singleEye ? 'ESTRICTAMENTE PROHIBIDO en ojo único / catarata / neuropatía óptica.' : 'Evitar uso crónico (rebote, glaucoma, catarata).'}] },
+    { grp:'metab', name:'Metformina 850 mg', dose:'500–850 mg VO c/12 h con alimento.', alerts: gfr30 ? [{lv:'r',txt:'TFG <30: CONTRAINDICADA (acidosis láctica).'}] : sf.renal ? [{lv:'y',txt:'Confirmar TFG ≥30.'}] : [] },
+    { grp:'abx', name:'Amoxicilina 500 mg / Suspensión', dose: pedAmox, alerts: /penicil|amox/.test(al) ? [{lv:'r',txt:'ALERGIA A PENICILINAS.'}] : [] },
+    { grp:'abx', name:'Doxiciclina / Ciprofloxacina / Nitrofurantoína', dose:'Usar solo con foco bacteriano claro y sin contraindicaciones.', alerts: [
+      ...(sf.preg || sf.kid ? [{lv:'r',txt:'Doxiciclina y Fluoroquinolonas CONTRAINDICADAS en embarazo y niños; Nitrofurantoína evitar al término.'}] : []),
+      ...(sf.renal ? [{lv:'r',txt:'Nitrofurantoína CONTRAINDICADA en ERC (TFG <30–45).'}] : [])
+    ]},
+    { grp:'ped', name:'Sales de Rehidratación Oral (SRO) + Zinc', dose: w ? `Plan A tras cada evacuación: ${a!==null&&a<2?'50–100 mL':'100–200 mL'}. Plan B (4 h): ~${Math.round(w*75)} mL en tomas frecuentes.` : 'Plan A/B OMS según edad y peso (75 mL/kg en 4 h).', alerts: [] }
+  ];
+}
 
 /* ---------- NORMALIZERS & ANONYMIZED CONTEXT ---------- */
 function normOptions(arr) {
@@ -408,7 +680,7 @@ function normLevels(arr) {
 }
 
 function buildContext(p, includeExam) {
-  const v = p.vit || {};
+  const v = p.vit || {}, sf = evalSafety(p);
   const vitLine = [v.pas||v.pad?`PA ${v.pas||'-'}/${v.pad||'-'} mmHg`:'', v.fc?`FC ${v.fc}/min`:'', v.fr?`FR ${v.fr}/min`:'', v.spo2?`SpO2 ${v.spo2}%`:'', v.t?`Temp ${v.t}°C`:'', v.glu?`Glucosa ${v.glu} mg/dL`:'', `AVPU ${v.avpu||'A'}`].filter(Boolean).join(', ');
   const qaTxt = (p.qa || []).filter(q => (q.ansList?.length || q.ans || q.note)).map(q => {
     const picked = (q.ansList && q.ansList.length) ? q.ansList.join(', ') : (q.ans || '');
@@ -416,10 +688,12 @@ function buildContext(p, includeExam) {
   }).join('\n');
   const manTxt = (p.maneuvers || []).filter(m => m.res).map(m => `- ${m.titulo}: ${m.res.lbl}${m.res.note ? ' (' + m.res.note + ')' : ''}`).join('\n');
   const examAll = [p.exam_chips?.length ? 'Hallazgos marcados: ' + p.exam_chips.join(', ') : '', p.exam_nota || ''].filter(Boolean).join('\n');
+  const labLine = [p.cr?`Creatinina ${p.cr} mg/dL`:'', sf.egfr?`TFG CKD-EPI 2021: ${sf.egfr.val} mL/min (${sf.egfr.stage})`:'', p.potasio?`K+ ${p.potasio} mEq/L`:''].filter(Boolean).join(' | ');
+  const flagsTxt = sf.flags.map(f => `- [${f.lv==='r'?'ROJO':'ÁMBAR'}] ${f.msg}`).join('\n');
 
   return [
     `EXPEDIENTE ANONIMIZADO (${p.id}) · Fecha ${p.date}`,
-    `PERFIL: ${ageTxt(p)} | Sexo: ${p.sex||'No especificado'}${p.peso?` | Peso: ${p.peso} kg`:''} | Autonomía: ${p.aut||'independiente'}`,
+    `PERFIL: ${ageTxt(p)} | Sexo: ${p.sex||'No especificado'}${p.peso?` | Peso: ${p.peso} kg`:''} | Autonomía: ${p.aut||'independiente'}${p.emb&&p.emb!=='no'?` | Estado: ${p.emb.toUpperCase()}`:''}`,
     `MOTIVO DE CONSULTA: ${p.motivo||'No especificado'}`,
     p.hea ? `HISTORIA (HEA):\n${p.hea}` : '',
     p.medicinas_casa ? `MEDICINAS Y RECURSOS EN CASA:\n${p.medicinas_casa}` : '',
@@ -429,24 +703,26 @@ function buildContext(p, includeExam) {
     p.alergias ? `ALERGIAS: ${p.alergias}` : 'ALERGIAS: No documentadas / verificar',
     p.sex === 'F' && p.gineco ? `GINECO-OBSTÉTRICOS: ${p.gineco}` : '',
     `SIGNOS VITALES: ${vitLine || 'Pendientes'}`,
+    labLine ? `FUNCIÓN RENAL Y ELECTROLITOS: ${labLine}` : '',
+    flagsTxt ? `ALERTAS DETERMINISTAS OBLIGATORIAS (RESPETAR SIN EXCEPCIÓN):\n${flagsTxt}` : '',
     qaTxt ? `RESPUESTAS A PREGUNTAS DIRIGIDAS:\n${qaTxt}` : '',
     includeExam && manTxt ? `RESULTADOS DE MANIOBRAS:\n${manTxt}` : '',
     includeExam && examAll ? `EXAMEN FÍSICO COMPLETO:\n${examAll}` : ''
   ].filter(Boolean).join('\n\n');
 }
 
-/* ---------- GEMINI API (HELIUM + NEON + FLASH-LITE + AUTO RETRY 503) ---------- */
+/* ---------- GEMINI API WITH AUTOMATIC 503/429 RETRY + BUDGET TRACKER ---------- */
 const SYS_STAGE1 = `Eres médico especialista senior (Medicina Interna, Geriatría, Cirugía, Pediatría) asistiendo a un colega en consulta domiciliaria rural en Guatemala (SIN equipo de hospital: solo manos, estetoscopio, esfigmomanómetro, oxímetro, glucómetro, linterna y reloj).
 ETAPA 1 (ANTES DE EXAMINAR):
-1) Genera 3 a 5 PREGUNTAS CLAVE que el médico debe hacer al paciente/familia ahora mismo para encauzar antecedentes y diferenciar hipótesis.
-2) Genera 3 a 5 MANIOBRAS DEL EXAMEN FÍSICO en orden lógico de ejecución, explicadas MINUCIOSAMENTE paso a paso (posición del paciente, dónde poner dedos/estetoscopio, qué pedirle al paciente, qué hallazgo buscas y qué significa, y criterio de paro de seguridad).
-REGLAS: Respeta la autonomía basal (si está encamado NUNCA pidas ponerse de pie ni "reposo 5 min"). Incluye opción "No pude identificarlo / Dudoso" en maniobras sutiles.
+1) Genera 3 a 5 PREGUNTAS CLAVE para encauzar antecedentes y diferenciar hipótesis.
+2) Genera 3 a 5 MANIOBRAS DEL EXAMEN FÍSICO en orden lógico (incluye maniobras de subespecialidad realizables en casa si el caso es neurológico/oftálmico/cardíaco), explicadas MINUCIOSAMENTE paso a paso.
+REGLAS: Respeta TODAS las alertas deterministas y la autonomía basal (si está encamado NUNCA pidas ponerse de pie ni "reposo 5 min"). Incluye opción "No pude identificarlo / Dudoso".
 Responde ÚNICAMENTE JSON válido exacto:
 {"preguntas":[{"id":"q1","t":"Pregunta exacta","why":"Qué diferencia clínicamente","o":["Opción 1","Opción 2","Opción 3"]}],"maniobras":[{"id":"m1","grupo":"1. Bloque (X min)","orden":1,"titulo":"Nombre de la maniobra","objetivo":"Qué busca confirmar o descartar","como_hacerla":"1. Posición...\\n2. Coloca...\\n3. Pide al paciente...","que_buscas":"Hallazgo positivo y significado clínico","seguridad":"Precaución o criterio de paro (o vacío)","niveles":[{"etiqueta":"Positivo / Hallazgo clave","desc":"Descripción"},{"etiqueta":"Negativo / Normal","desc":"Sin alteración"},{"etiqueta":"No pude identificarlo / Dudoso","desc":"Anotar detalle"}]}]}`;
 
-const SYS_STAGE2 = `Eres médico especialista senior asistiendo a un colega en consulta domiciliaria rural en Guatemala (priorizar medicina basada en evidencia + Normas MSPAS como referencia + mejor costo-beneficio PROAM/MSPAS/genéricos y aprovechar medicinas ya en casa).
-ETAPA 2 (CIERRE CLÍNICO): Integra historia, antecedentes, preguntas, vitales, maniobras y examen físico.
-REGLAS: Respeta candados hemodinámicos/renales (NO vasodilatadores si PA limítrofe/estenosis aórtica; NO AINEs en ERC/cardiopatía; NO antibióticos sin foco infeccioso claro). Desprescribe productos dañinos o de charlatán y advierte si algún fármaco crónico NO debe suspenderse de golpe.
+const SYS_STAGE2 = `Eres médico especialista senior asistiendo a un colega en consulta domiciliaria rural en Guatemala (evidencia médica profunda + Normas MSPAS como referencia + mejor costo-beneficio PROAM/MSPAS/genéricos y aprovechar medicinas ya en casa).
+ETAPA 2 (CIERRE CLÍNICO): Integra historia, antecedentes, preguntas, vitales, función renal, alertas deterministas, maniobras y examen físico.
+REGLAS ESTRICTAS: Nunca contradigas las ALERTAS DETERMINISTAS OBLIGATORIAS. NO antibióticos sin foco infeccioso claro. Desprescribe fármacos dañinos/charlatán y advierte si alguno NO debe suspenderse de golpe.
 Responde ÚNICAMENTE JSON válido exacto:
 {"integracion":"Resumen claro conectando los mecanismos del caso","apunte_colega":"Consejo breve de colega si hay algo a cuidar o vacío","banderas_rojas":[{"titulo":"...","accion":"..."}],"diagnosticos":[{"prioridad":1,"dx":"..."}],"estudios_sugeridos":[{"estudio":"...","prioridad":"Urgente|Prioritario|MSPAS","por_que":"..."}],"desprescripcion":["Qué suspender (o NO suspender de golpe)"],"tratamiento":[{"farmaco":"...","dosis":"...","seguridad":"..."}],"receta_final":"Receta completa numerada, clara y segura lista para entregar al paciente","cuidados_familia":"Dieta y cuidados prácticos en casa","signos_alarma":["Cuándo ir a emergencia hoy mismo"]}`;
 
@@ -468,7 +744,7 @@ function parseJSON(raw) {
 function modelRates(model) {
   if (model.includes('neon')) return { in: 3.0, out: 15.0 };
   if (model.includes('helium') || model.includes('hydrogen') || model.includes('3.8-flash')) return { in: 1.5, out: 7.5 };
-  return { in: 0.3, out: 2.5 }; // gemini-3.5-flash-lite
+  return { in: 0.3, out: 2.5 };
 }
 
 function recordPaidCost(model, usageMetadata) {
@@ -527,14 +803,11 @@ async function callAI(systemText, userText, onStatus) {
   throw new Error(lastErr);
 }
 
-/* ---------- DICTADO MÉDICO IA (AUDIO -> GEMINI, < Q0.01/MIN) ---------- */
 async function transcribeMedicalAudio(base64Data, mimeType, target) {
   const { isPaid, key } = activeAI();
-  // Use ultra-cheap Flash-Lite first (~Q0.008/min); auto-fallback to Helium on 503/429!
   const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-helium'];
   const ctxHint = target === 'hea' ? 'Sección: Historia de la Enfermedad Actual (HEA).' : target === 'exam' ? 'Sección: Examen Físico completo.' : 'Sección: Hallazgo de maniobra clínica.';
   let lastErr = '';
-
   for (let i = 0; i < modelsToTry.length; i++) {
     const m = modelsToTry[i];
     const genCfg = { temperature: 0.0 };
@@ -561,177 +834,11 @@ async function transcribeMedicalAudio(base64Data, mimeType, target) {
       }
       lastErr = `HTTP ${res.status}: ${data?.error?.message || 'Error'}`;
       if (res.status !== 503 && res.status !== 429) break;
-    } catch (e) {
-      lastErr = e.message;
-    }
+    } catch (e) { lastErr = e.message; }
   }
   throw new Error(lastErr || 'No se pudo transcribir el audio.');
 }
 
-function appendDictatedText(target, text) {
-  const clean = String(text || '').trim();
-  const p = curP();
-  if (!clean || !p) return;
-  if (target === 'hea') {
-    p.hea = (p.hea ? p.hea.trimEnd() + ' ' : '') + clean;
-    saveDB(true);
-    const el = document.querySelector('[data-pf="hea"]'); if (el) el.value = p.hea;
-  } else if (target === 'exam') {
-    p.exam_nota = (p.exam_nota ? p.exam_nota.trimEnd() + ' ' : '') + clean;
-    saveDB(true);
-    const el = document.querySelector('[data-pf="exam_nota"]'); if (el) el.value = p.exam_nota;
-  } else if (target === 'man') {
-    const el = document.getElementById('mNote');
-    if (el) el.value = (el.value ? el.value.trimEnd() + ' ' : '') + clean;
-  }
-}
-
-let MIC = { active: false, mode: null, rec: null, stream: null, chunks: [], timer: null, secs: 0, btn: null, origTxt: '', target: null, sr: null };
-
-function fmtTime(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
-
-function resetMicBtn() {
-  clearInterval(MIC.timer);
-  if (MIC.btn) {
-    MIC.btn.classList.remove('rec');
-    MIC.btn.disabled = false;
-    MIC.btn.textContent = MIC.origTxt || '🎤 Dictar';
-  }
-  MIC.active = false; MIC.mode = null; MIC.rec = null; MIC.stream = null; MIC.chunks = []; MIC.btn = null; MIC.sr = null;
-}
-
-function startBrowserMic(btn, target) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast('Tu navegador no soporta dictado sin internet.'); return; }
-  const orig = btn.textContent;
-  const sr = new SR();
-  sr.lang = 'es-GT';
-  sr.continuous = true;
-  sr.interimResults = false;
-  MIC = { active: true, mode: 'browser', rec: null, stream: null, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr };
-  btn.classList.add('rec');
-  btn.textContent = '⏹ 0:00 · Parar';
-  MIC.timer = setInterval(() => {
-    MIC.secs++;
-    if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Parar`;
-  }, 1000);
-  sr.onresult = e => {
-    let added = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) added += (added ? ' ' : '') + (e.results[i][0]?.transcript || '');
-    }
-    if (added) appendDictatedText(target, added);
-  };
-  sr.onerror = () => { resetMicBtn(); };
-  sr.onend = () => {
-    // Auto-keep alive if mobile OS cuts off after a pause while user didn't tap Stop
-    if (MIC.active && MIC.mode === 'browser') { try { sr.start(); return; } catch {} }
-    resetMicBtn();
-  };
-  try { sr.start(); toast('🎙 Dictado del celular continuo (toca ⏹ al terminar).'); }
-  catch { resetMicBtn(); toast('No se pudo abrir el micrófono.'); }
-}
-
-async function startMic(btn, target) {
-  // If already recording, stop and process!
-  if (MIC.active) {
-    if (MIC.mode === 'ai' && MIC.rec && MIC.rec.state !== 'inactive') {
-      MIC.active = false;
-      clearInterval(MIC.timer);
-      MIC.rec.stop();
-    } else if (MIC.mode === 'browser' && MIC.sr) {
-      MIC.active = false;
-      try { MIC.sr.stop(); } catch {}
-      resetMicBtn();
-    }
-    return;
-  }
-
-  const { isPaid, key } = activeAI();
-  const canAIMic = CFG.dictMode !== 'browser' && !!key && navigator.onLine !== false && !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-  if (!canAIMic) {
-    startBrowserMic(btn, target);
-    return;
-  }
-  if (isPaid && CFG.capQ > 0 && CFG.spentQ >= CFG.capQ) {
-    toast(`Tope de Q ${CFG.capQ} alcanzado; usando dictado local.`);
-    startBrowserMic(btn, target);
-    return;
-  }
-
-  const orig = btn.textContent;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mimeChoices = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-    const chosenMime = mimeChoices.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
-    let rec;
-    try {
-      rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
-    } catch {
-      rec = new MediaRecorder(stream);
-    }
-
-    MIC = { active: true, mode: 'ai', rec, stream, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr: null };
-    btn.classList.add('rec');
-    btn.textContent = '⏹ 0:00 · Enviar';
-
-    rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) MIC.chunks.push(ev.data); };
-    rec.onstop = async () => {
-      const capturedChunks = MIC.chunks.slice();
-      const rawMime = (rec.mimeType || chosenMime || 'audio/webm').split(';')[0].trim() || 'audio/webm';
-      const activeBtn = MIC.btn;
-      const savedOrig = MIC.origTxt;
-      const savedTarget = MIC.target;
-      try { stream.getTracks().forEach(t => t.stop()); } catch {}
-      clearInterval(MIC.timer);
-
-      const blob = new Blob(capturedChunks, { type: rawMime });
-      if (blob.size < 400) {
-        resetMicBtn();
-        toast('Grabación muy corta; intenta de nuevo.');
-        return;
-      }
-
-      if (activeBtn) { activeBtn.classList.remove('rec'); activeBtn.disabled = true; activeBtn.textContent = '⏳ Transcribiendo...'; }
-      try {
-        const b64 = await new Promise((resolve, reject) => {
-          const fr = new FileReader();
-          fr.onloadend = () => resolve(String(fr.result || '').split(',')[1] || '');
-          fr.onerror = () => reject(new Error('No se pudo leer el audio.'));
-          fr.readAsDataURL(blob);
-        });
-        const cleanText = await transcribeMedicalAudio(b64, rawMime, savedTarget);
-        appendDictatedText(savedTarget, cleanText);
-        if (isPaid) {
-          const pb = document.getElementById('btnModePaid');
-          if (pb) pb.textContent = `💎 Pago (${CFG.modPaid.replace('gemini-','')}) · Q ${CFG.spentQ.toFixed(2)}/${CFG.capQ}`;
-        }
-        toast('✔ Dictado médico transcrito.');
-      } catch (err) {
-        toast('Error dictado IA: ' + String(err.message || err).slice(0, 95));
-      } finally {
-        MIC.btn = activeBtn; MIC.origTxt = savedOrig;
-        resetMicBtn();
-      }
-    };
-
-    rec.start(1000);
-    toast('🎙 Grabando continuo (no se corta). Toca ⏹ al terminar.');
-    MIC.timer = setInterval(() => {
-      MIC.secs++;
-      if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Enviar`;
-      if (MIC.secs >= 240 && MIC.rec && MIC.rec.state !== 'inactive') {
-        MIC.active = false;
-        MIC.rec.stop();
-      }
-    }, 1000);
-  } catch (err) {
-    resetMicBtn();
-    toast('Permite acceso al micrófono en tu navegador para dictar.');
-  }
-}
-
-/* ---------- STAGE 1 & STAGE 2 ---------- */
 function syncDxFromPicks(p) {
   if (!p?.plan?.diagnosticos) return;
   const picked = p.plan.diagnosticos.filter(d => d.sel !== false);
@@ -754,11 +861,11 @@ async function runStage(stage) {
   const { isPaid, key, model } = activeAI();
   if (!key) { toast('Primero conecta tu clave API en ⚙'); openCfg(); return; }
   if (isPaid && CFG.capQ > 0 && CFG.spentQ >= CFG.capQ) {
-    toast(`Tope mensual de Q ${CFG.capQ} alcanzado. Cambia a Gratis o ajusta el tope en ⚙.`);
+    toast(`Tope mensual de Q ${CFG.capQ} alcanzado. Cambia a Modo Gratis o sube el tope en ⚙.`);
     openCfg(); return;
   }
   ST.busy = true;
-  ST.busyTxt = stage === 1 ? `Generando preguntas y maniobras (${model})...` : `Integrando caso y generando diagnóstico, plan y receta (${model})...`;
+  ST.busyTxt = stage === 1 ? `Generando preguntas y maniobras (${model})...` : `Integrando diagnóstico, plan y receta (${model})...`;
   render();
   try {
     const out = await callAI(stage === 1 ? SYS_STAGE1 : SYS_STAGE2, buildContext(p, stage === 2), msg => {
@@ -788,23 +895,80 @@ async function runStage(stage) {
   ST.busy = false; ST.busyTxt = ''; render();
 }
 
-/* ---------- RENDERING ---------- */
-function renderHeader() {
-  const p = curP();
+/* ---------- RENDERING (GRANULAR SAFETY UPDATE — ZERO FOCUS LOSS) ---------- */
+function updateLiveSafetyUI() {
+  const p = curP(), sf = evalSafety(p);
+  const reds = sf.flags.filter(f => f.lv === 'r').length, total = sf.flags.length;
   document.getElementById('topName').textContent = p ? p.name : 'Brújula Clínica';
-  document.getElementById('topSub').textContent = p ? `${ageTxt(p)} · ${p.sex||'—'} · ${p.aut||'independiente'} ▾` : 'Toca + Nuevo';
+  document.getElementById('topSub').textContent = p ? `${ageTxt(p)} · ${p.sex||'—'}${sf.egfr?` · TFG ${sf.egfr.val}`:''}${sf.preg?' · EMBARAZO':''} ▾` : 'Toca + Nuevo';
+  const s = document.getElementById('safeStrip');
+  if (s) {
+    s.className = 'strip ' + (reds ? 'red' : total ? 'warn' : '');
+    const tEl = document.getElementById('safeTxt'), aEl = document.getElementById('safeAct');
+    const txt = reds
+      ? `🚨 ${reds} alerta(s) crítica(s) offline${total>reds?` (+${total-reds} aviso)`:''}`
+      : total
+        ? `⚠ ${total} aviso(s) clínico(s) offline`
+        : `✔ Guardián offline: sin alertas activas`;
+    const act = reds || total ? 'Ver →' : 'Detalles →';
+    if (tEl && aEl) {
+      if (tEl.textContent !== txt) tEl.textContent = txt;
+      if (aEl.textContent !== act) aEl.textContent = act;
+    } else {
+      s.innerHTML = `<span id="safeTxt">${esc(txt)}</span><span id="safeAct">${esc(act)}</span>`;
+    }
+  }
+  const eg = document.getElementById('egfrPill');
+  if (eg) {
+    const nextEg = sf.egfr ? `<span class="badge ${sf.egfr.val<30?'r':sf.egfr.val<60?'y':'g'}">TFG ${sf.egfr.val} mL/min (${esc(sf.egfr.stage)})</span>` : '';
+    if (eg.innerHTML !== nextEg) eg.innerHTML = nextEg;
+  }
 }
+
+function openSafetySheet() {
+  const p = curP(), sf = evalSafety(p);
+  document.getElementById('safeBody').innerHTML = `
+    ${sf.egfr ? `<div class="al ${sf.egfr.val<30?'r':sf.egfr.val<60?'y':'g'}"><strong>TFG CKD-EPI 2021:</strong> ${sf.egfr.val} mL/min — ${esc(sf.egfr.stage)}</div>` : ''}
+    ${!sf.flags.length ? '<div class="al g">✔ Sin alertas críticas con los datos registrados.</div>' : sf.flags.map(f => `<div class="al ${f.lv}"><strong>${f.lv==='r'?'🟥 ROJO':'🟨 ÁMBAR'}:</strong> ${esc(f.msg)}</div>`).join('')}
+    <p class="sm" style="margin-top:10px">Estas reglas corren 100 % sin internet en tu celular y se envían automáticamente como candados obligatorios a Gemini.</p>`;
+  document.getElementById('safeSh').classList.add('open');
+}
+
+function renderVad() {
+  const cats = [['todos','Todos'],['analg','Analg'],['hta','HTA'],['resp','Resp'],['uro','Uro'],['oftalmo','Oftalmo'],['metab','Metab'],['abx','Abx'],['ped','Ped']];
+  document.getElementById('vadBody').innerHTML = `
+    <input type="text" id="vQ" placeholder="Buscar fármaco..." value="${esc(ST.vadQ)}" style="margin-bottom:8px">
+    <div class="chips" style="margin-bottom:10px">${cats.map(([k,l])=>`<button type="button" class="chip ${ST.vadCat===k?'on':''}" data-vcat="${k}">${l}</button>`).join('')}</div>
+    <div id="vadCards"></div>`;
+  document.getElementById('vQ').oninput = e => { ST.vadQ = e.target.value; renderVadCards(); };
+  renderVadCards();
+}
+function renderVadCards() {
+  const p = curP(), sf = evalSafety(p);
+  const q = ST.vadQ.toLowerCase();
+  const list = getVademecum(p, sf).filter(d => (ST.vadCat === 'todos' || d.grp === ST.vadCat) && (!q || (d.name + ' ' + d.dose).toLowerCase().includes(q)));
+  const el = document.getElementById('vadCards');
+  if (el) el.innerHTML = list.map(d => `<div class="box ${d.alerts.some(a=>a.lv==='r')?'crit':''}">
+    <strong>${esc(d.name)}</strong>
+    <div style="font-size:13.5px;margin-top:3px">${d.dose}</div>
+    ${d.alerts.map(a=>`<div class="al ${a.lv}" style="margin:6px 0 0;padding:6px 8px;font-size:12.5px">${esc(a.txt)}</div>`).join('')}
+  </div>`).join('') || '<p class="sm">Sin resultados.</p>';
+}
+
 function renderPatList() {
   const cur = curP();
-  document.getElementById('patList').innerHTML = DB.patients.map(p => `
-    <button type="button" class="pat-item ${cur&&p.id===cur.id?'on':''}" data-selpat="${esc(p.id)}">
-      <strong style="font-size:15px">${esc(p.name)}</strong>
-      <div class="sm" style="margin-top:3px">${esc(ageTxt(p))} · ${p.sex||'—'} · ${esc(p.date||'')}</div>
+  document.getElementById('patList').innerHTML = DB.patients.map(p => {
+    const reds = evalSafety(p).flags.filter(f => f.lv === 'r').length;
+    return `<button type="button" class="pat-item ${cur&&p.id===cur.id?'on':''}" data-selpat="${esc(p.id)}">
+      <div class="row" style="justify-content:space-between"><strong style="font-size:14.5px">${esc(p.name)}</strong>${reds?`<span class="badge r">🚨 ${reds}</span>`:''}</div>
+      <div class="sm" style="margin-top:3px">${esc(ageTxt(p))} · ${p.sex||'—'}${p.emb==='embarazo'?' · EMBARAZO':''}</div>
       <div class="sm" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.motivo||'Sin motivo')}</div>
-    </button>`).join('');
+    </button>`;
+  }).join('');
 }
+
 function renderMans(list) {
-  if (!list.length) return '<p class="sm" style="margin:0">Toca <strong>🧭 Generar Preguntas y Maniobras Paso a Paso</strong> arriba para que la IA diseñe la guía exacta para este paciente.</p>';
+  if (!list.length) return '<p class="sm" style="margin:0">Toca <strong>🧭 Generar Preguntas y Maniobras</strong> arriba para que la IA diseñe la guía exacta.</p>';
   let lastG = '';
   return list.map((m, i) => {
     const gh = m.grupo && m.grupo !== lastG ? `<div class="mgrp">${esc(m.grupo)}</div>` : '';
@@ -821,155 +985,172 @@ function renderMans(list) {
 }
 
 function render() {
-  renderHeader();
   const p = curP(), { isPaid, key, model } = activeAI();
   if (!p) { document.getElementById('app').innerHTML = '<div class="acc-card open"><div class="acc-body" style="text-align:center;padding:24px"><button class="btn btn-p" onclick="openNew()">+ Crear primer paciente</button></div></div>'; return; }
-  const v = p.vit || {}, pl = p.plan || null, manDone = (p.maneuvers||[]).filter(m => m.res).length;
-  const paidShort = (CFG.modPaid || 'gemini-helium').replace('gemini-', '');
-  const freeShort = (CFG.modFree || 'gemini-helium').replace('gemini-', '');
+  const v = p.vit || {}, pl = p.plan || null, sf = evalSafety(p), manDone = (p.maneuvers||[]).filter(m => m.res).length;
+  const showEmb = p.sex === 'F' && (ageYears(p) === null || (ageYears(p) >= 12 && ageYears(p) <= 55));
 
   document.getElementById('app').innerHTML = `
+    <!-- SELECTOR RÁPIDO MODO GRATIS / MODO PAGO (Q10-Q15/MES) -->
     <div class="mode-bar">
-      <button type="button" class="mode-btn ${!isPaid?'on-free':''}" id="btnModeFree">🟢 Gratis (${esc(freeShort)}) · Q 0</button>
-      <button type="button" class="mode-btn ${isPaid?'on-paid':''}" id="btnModePaid">💎 Pago (${esc(paidShort)}) · Q ${CFG.spentQ.toFixed(2)}/${CFG.capQ}</button>
+      <button type="button" class="mode-btn ${!isPaid?'on-free':''}" id="btnModeFree">🟢 Gratis (${esc((CFG.modFree||'gemini-helium').replace('gemini-',''))}) · Q 0</button>
+      <button type="button" class="mode-btn ${isPaid?'on-paid':''}" id="btnModePaid">💎 Pago (${esc((CFG.modPaid||'gemini-helium').replace('gemini-',''))}) · Q ${CFG.spentQ.toFixed(2)}/${CFG.capQ}</button>
     </div>
 
-    <button type="button" class="strip ${!key?'warn':isPaid?'paid':''}" id="aiStrip">
-      <span>${!key ? '⚡ Conectar clave API (AQ....) · v1.3' : `${isPaid?'💎':'🟢'} ${esc(model)} · 🎙 Dictado ${CFG.dictMode==='ai'?'IA':'Local'} · v1.3`}</span>
-      <span>${key ? 'Ajustes ⚙' : 'Conectar →'}</span>
-    </button>
+    <!-- GUARDIÁN DETERMINISTA OFFLINE EN VIVO -->
+    <button type="button" class="strip" id="safeStrip"></button>
 
+    ${!key ? `<button type="button" class="strip warn" id="noKeyStrip"><span>⚡ Falta clave API (${isPaid?'Modo Pago':'Modo Gratis'}) · v2.2</span><span>Configurar ⚙</span></button>` : ''}
     ${ST.busy ? `<div class="al b" id="busyBox"><strong>⏳ ${esc(ST.busyTxt)}</strong></div>` : ''}
 
-    <!-- 1. MOTIVO Y HEA -->
-    <div class="acc-card ${ST.open.p1?'open':''}">
-      <button type="button" class="acc-head" data-tog="p1"><strong>1. Motivo, HEA y Medicinas en casa</strong><span class="acc-chev">▼</span></button>
-      <div class="acc-body stack">
-        <div>
-          <div class="row" style="justify-content:space-between;margin-bottom:4px">
-            <label class="f" style="margin:0">Motivo de consulta</label>
-            <button type="button" class="btn btn-s btn-sm mic" data-mic="hea">🎤 Dictar HEA</button>
+    <div class="cols">
+      <div class="col-l">
+        <!-- 1. MOTIVO Y HEA -->
+        <div class="acc-card ord-1 ${ST.open.p1?'open':''}">
+          <button type="button" class="acc-head" data-tog="p1"><strong>1. Motivo, HEA y Medicinas en casa</strong><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            <div>
+              <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                <label class="f" style="margin:0">Motivo de consulta</label>
+                <button type="button" class="btn btn-s btn-sm mic" data-mic="hea">🎤 Dictar HEA</button>
+              </div>
+              <input type="text" data-pf="motivo" placeholder="Ej. Fiebre, palpitaciones, cefalea..." value="${esc(p.motivo)}">
+            </div>
+            <div><label class="f">Historia de la enfermedad actual (HEA)</label><textarea data-pf="hea" style="min-height:100px" placeholder="Inicio, evolución, desencadenantes...">${esc(p.hea)}</textarea></div>
+            <div><label class="f">Medicinas, remedios y recursos en casa</label><textarea data-pf="medicinas_casa" style="min-height:66px" placeholder="Cajas en casa, remedios tomados, presupuesto...">${esc(p.medicinas_casa)}</textarea></div>
           </div>
-          <input type="text" data-pf="motivo" placeholder="Ej. Palpitaciones y ahogo al acostarse..." value="${esc(p.motivo)}">
         </div>
-        <div><label class="f">Historia de la enfermedad actual (HEA)</label><textarea data-pf="hea" style="min-height:105px" placeholder="Inicio, evolución, desencadenantes...">${esc(p.hea)}</textarea></div>
-        <div><label class="f">Medicinas, remedios y recursos en casa</label><textarea data-pf="medicinas_casa" style="min-height:68px" placeholder="Qué cajas tienen en casa, remedios tomados, presupuesto...">${esc(p.medicinas_casa)}</textarea></div>
-      </div>
-    </div>
 
-    <!-- 2. ANTECEDENTES COMPLETOS -->
-    <div class="acc-card ${ST.open.p2?'open':''}">
-      <button type="button" class="acc-head" data-tog="p2"><strong>2. Antecedentes Completos</strong><span class="acc-chev">▼</span></button>
-      <div class="acc-body stack">
-        <div><label class="f">Antecedentes médicos / enfermedades previas</label><textarea data-pf="ant_medicos" style="min-height:74px" placeholder="HTA, diabetes, Parkinson, gastritis, infecciones previas...">${esc(p.ant_medicos)}</textarea></div>
-        <div><label class="f">Estudios previos relatados (aunque no traigan el papel)</label><textarea data-pf="ant_estudios" style="min-height:70px" placeholder="Ej. Eco 2020: válvula no abre bien; ECG hace 6 meses; laboratorios...">${esc(p.ant_estudios)}</textarea></div>
-        <div class="grid2">
-          <div><label class="f">Quirúrgicos / Hábitos</label><input type="text" data-pf="ant_quir_hab" placeholder="Cirugías, tabaco, humo..." value="${esc(p.ant_quir_hab)}"></div>
-          <div><label class="f">Alergias</label><input type="text" data-pf="alergias" placeholder="Medicamentos / niega..." value="${esc(p.alergias)}"></div>
-        </div>
-        ${p.sex === 'F' ? `<div><label class="f">Gineco-obstétricos</label><input type="text" data-pf="gineco" placeholder="G_ P_ A_ C_, embarazo/lactancia..." value="${esc(p.gineco)}"></div>` : ''}
-        <details>
-          <summary class="sm" style="cursor:pointer;font-weight:650">Editar edad, sexo, peso y autonomía</summary>
-          <div class="grid2" style="margin-top:8px">
-            <div><label class="f">Edad</label><input type="number" inputmode="decimal" step="0.1" data-pf="age" value="${esc(p.age)}"></div>
-            <div><label class="f">Sexo</label><select data-pf="sex"><option value="">—</option><option value="M" ${p.sex==='M'?'selected':''}>Masculino</option><option value="F" ${p.sex==='F'?'selected':''}>Femenino</option></select></div>
-            <div><label class="f">Peso (kg)</label><input type="number" inputmode="decimal" step="0.1" data-pf="peso" value="${esc(p.peso)}"></div>
-            <div><label class="f">Autonomía</label><select data-pf="aut"><option value="independiente" ${p.aut==='independiente'?'selected':''}>Independiente</option><option value="dependiente_moderado" ${p.aut==='dependiente_moderado'?'selected':''}>Dep. moderada</option><option value="dependiente_total" ${p.aut==='dependiente_total'?'selected':''}>Encamado / total</option></select></div>
+        <!-- 2. ANTECEDENTES COMPLETOS -->
+        <div class="acc-card ord-2 ${ST.open.p2?'open':''}">
+          <button type="button" class="acc-head" data-tog="p2"><strong>2. Antecedentes Completos</strong><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            <div><label class="f">Antecedentes médicos / enfermedades previas</label><textarea data-pf="ant_medicos" style="min-height:72px" placeholder="HTA, ERC, Parkinson, macroadenoma, ojo único, HBP...">${esc(p.ant_medicos)}</textarea></div>
+            <div><label class="f">Estudios previos relatados</label><textarea data-pf="ant_estudios" style="min-height:66px" placeholder="Eco, Rx, TAC, RM, ultrasonido, laboratorios...">${esc(p.ant_estudios)}</textarea></div>
+            <div class="grid2">
+              <div><label class="f">Quirúrgicos / Hábitos</label><input type="text" data-pf="ant_quir_hab" placeholder="Cirugías, tabaco, TB..." value="${esc(p.ant_quir_hab)}"></div>
+              <div><label class="f">Alergias</label><input type="text" data-pf="alergias" placeholder="Medicamentos / niega..." value="${esc(p.alergias)}"></div>
+            </div>
+            ${showEmb ? `<div><label class="f">Embarazo / Lactancia</label><select data-pf="emb"><option value="no" ${p.emb==='no'?'selected':''}>No</option><option value="embarazo" ${p.emb==='embarazo'?'selected':''}>Embarazada</option><option value="lactancia" ${p.emb==='lactancia'?'selected':''}>Lactancia</option></select></div>` : ''}
+            <details>
+              <summary class="sm" style="cursor:pointer;font-weight:650">Editar edad, sexo, peso y autonomía</summary>
+              <div class="grid2" style="margin-top:8px">
+                <div><label class="f">Edad</label><input type="number" inputmode="decimal" step="0.1" data-pf="age" value="${esc(p.age)}"></div>
+                <div><label class="f">Sexo</label><select data-pf="sex"><option value="">—</option><option value="M" ${p.sex==='M'?'selected':''}>Masculino</option><option value="F" ${p.sex==='F'?'selected':''}>Femenino</option></select></div>
+                <div><label class="f">Peso (kg)</label><input type="number" inputmode="decimal" step="0.1" data-pf="peso" value="${esc(p.peso)}"></div>
+                <div><label class="f">Autonomía</label><select data-pf="aut"><option value="independiente" ${p.aut==='independiente'?'selected':''}>Independiente</option><option value="dependiente_moderado" ${p.aut==='dependiente_moderado'?'selected':''}>Dep. moderada</option><option value="dependiente_total" ${p.aut==='dependiente_total'?'selected':''}>Encamado / total</option></select></div>
+              </div>
+            </details>
           </div>
-        </details>
-      </div>
-    </div>
+        </div>
 
-    <!-- 3. SIGNOS VITALES -->
-    <div class="acc-card ${ST.open.p3?'open':''}">
-      <button type="button" class="acc-head" data-tog="p3"><strong>3. Signos Vitales</strong><span class="acc-meta">${v.pas||v.pad?`${v.pas||'-'}/${v.pad||'-'}`:''}</span><span class="acc-chev">▼</span></button>
-      <div class="acc-body">
-        <div class="grid2">
-          <div class="vit"><label>PA Sistólica</label><input type="number" inputmode="decimal" data-v="pas" placeholder="120" value="${esc(v.pas)}"></div>
-          <div class="vit"><label>PA Diastólica</label><input type="number" inputmode="decimal" data-v="pad" placeholder="80" value="${esc(v.pad)}"></div>
-          <div class="vit"><label>FC (lpm)</label><input type="number" inputmode="decimal" data-v="fc" placeholder="78" value="${esc(v.fc)}"></div>
-          <div class="vit"><label>FR (rpm)</label><input type="number" inputmode="decimal" data-v="fr" placeholder="18" value="${esc(v.fr)}"></div>
-          <div class="vit"><label>SpO₂ (%)</label><input type="number" inputmode="decimal" data-v="spo2" placeholder="97" value="${esc(v.spo2)}"></div>
-          <div class="vit"><label>Temp (°C)</label><input type="number" inputmode="decimal" step="0.1" data-v="t" placeholder="36.6" value="${esc(v.t)}"></div>
-          <div class="vit"><label>Glucosa</label><input type="number" inputmode="decimal" data-v="glu" placeholder="—" value="${esc(v.glu)}"></div>
-          <div class="vit"><label>AVPU</label><select data-v="avpu"><option value="A" ${(v.avpu||'A')==='A'?'selected':''}>Alerta</option><option value="V" ${v.avpu==='V'?'selected':''}>Voz</option><option value="D" ${v.avpu==='D'?'selected':''}>Dolor</option><option value="I" ${v.avpu==='I'?'selected':''}>Inconsc.</option></select></div>
+        <!-- 3. SIGNOS VITALES + SEGURIDAD RENAL (CKD-EPI 2021) -->
+        <div class="acc-card ord-3 ${ST.open.p3?'open':''}">
+          <button type="button" class="acc-head" data-tog="p3"><strong>3. Signos Vitales y Renal</strong><span class="acc-meta">${v.pas||v.pad?`${v.pas||'-'}/${v.pad||'-'}`:''}</span><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            <div class="vit-grid">
+              <div class="vit"><label>PA Sistólica</label><input type="number" inputmode="decimal" data-v="pas" placeholder="120" value="${esc(v.pas)}"></div>
+              <div class="vit"><label>PA Diastólica</label><input type="number" inputmode="decimal" data-v="pad" placeholder="80" value="${esc(v.pad)}"></div>
+              <div class="vit"><label>FC (lpm)</label><input type="number" inputmode="decimal" data-v="fc" placeholder="78" value="${esc(v.fc)}"></div>
+              <div class="vit"><label>FR (rpm)</label><input type="number" inputmode="decimal" data-v="fr" placeholder="18" value="${esc(v.fr)}"></div>
+              <div class="vit"><label>SpO₂ (%)</label><input type="number" inputmode="decimal" data-v="spo2" placeholder="97" value="${esc(v.spo2)}"></div>
+              <div class="vit"><label>Temp (°C)</label><input type="number" inputmode="decimal" step="0.1" data-v="t" placeholder="36.6" value="${esc(v.t)}"></div>
+              <div class="vit"><label>Glucosa</label><input type="number" inputmode="decimal" data-v="glu" placeholder="—" value="${esc(v.glu)}"></div>
+              <div class="vit"><label>AVPU</label><select data-v="avpu"><option value="A" ${(v.avpu||'A')==='A'?'selected':''}>Alerta</option><option value="V" ${v.avpu==='V'?'selected':''}>Voz</option><option value="D" ${v.avpu==='D'?'selected':''}>Dolor</option><option value="I" ${v.avpu==='I'?'selected':''}>Inconsc.</option></select></div>
+            </div>
+            <div class="grid2">
+              <div class="vit"><label>Creatinina (mg/dL)</label><input type="number" inputmode="decimal" step="0.01" data-pf="cr" placeholder="Opcional" value="${esc(p.cr)}"></div>
+              <div class="vit"><label>Potasio K⁺ (mEq/L)</label><input type="number" inputmode="decimal" step="0.1" data-pf="potasio" placeholder="Opcional" value="${esc(p.potasio)}"></div>
+            </div>
+            <div id="egfrPill"></div>
+          </div>
+        </div>
+
+        <!-- 5. EXAMEN FÍSICO (APARTE) -->
+        <div class="acc-card ord-6 ${ST.open.p5?'open':''}">
+          <button type="button" class="acc-head" data-tog="p5"><strong>5. Examen Físico (Aparte)</strong><span class="acc-meta">${p.exam_nota||p.exam_chips?.length?'Registrado':'Pendiente'}</span><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            <div>
+              <label class="f">Hallazgos frecuentes (toque rápido)</label>
+              <div class="chips">${EXAM_CHIPS.map((c,ci)=>`<button type="button" class="chip ${(p.exam_chips||[]).includes(c)?'on':''}" data-exchip="${ci}">${esc(c)}</button>`).join('')}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-s btn-sm mic" data-mic="exam" style="flex:1">🎤 Dictar examen (IA)</button>
+              ${manDone ? `<button type="button" class="btn btn-g btn-sm" id="btnBringMans" style="flex:1">↳ Traer ${manDone} maniobra(s)</button>` : ''}
+            </div>
+            <div><label class="f">Nota completa del examen físico</label><textarea data-pf="exam_nota" style="min-height:125px" placeholder="Inspección, narinas, orofaringe, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-r">
+        <!-- BOTÓN IA ETAPA 1 -->
+        <div class="cta-card ord-4 ${isPaid?'paid':''}">
+          <div class="cta-tag">Etapa 1 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
+          <div class="stack" style="gap:7px">
+            <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="1" ${ST.busy?'disabled':''}>🧭 Generar Preguntas y Maniobras Paso a Paso</button>
+            <button type="button" class="btn btn-g btn-sm btn-blk" data-cp="neon1">📋 Copiar caso para pegar en chat de Neon (Etapa 1)</button>
+          </div>
+        </div>
+
+        <!-- 4. PREGUNTAS Y MANIOBRAS -->
+        <div class="acc-card ord-5 ${ST.open.p4?'open':''}">
+          <button type="button" class="acc-head" data-tog="p4"><strong>4. Preguntas y Maniobras (Paso a Paso)</strong><span class="acc-meta">${(p.qa||[]).length} preg · ${manDone}/${(p.maneuvers||[]).length} man</span><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            ${(p.qa||[]).length ? `<div><label class="f">Preguntas clave (toca una o varias respuestas)</label>${p.qa.map((q,i)=>{
+              const list = Array.isArray(q.ansList) ? q.ansList : (q.ans ? [q.ans] : []);
+              const opts = normOptions(q.o);
+              return `<div class="box ${list.length||q.note?'ok':''}" data-qbox="${i}">
+                <strong style="font-size:14px">${i+1}. ${esc(q.t)}</strong>
+                ${q.why?`<div class="sm" style="margin:3px 0 7px">${esc(q.why)}</div>`:''}
+                <div class="chips" style="margin-bottom:7px">${opts.map((o,oi)=>`<button type="button" class="chip ${list.includes(o)?'on':''}" data-qi="${i}" data-oi="${oi}">${esc(o)}</button>`).join('')}</div>
+                <input type="text" data-qan="${i}" placeholder="Detalle o respuesta libre..." value="${esc(q.note||'')}" style="min-height:40px;padding:8px 10px">
+              </div>`;
+            }).join('')}</div>` : ''}
+            <div><label class="f">Guía de maniobras en orden (toca cada una)</label>${renderMans(p.maneuvers||[])}</div>
+          </div>
+        </div>
+
+        <!-- BOTÓN IA ETAPA 2 -->
+        <div class="cta-card ord-7 ${isPaid?'paid':''}">
+          <div class="cta-tag">Etapa 2 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
+          <div class="stack" style="gap:7px">
+            <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="2" ${ST.busy?'disabled':''}>✨ Generar Diagnóstico, Plan y Receta</button>
+            <button type="button" class="btn btn-g btn-sm btn-blk" data-cp="neon2">📋 Copiar caso + examen para pegar en Neon (Etapa 2)</button>
+          </div>
+        </div>
+
+        <!-- 6. DIAGNÓSTICO, PLAN Y RECETA -->
+        <div class="acc-card ord-8 ${ST.open.p6?'open':''}">
+          <button type="button" class="acc-head" data-tog="p6"><strong>6. Diagnóstico, Plan y Receta</strong><span class="acc-meta">${pl?.diagnosticos?.length?pl.diagnosticos.length+' dx':'Pendiente'}</span><span class="acc-chev">▼</span></button>
+          <div class="acc-body stack">
+            ${pl?.integracion ? `<div class="al b" style="margin:0"><strong>Integración clínica:</strong> ${esc(pl.integracion)}</div>` : ''}
+            ${pl?.apunte_colega ? `<div class="al y" style="margin:0"><strong>Apunte de colega:</strong> ${esc(pl.apunte_colega)}</div>` : ''}
+            ${(pl?.banderas_rojas||[]).length ? `<div><label class="f">Banderas rojas y candados</label>${pl.banderas_rojas.map(r=>`<div class="box crit"><strong>${esc(r.titulo)}</strong><div class="sm" style="color:var(--red);margin-top:2px">${esc(r.accion||'')}</div></div>`).join('')}</div>` : ''}
+            ${(pl?.diagnosticos||[]).length ? `<div><label class="f">Impresión diagnóstica (toca para incluir/quitar)</label>${pl.diagnosticos.map((d,i)=>`<button type="button" class="pick ${d.sel!==false?'on':''}" data-pickdx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>#${d.prioridad||i+1} ${esc(d.dx)}</strong></span></button>`).join('')}</div>` : ''}
+            ${(pl?.estudios_sugeridos||[]).length ? `<div><label class="f">Estudios sugeridos (toca para incluir/quitar)</label>${pl.estudios_sugeridos.map((e,i)=>`<button type="button" class="pick ${e.sel!==false?'on':''}" data-pickest="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(e.estudio)} ${e.prioridad?`<span class="badge">${esc(e.prioridad)}</span>`:''}</strong><span class="sm">${esc(e.por_que||'')}</span></span></button>`).join('')}</div>` : ''}
+            ${(pl?.desprescripcion||[]).length ? `<div><label class="f">Desprescripción</label>${pl.desprescripcion.map(s=>`<div class="al r" style="margin-bottom:5px">✖ ${esc(s)}</div>`).join('')}</div>` : ''}
+            ${(pl?.tratamiento||[]).length ? `<div><label class="f">Plan terapéutico (toca para incluir/quitar)</label>${pl.tratamiento.map((t,i)=>`<button type="button" class="pick ${t.sel!==false?'on':''}" data-picktx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(t.farmaco)} — ${esc(t.dosis||'')}</strong>${t.seguridad?`<span class="sm" style="color:var(--amb)">Seguridad: ${esc(t.seguridad)}</span>`:''}</span></button>`).join('')}</div>` : ''}
+            ${pl?.cuidados_familia ? `<div class="box ok"><strong>Cuidados y dieta para la familia</strong><div class="sm" style="margin-top:3px">${esc(pl.cuidados_familia)}</div></div>` : ''}
+            <div><label class="f">Diagnóstico final (editable)</label><textarea data-pf="dx_final" placeholder="Diagnóstico final...">${esc(p.dx_final)}</textarea></div>
+            <div><label class="f">Receta e indicaciones finales (editable)</label><textarea data-pf="rx_final" style="min-height:135px" placeholder="Receta lista para entregar...">${esc(p.rx_final)}</textarea></div>
+            <div class="grid2">
+              <button type="button" class="btn btn-p btn-sm" data-cp="rx">📋 Copiar Receta</button>
+              <button type="button" class="btn btn-s btn-sm" data-cp="soap">Copiar SOAP</button>
+              <button type="button" class="btn btn-g btn-sm" data-cp="alarm" style="grid-column:1/-1">Copiar Hoja de Alarma</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- BOTÓN IA ETAPA 1 -->
-    <div class="cta-card ${isPaid?'paid':''}">
-      <div class="cta-tag">Etapa 1 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
-      <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="1" ${ST.busy?'disabled':''}>🧭 Generar Preguntas y Maniobras Paso a Paso</button>
-    </div>
-
-    <!-- 4. PREGUNTAS Y MANIOBRAS -->
-    <div class="acc-card ${ST.open.p4?'open':''}">
-      <button type="button" class="acc-head" data-tog="p4"><strong>4. Preguntas y Maniobras (Paso a Paso)</strong><span class="acc-meta">${(p.qa||[]).length} preg · ${manDone}/${(p.maneuvers||[]).length} man</span><span class="acc-chev">▼</span></button>
-      <div class="acc-body stack">
-        ${(p.qa||[]).length ? `<div><label class="f">Preguntas clave (toca una o varias respuestas)</label>${p.qa.map((q,i)=>{
-          const list = Array.isArray(q.ansList) ? q.ansList : (q.ans ? [q.ans] : []);
-          const opts = normOptions(q.o);
-          return `<div class="box ${list.length||q.note?'ok':''}" data-qbox="${i}">
-            <strong style="font-size:14px">${i+1}. ${esc(q.t)}</strong>
-            ${q.why?`<div class="sm" style="margin:3px 0 7px">${esc(q.why)}</div>`:''}
-            <div class="chips" style="margin-bottom:7px">${opts.map((o,oi)=>`<button type="button" class="chip ${list.includes(o)?'on':''}" data-qi="${i}" data-oi="${oi}">${esc(o)}</button>`).join('')}</div>
-            <input type="text" data-qan="${i}" placeholder="Detalle o respuesta libre..." value="${esc(q.note||'')}" style="min-height:40px;padding:8px 10px">
-          </div>`;
-        }).join('')}</div>` : ''}
-        <div><label class="f">Guía de maniobras en orden (toca cada una para abrir y puntuar)</label>${renderMans(p.maneuvers||[])}</div>
-      </div>
-    </div>
-
-    <!-- 5. EXAMEN FÍSICO (APARTE — CON DICTADO MÉDICO IA) -->
-    <div class="acc-card ${ST.open.p5?'open':''}">
-      <button type="button" class="acc-head" data-tog="p5"><strong>5. Examen Físico (Aparte)</strong><span class="acc-meta">${p.exam_nota||p.exam_chips?.length?'Registrado':'Pendiente'}</span><span class="acc-chev">▼</span></button>
-      <div class="acc-body stack">
-        <div>
-          <label class="f">Hallazgos frecuentes (toque rápido)</label>
-          <div class="chips">${EXAM_CHIPS.map((c,ci)=>`<button type="button" class="chip ${(p.exam_chips||[]).includes(c)?'on':''}" data-exchip="${ci}">${esc(c)}</button>`).join('')}</div>
-        </div>
-        <div class="row">
-          <button type="button" class="btn btn-s btn-sm mic" data-mic="exam" style="flex:1">🎤 Dictar examen (IA)</button>
-          ${manDone ? `<button type="button" class="btn btn-g btn-sm" id="btnBringMans" style="flex:1">↳ Traer ${manDone} maniobra(s)</button>` : ''}
-        </div>
-        <div><label class="f">Nota completa del examen físico</label><textarea data-pf="exam_nota" style="min-height:125px" placeholder="Inspección, narinas, orofaringe, pulsos, cardiopulmonar, abdomen, neurológico...">${esc(p.exam_nota)}</textarea></div>
-      </div>
-    </div>
-
-    <!-- BOTÓN IA ETAPA 2 -->
-    <div class="cta-card ${isPaid?'paid':''}">
-      <div class="cta-tag">Etapa 2 · ${isPaid?'💎 Modo Pago ('+esc(model)+')':'🟢 Modo Gratis ('+esc(model)+')'}</div>
-      <button type="button" class="btn ${isPaid?'btn-pur':'btn-p'} btn-blk" data-stage="2" ${ST.busy?'disabled':''}>✨ Generar Diagnóstico, Plan y Receta</button>
-    </div>
-
-    <!-- 6. DIAGNÓSTICO, PLAN Y RECETA -->
-    <div class="acc-card ${ST.open.p6?'open':''}">
-      <button type="button" class="acc-head" data-tog="p6"><strong>6. Diagnóstico, Plan y Receta</strong><span class="acc-meta">${pl?.diagnosticos?.length?pl.diagnosticos.length+' dx':'Pendiente'}</span><span class="acc-chev">▼</span></button>
-      <div class="acc-body stack">
-        ${pl?.integracion ? `<div class="al b" style="margin:0"><strong>Integración clínica:</strong> ${esc(pl.integracion)}</div>` : ''}
-        ${pl?.apunte_colega ? `<div class="al y" style="margin:0"><strong>Apunte de colega:</strong> ${esc(pl.apunte_colega)}</div>` : ''}
-        ${(pl?.banderas_rojas||[]).length ? `<div><label class="f">Banderas rojas y candados</label>${pl.banderas_rojas.map(r=>`<div class="box crit"><strong>${esc(r.titulo)}</strong><div class="sm" style="color:var(--red);margin-top:2px">${esc(r.accion||'')}</div></div>`).join('')}</div>` : ''}
-        ${(pl?.diagnosticos||[]).length ? `<div><label class="f">Impresión diagnóstica (toca para incluir/quitar)</label>${pl.diagnosticos.map((d,i)=>`<button type="button" class="pick ${d.sel!==false?'on':''}" data-pickdx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>#${d.prioridad||i+1} ${esc(d.dx)}</strong></span></button>`).join('')}</div>` : ''}
-        ${(pl?.estudios_sugeridos||[]).length ? `<div><label class="f">Estudios sugeridos (toca para incluir/quitar)</label>${pl.estudios_sugeridos.map((e,i)=>`<button type="button" class="pick ${e.sel!==false?'on':''}" data-pickest="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(e.estudio)} ${e.prioridad?`<span class="badge">${esc(e.prioridad)}</span>`:''}</strong><span class="sm">${esc(e.por_que||'')}</span></span></button>`).join('')}</div>` : ''}
-        ${(pl?.desprescripcion||[]).length ? `<div><label class="f">Desprescripción</label>${pl.desprescripcion.map(s=>`<div class="al r" style="margin-bottom:5px">✖ ${esc(s)}</div>`).join('')}</div>` : ''}
-        ${(pl?.tratamiento||[]).length ? `<div><label class="f">Plan terapéutico (toca para incluir/quitar)</label>${pl.tratamiento.map((t,i)=>`<button type="button" class="pick ${t.sel!==false?'on':''}" data-picktx="${i}"><span class="chk">✔</span><span class="ptxt"><strong>${esc(t.farmaco)} — ${esc(t.dosis||'')}</strong>${t.seguridad?`<span class="sm" style="color:var(--amb)">Seguridad: ${esc(t.seguridad)}</span>`:''}</span></button>`).join('')}</div>` : ''}
-        ${pl?.cuidados_familia ? `<div class="box ok"><strong>Cuidados y dieta para la familia</strong><div class="sm" style="margin-top:3px">${esc(pl.cuidados_familia)}</div></div>` : ''}
-        <div><label class="f">Diagnóstico final (editable)</label><textarea data-pf="dx_final" placeholder="Diagnóstico final...">${esc(p.dx_final)}</textarea></div>
-        <div><label class="f">Receta e indicaciones finales (editable)</label><textarea data-pf="rx_final" style="min-height:135px" placeholder="Receta lista para entregar...">${esc(p.rx_final)}</textarea></div>
-        <div class="grid2">
-          <button type="button" class="btn btn-p btn-sm" data-cp="rx">📋 Copiar Receta</button>
-          <button type="button" class="btn btn-s btn-sm" data-cp="soap">Copiar SOAP</button>
-          <button type="button" class="btn btn-g btn-sm" data-cp="alarm" style="grid-column:1/-1">Copiar Hoja de Alarma</button>
-        </div>
-      </div>
-    </div>
-    <div class="sm" style="text-align:center;margin-top:6px">Brújula Clínica · Fase 1 · v1.3 (Helium + Dictado Médico IA)</div>
+    <div class="sm" style="text-align:center;margin-top:6px">Brújula Clínica · Fase 2 · v2.2 (Tablet + Copiar a Neon + Guardián Offline + Dictado IA)</div>
   `;
 
-  document.getElementById('aiStrip').onclick = openCfg;
-  document.getElementById('btnModeFree').onclick = () => { CFG.mode = 'free'; saveCFG(); render(); toast(`🟢 Modo Gratis (${CFG.modFree})`); };
-  document.getElementById('btnModePaid').onclick = () => { CFG.mode = 'paid'; saveCFG(); render(); toast(`💎 Modo Pago (${CFG.modPaid})`); };
+  updateLiveSafetyUI();
+  document.getElementById('safeStrip').onclick = openSafetySheet;
+  const nk = document.getElementById('noKeyStrip'); if (nk) nk.onclick = openCfg;
+  document.getElementById('btnModeFree').onclick = () => { CFG.mode = 'free'; saveCFG(); render(); toast('🟢 Modo Gratis activo (Q 0.00)'); };
+  document.getElementById('btnModePaid').onclick = () => { CFG.mode = 'paid'; saveCFG(); render(); toast(`💎 Modo Pago activo (${CFG.modPaid})`); };
   const bm = document.getElementById('btnBringMans');
   if (bm) bm.onclick = () => {
     const existing = p.exam_nota || '';
@@ -978,11 +1159,12 @@ function render() {
     p.exam_nota = (existing ? existing + '\n' : '') + fresh.join('\n');
     saveDB(true);
     const ta = document.querySelector('[data-pf="exam_nota"]'); if (ta) ta.value = p.exam_nota;
+    updateLiveSafetyUI();
     toast(`✔ ${fresh.length} maniobra(s) agregada(s).`);
   };
 }
 
-/* ---------- MODALS & CLIPBOARD ---------- */
+/* ---------- MODALS, MIC & CLIPBOARD ---------- */
 function openNew() { document.getElementById('npForm').reset(); document.getElementById('newSh').classList.add('open'); setTimeout(()=>document.getElementById('npName')?.focus(), 100); }
 function openCfg() {
   document.getElementById('cfgMonth').textContent = CFG.month;
@@ -1038,8 +1220,87 @@ function saveCurrentManeuver() {
   saveDB(true); document.getElementById('manSh').classList.remove('open'); render(); toast('✔ Hallazgo guardado.');
 }
 
+function appendDictatedText(target, text) {
+  const clean = String(text || '').trim(), p = curP();
+  if (!clean || !p) return;
+  if (target === 'hea') { p.hea = (p.hea ? p.hea.trimEnd() + ' ' : '') + clean; saveDB(true); const el = document.querySelector('[data-pf="hea"]'); if (el) el.value = p.hea; }
+  else if (target === 'exam') { p.exam_nota = (p.exam_nota ? p.exam_nota.trimEnd() + ' ' : '') + clean; saveDB(true); const el = document.querySelector('[data-pf="exam_nota"]'); if (el) el.value = p.exam_nota; }
+  else if (target === 'man') { const el = document.getElementById('mNote'); if (el) el.value = (el.value ? el.value.trimEnd() + ' ' : '') + clean; }
+  updateLiveSafetyUI();
+}
+
+let MIC = { active: false, mode: null, rec: null, stream: null, chunks: [], timer: null, secs: 0, btn: null, origTxt: '', target: null, sr: null };
+function fmtTime(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+function resetMicBtn() {
+  clearInterval(MIC.timer);
+  if (MIC.btn) { MIC.btn.classList.remove('rec'); MIC.btn.disabled = false; MIC.btn.textContent = MIC.origTxt || '🎤 Dictar'; }
+  MIC.active = false; MIC.mode = null; MIC.rec = null; MIC.stream = null; MIC.chunks = []; MIC.btn = null; MIC.sr = null;
+}
+function startBrowserMic(btn, target) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Tu navegador no soporta dictado sin internet.'); return; }
+  const orig = btn.textContent, sr = new SR();
+  sr.lang = 'es-GT'; sr.continuous = true; sr.interimResults = false;
+  MIC = { active: true, mode: 'browser', rec: null, stream: null, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr };
+  btn.classList.add('rec'); btn.textContent = '⏹ 0:00 · Parar';
+  MIC.timer = setInterval(() => { MIC.secs++; if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Parar`; }, 1000);
+  sr.onresult = e => {
+    let added = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) added += (added ? ' ' : '') + (e.results[i][0]?.transcript || '');
+    if (added) appendDictatedText(target, added);
+  };
+  sr.onerror = () => resetMicBtn();
+  sr.onend = () => { if (MIC.active && MIC.mode === 'browser') { try { sr.start(); return; } catch {} } resetMicBtn(); };
+  try { sr.start(); toast('🎙 Dictado local continuo (toca ⏹ al terminar).'); } catch { resetMicBtn(); toast('No se pudo abrir el micrófono.'); }
+}
+async function startMic(btn, target) {
+  if (MIC.active) {
+    if (MIC.mode === 'ai' && MIC.rec && MIC.rec.state !== 'inactive') { MIC.active = false; clearInterval(MIC.timer); MIC.rec.stop(); }
+    else if (MIC.mode === 'browser' && MIC.sr) { MIC.active = false; try { MIC.sr.stop(); } catch {} resetMicBtn(); }
+    return;
+  }
+  const { isPaid, key } = activeAI();
+  const canAIMic = CFG.dictMode !== 'browser' && !!key && navigator.onLine !== false && !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  if (!canAIMic) { startBrowserMic(btn, target); return; }
+  if (isPaid && CFG.capQ > 0 && CFG.spentQ >= CFG.capQ) { toast(`Tope de Q ${CFG.capQ} alcanzado; usando dictado local.`); startBrowserMic(btn, target); return; }
+  const orig = btn.textContent;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chosenMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+    let rec;
+    try { rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 }); }
+    catch { rec = new MediaRecorder(stream); }
+    MIC = { active: true, mode: 'ai', rec, stream, chunks: [], timer: null, secs: 0, btn, origTxt: orig, target, sr: null };
+    btn.classList.add('rec'); btn.textContent = '⏹ 0:00 · Enviar';
+    rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) MIC.chunks.push(ev.data); };
+    rec.onstop = async () => {
+      const captured = MIC.chunks.slice(), rawMime = (rec.mimeType || chosenMime || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+      const activeBtn = MIC.btn, savedOrig = MIC.origTxt, savedTarget = MIC.target;
+      try { stream.getTracks().forEach(t => t.stop()); } catch {}
+      clearInterval(MIC.timer);
+      const blob = new Blob(captured, { type: rawMime });
+      if (blob.size < 400) { resetMicBtn(); toast('Grabación muy corta; intenta de nuevo.'); return; }
+      if (activeBtn) { activeBtn.classList.remove('rec'); activeBtn.disabled = true; activeBtn.textContent = '⏳ Transcribiendo...'; }
+      try {
+        const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onloadend = () => res(String(fr.result||'').split(',')[1]||''); fr.onerror = () => rej(new Error('Error leyendo audio')); fr.readAsDataURL(blob); });
+        const cleanText = await transcribeMedicalAudio(b64, rawMime, savedTarget);
+        appendDictatedText(savedTarget, cleanText);
+        toast('✔ Dictado médico transcrito.');
+      } catch (err) { toast('Error dictado IA: ' + String(err.message||err).slice(0,95)); }
+      finally { MIC.btn = activeBtn; MIC.origTxt = savedOrig; resetMicBtn(); }
+    };
+    rec.start(1000);
+    toast('🎙 Grabando continuo (no se corta). Toca ⏹ al terminar.');
+    MIC.timer = setInterval(() => {
+      MIC.secs++;
+      if (MIC.btn) MIC.btn.textContent = `⏹ ${fmtTime(MIC.secs)} · Enviar`;
+      if (MIC.secs >= 240 && MIC.rec && MIC.rec.state !== 'inactive') { MIC.active = false; MIC.rec.stop(); }
+    }, 1000);
+  } catch { resetMicBtn(); toast('Permite acceso al micrófono en tu navegador.'); }
+}
+
 let toastT;
-function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2800); }
+function toast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
 function copyTxt(t, msg='Copiado.') {
   const fb = () => { const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast(msg);}catch{toast('No se pudo copiar.');} document.body.removeChild(ta); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(()=>toast(msg), fb); else fb();
@@ -1047,25 +1308,51 @@ function copyTxt(t, msg='Copiado.') {
 
 /* ---------- EVENTS ---------- */
 document.getElementById('btnPats').onclick = () => { renderPatList(); document.getElementById('patSh').classList.add('open'); };
+document.getElementById('btnCopyAll').onclick = () => {
+  const p = curP(); if (!p) return;
+  const body = [
+    '=== EXPEDIENTE CLÍNICO ANONIMIZADO (BRÚJULA CLÍNICA) ===',
+    buildContext(p, true),
+    p.dx_final ? `DIAGNÓSTICO ACTUAL:\n${p.dx_final}` : '',
+    p.rx_final ? `PLAN / RECETA ACTUAL:\n${p.rx_final}` : ''
+  ].filter(Boolean).join('\n\n');
+  copyTxt(body, '📋 Expediente completo copiado (listo para pegar en Neon).');
+};
+document.getElementById('btnVad').onclick = () => { renderVad(); document.getElementById('vadSh').classList.add('open'); };
 document.getElementById('btnNew').onclick = openNew;
 document.getElementById('btnNewInList').onclick = () => { document.getElementById('patSh').classList.remove('open'); openNew(); };
 document.getElementById('btnCfg').onclick = openCfg;
 document.getElementById('saveMan').onclick = saveCurrentManeuver;
 document.getElementById('saveManTop').onclick = saveCurrentManeuver;
-document.getElementById('btnResetCost').onclick = () => { CFG.spentQ = 0; CFG.paidCalls = 0; saveCFG(); openCfg(); render(); toast('Contador mensual reiniciado.'); };
+
+document.getElementById('btnLoadBench').onclick = () => {
+  const existingIds = new Set(DB.patients.map(x => x.id));
+  for (let i = BENCHMARK_CASES.length - 1; i >= 0; i--) {
+    const c = structuredClone(BENCHMARK_CASES[i]);
+    if (existingIds.has(c.id)) DB.patients = DB.patients.filter(x => x.id !== c.id);
+    DB.patients.unshift(c);
+  }
+  ST.patId = BENCHMARK_CASES[0].id;
+  saveDB(true); renderPatList(); render(); toast('🧪 5 casos trampa de Fase 2 cargados.');
+};
+
+document.getElementById('btnResetCost').onclick = () => {
+  CFG.spentQ = 0; CFG.paidCalls = 0; saveCFG(); openCfg(); render(); toast('Contador mensual reiniciado.');
+};
 
 document.getElementById('npForm').onsubmit = e => {
   e.preventDefault();
-  const np = {
+  const np = normPat({
     id: uid('GT'), name: document.getElementById('npName').value.trim(),
     age: document.getElementById('npAge').value, unit: document.getElementById('npUnit').value,
     sex: document.getElementById('npSex').value, peso: document.getElementById('npPeso').value,
-    aut: document.getElementById('npAut').value, date: new Date().toISOString().slice(0,10),
+    aut: document.getElementById('npAut').value, emb: document.getElementById('npEmb').value,
+    date: new Date().toISOString().slice(0,10),
     motivo: document.getElementById('npMot').value.trim(), hea: '', medicinas_casa: '',
-    ant_medicos: '', ant_estudios: '', ant_quir_hab: '', alergias: '', gineco: '',
+    ant_medicos: '', ant_estudios: '', ant_quir_hab: '', alergias: '', gineco: '', cr: '', potasio: '',
     vit: { pas:'', pad:'', fc:'', fr:'', spo2:'', t:'', glu:'', avpu:'A' },
     qa: [], maneuvers: [], exam_chips: [], exam_nota: '', plan: null, dx_final: '', rx_final: ''
-  };
+  });
   DB.patients.unshift(np); ST.patId = np.id;
   ST.open = { p1:true, p2:true, p3:true, p4:true, p5:true, p6:false };
   saveDB(true); document.getElementById('newSh').classList.remove('open'); render(); toast('Paciente creado.');
@@ -1106,6 +1393,7 @@ document.addEventListener('click', e => {
   const sel = e.target.closest('[data-selpat]'); if (sel) { ST.patId=sel.dataset.selpat; document.getElementById('patSh').classList.remove('open'); render(); return; }
   const stg = e.target.closest('[data-stage]'); if (stg) { runStage(Number(stg.dataset.stage)); return; }
   const man = e.target.closest('[data-man]'); if (man) { openMan(man.dataset.man); return; }
+  const vc = e.target.closest('[data-vcat]'); if (vc) { ST.vadCat=vc.dataset.vcat; renderVad(); return; }
 
   const qbtn = e.target.closest('[data-qi]');
   if (qbtn) {
@@ -1125,7 +1413,7 @@ document.addEventListener('click', e => {
     const pos = p.exam_chips.indexOf(val);
     if (pos >= 0) p.exam_chips.splice(pos, 1); else p.exam_chips.push(val);
     exc.classList.toggle('on', pos < 0);
-    saveDB(true); return;
+    saveDB(true); updateLiveSafetyUI(); return;
   }
   const pdx = e.target.closest('[data-pickdx]');
   if (pdx) { const p=curP(), d=p?.plan?.diagnosticos?.[Number(pdx.dataset.pickdx)]; if(!d)return; d.sel=d.sel===false; pdx.classList.toggle('on', d.sel!==false); syncDxFromPicks(p); saveDB(true); return; }
@@ -1138,7 +1426,11 @@ document.addEventListener('click', e => {
   const cp = e.target.closest('[data-cp]'); if (cp) {
     const p = curP(), c = cp.dataset.cp, v = p.vit||{};
     const examFull = [p.exam_chips?.length ? p.exam_chips.join(', ') : '', p.exam_nota || ''].filter(Boolean).join('\n');
-    if (c === 'rx') copyTxt(`RECETA MÉDICA\nPaciente: ${p.name} (${ageTxt(p)})\nFecha: ${p.date}\n\n${p.rx_final||''}`, '📋 Receta copiada.');
+    if (c === 'neon1') {
+      copyTxt(`CONSULTA DOMICILIARIA RURAL EN GUATEMALA — ETAPA 1 (ANTES DE EXAMINAR)\nPor favor dame: 1) Las preguntas clave que debo hacer para encauzar antecedentes, y 2) Las maniobras del examen físico en orden paso a paso realizables en casa (sin equipo de hospital).\n\n${buildContext(p, false)}`, '📋 Caso (Etapa 1) copiado para pegar en Neon.');
+    } else if (c === 'neon2') {
+      copyTxt(`CONSULTA DOMICILIARIA RURAL EN GUATEMALA — ETAPA 2 (CIERRE CLÍNICO)\nCon todo el caso, las alertas deterministas y el examen físico completo, por favor intégrame: diagnósticos jerarquizados, banderas rojas y candados de seguridad, estudios costo-beneficio en Guatemala (PROAM/MSPAS), desprescripción, plan terapéutico y receta final clara para entregar.\n\n${buildContext(p, true)}`, '📋 Caso completo + examen copiado para pegar en Neon.');
+    } else if (c === 'rx') copyTxt(`RECETA MÉDICA\nPaciente: ${p.name} (${ageTxt(p)})\nFecha: ${p.date}\n\n${p.rx_final||''}`, '📋 Receta copiada.');
     else if (c === 'soap') copyTxt(`SOAP (${p.date})\nPaciente: ${p.name} · ${ageTxt(p)} · ${p.sex||'-'}\nS: ${p.motivo}\n${p.hea}\nO: PA ${v.pas||'-'}/${v.pad||'-'} FC ${v.fc||'-'} FR ${v.fr||'-'} SpO2 ${v.spo2||'-'}% T ${v.t||'-'}\n${examFull}\nA: ${p.dx_final}\nP: ${p.rx_final}`, '📋 SOAP copiado.');
     else copyTxt(`SIGNOS DE ALARMA (Ir a emergencia hoy mismo si presenta):\n- ${(p.plan?.signos_alarma||['Falta de aire intensa, labios morados, desmayo, dolor de pecho, confusión o empeoramiento rápido.']).join('\n- ')}`, '📋 Hoja de alarma copiada.');
   }
@@ -1146,14 +1438,14 @@ document.addEventListener('click', e => {
 
 document.addEventListener('input', e => {
   const d = e.target.dataset, p = curP(); if (!p) return;
-  if (d.pf) { p[d.pf] = e.target.value; saveDB(); if (d.pf==='age'||d.pf==='sex'||d.pf==='aut') renderHeader(); }
-  else if (d.v) { p.vit[d.v] = e.target.value; saveDB(); }
+  if (d.pf) { p[d.pf] = e.target.value; saveDB(); updateLiveSafetyUI(); }
+  else if (d.v) { p.vit[d.v] = e.target.value; saveDB(); updateLiveSafetyUI(); }
   else if (d.qan !== undefined) { p.qa[+d.qan].note = e.target.value; saveDB(); }
 });
 document.addEventListener('change', e => {
   const d = e.target.dataset, p = curP(); if (!p) return;
-  if (d.pf === 'sex' || d.pf === 'aut') { p[d.pf] = e.target.value; saveDB(true); render(); }
-  else if (d.v) { p.vit[d.v] = e.target.value; saveDB(true); }
+  if (d.pf === 'sex' || d.pf === 'emb' || d.pf === 'aut') { p[d.pf] = e.target.value; saveDB(true); render(); }
+  else if (d.v) { p.vit[d.v] = e.target.value; saveDB(true); updateLiveSafetyUI(); }
 });
 
 render();
